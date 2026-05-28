@@ -7,4 +7,4 @@ solicitarBtn.addEventListener('click', function() {
 
 registrarBtn.addEventListener('click', function() {
     window.location.href = 'RegistrarSalon/index.html';
-});
+}); 
