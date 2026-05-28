@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Servicio</title>
+</head>
+<body>
+    <form action="post" title="Servicio">
+        <label for="servicio">Salon</label>
+        <select id="servicio" name="servicio" required>
+            <option value="">Seleccione un salon</option>
+            <option value="TR1">Taller 1</option>
+            <option value="TR2">Taller 2</option>
+            <option value="TR3">Taller 3</option>
+            <option value="LAB1">Laboratorio 1</option>
+            <option value="LAB2">Laboratorio 2</option>
+            <option value="LAB3">Laboratorio 3</option>
+            <option value="LAB4">Laboratorio 4</option>
+            <option value="LAB5">Laboratorio 5</option>
+            <option value="LAB6">Laboratorio 6</option>
+        </select><br><br>
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha" required><br><br>
+        <label for="descripcion">Descripción</label><br><br>
+        <textarea name="descripcion" id="descripcion" cols="60" rows="10" required></textarea>
+        <br><br>
+        <button type="submit">Enviar Solicitud</button>
+        <button type="button" onclick="window.location.href='../index.html'">Volver</button>
+    </form>
+</body>
+</html> 

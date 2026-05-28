@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="window.location.href='../index.html'">Volver</button> 
+    <br><br>
+<form id="formRegistro">
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" name="fecha" required> <br><br>
+<section id = "horarios" class="horarios">
+    <p>Horario: de</p> <input type="time" id="horaEntrada" name="horaEntrada" required>
+    <p> a </p>
+    <input type="time" id="horaSalida" name="horaSalida" required>
+</section>
+    <br>
+<section id="Salones" class="Salones">
+    <label for="Salon">Salón:</label>
+    <select name="Salon" id="Salon" required>
+        <option value="">Seleccione un salón</option>
+        <option value="TR">Taller</option>
+        <option value="Lab">Laboratorio</option>
+    </select>
+    <br><br>
+    <section id="Salon" class="Salon">
+    <!-- Aqui apareceria para selecionar que taller o lab estas -->
+    </section>
+</section>
+<section id="turnos" class="turnos">
+    <section id="Año" class="Año">
+    <label for="Año">Año:</label>
+    <select name="Año" id="Año" required>
+        <option value="">Seleccione el año</option>
+        <option value="primero">1</option>
+        <option value="segundo">2</option>
+        <option value="tercero">3</option>
+    </select>
+    </section>
+    <section id="Grupo" class="Grupo">
+    <!-- Aqui apareceria para seleccionar el grupo -->
+    </section>
+    <br>
+    <section id="Turno" class="TurnoRadio">
+        <label for="Turno">Turno:</label>
+        <br>
+        <input type="radio" id="manana" name="turno" checked>
+        <label for="manana">Matutino</label>
+            <br>
+        <input type="radio" id="tarde" name="turno">
+        <label for="tarde">Vespertino</label>
+            <br>
+        <input type="radio" id="noche" name="turno">
+        <label for="noche">Nocturno</label>
+    </section>
+        <br>
+    <section id="Asignatura" class="Asignatura">
+        <label for="Asignatura">Asignatura:</label>
+        <input type="text" id="Asignatura" name="Asignatura" required>
+    </section>
+</section>
+<br>
+<section id="IncidenciaCheck" class="IncidenciaCheck">
+    <label for="Incidencia">¿Hubo alguna incidencia?</label>
+    <input type="checkbox" id="Incidencia" name="Incidencia">
+</section>
+    <br>
+    <button id="Registrar" type="submit">Registrar</button>
+</form>
+</body>
+<script src="script.js"></script>
+</html>
