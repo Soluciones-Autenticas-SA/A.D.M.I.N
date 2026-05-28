@@ -11,4 +11,11 @@ login.addEventListener('click', function(event) {
     } else {
         alert('Credenciales incorrectas');
     }
+
+    if (username === 'soporte' && password === 'soporte123') {
+        alert('Login exitoso');
+        window.location.href = '../soporte/index.html';
+    } else {
+        alert('Credenciales incorrectas');
+    }
 }); 
