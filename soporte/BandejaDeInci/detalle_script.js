@@ -9,6 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     btnIrAsignadas.addEventListener('click', function () {
         modalPopup.hide();
-        window.location.href = "incidencias_asignadas.html"; 
+        window.location.href = "../VerIncidencias/index.html"; 
     });
 });
