@@ -11,6 +11,60 @@
         <h1>Bandeja de Incidencias</h1>
         <p>Lista de incidencias pendientes.</p>
     </div>
+    <div class="container">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="fila-clickable" data-id="2" style="cursor: pointer;">
+                    <td>1</td>
+                    <td>Incidencia de ejemplo 1</td>
+                    <td>Pendiente</td>
+                    <td>
+    <!--- Aca esta esta el "href=#?id=1" de forma provicional, eso es parte de JavaScript -->   
+                    <a href="#?id=1" class="btn btn-outline-info btn-sm">Ver detalles</a>
+                    </td>
+                </tr>
+                <tr class="fila-clickable" data-id="2" style="cursor: pointer;">
+                    <td>2</td>
+                    <td>Incidencia de ejemplo 2</td>
+                    <td>Pendiente</td>
+                    <td>
+    <!--- Aca esta esta el "href=#?id=2" de forma provicional, eso es parte de JavaScript -->   
+                    <a href="#?id=2" class="btn btn-outline-info btn-sm">Ver detalles</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  <nav aria-label="Paginación de resultados" class="d-flex flex-column align-items-center">
+  <ul class="pagination">
+    <li class="page-item active" aria-current="page">
+      <span class="page-link">1</span>
+    </li>
+    
+    <li class="page-item"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+    <li class="page-item"><a class="page-link" href="#">4</a></li>
+    <li class="page-item"><a class="page-link" href="#">5</a></li>
+    <li class="page-item"><a class="page-link" href="#">6</a></li>
+    <li class="page-item"><a class="page-link" href="#">7</a></li>
+    <li class="page-item"><a class="page-link" href="#">8</a></li>
+    <li class="page-item"><a class="page-link" href="#">9</a></li>
+    <li class="page-item"><a class="page-link" href="#">10</a></li>
+    
+    <li class="page-item">
+      <a class="page-link" href="#" aria-label="Siguiente">
+        <span aria-hidden="true">Siguiente &rsaquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>
     
 </body>
 </html>
