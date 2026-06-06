@@ -6,18 +6,21 @@
     <title>Soporte</title> 
     <link rel="stylesheet" href="../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css">
 </head>
-<body>
-    <div class="container">
-        <h1>Menu de Soporte</h1>
-    </div>
-    <div class="container card p-3 d-flex flex-column align-items-center">
-        <h4>Ingresar a la bandeja de incidencias</h4>
-        <button class="btn btn-secondary " id="IngresarBandeja">Ingresar</button>
+<body class="d-flex justify-content-center align-items-center vh-100 bg-light">
 
-        <h4>Ver incidencias asignadas</h4>
-        <button class="btn btn-secondary" id="VerIncidencias">Ver</button>
-
+    <div class="w-100" style="max-width: 600px; padding: 15px;">
+        
+        <h1 class="text-center mb-4">Menu de Soporte</h1>
+        
+        <div class="card p-4 d-flex flex-column align-items-center">
+            <h4 class="text-center fs-5">Ingresar a la bandeja de incidencias</h4>
+            <a href="BandejaDeInci/index.html"><button class="btn btn-secondary mt-2 mb-4" id="IngresarBandeja">Ingresar</button></a>
+            
+            <h4 class="text-center fs-5">Ver incidencias asignadas</h4>
+            <a href="VerIncidencias/index.html"><button class="btn btn-secondary mt-2 mb-4" id="VerIncidencias">Ver</button></a>
+        </div>
     </div>
 </body>
+
 <script src="script.js"></script>
 </html>
