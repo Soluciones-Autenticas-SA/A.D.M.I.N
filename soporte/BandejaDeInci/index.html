@@ -11,37 +11,41 @@
         <h1>Bandeja de Incidencias</h1>
         <p>Lista de incidencias pendientes.</p>
     </div>
-    <div class="container">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Descripción</th>
-                    <th>Estado</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="fila-clickable" data-id="2" style="cursor: pointer;">
-                    <td>1</td>
-                    <td>Incidencia de ejemplo 1</td>
-                    <td>Pendiente</td>
-                    <td>
-    <!--- Aca esta esta el "href=#?id=1" de forma provicional, eso es parte de JavaScript -->   
-                    <a href="#?id=1" class="btn btn-outline-info btn-sm">Ver detalles</a>
-                    </td>
-                </tr>
-                <tr class="fila-clickable" data-id="2" style="cursor: pointer;">
-                    <td>2</td>
-                    <td>Incidencia de ejemplo 2</td>
-                    <td>Pendiente</td>
-                    <td>
-    <!--- Aca esta esta el "href=#?id=2" de forma provicional, eso es parte de JavaScript -->   
-                    <a href="#?id=2" class="btn btn-outline-info btn-sm">Ver detalles</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <section class="container" style="max-width: 900px;">
+        <section class="card p-3 shadow-sm">
+            <table class="table table-striped table-hover mb-0" id="tabla-incidencias">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="fila-clickable" data-id="1" style="cursor: pointer;">
+                        <td>1</td>
+                        <td>Incidencia de ejemplo 1</td>
+                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-outline-info btn-sm">Ver detalles</button>
+                        </td>
+                    </tr>
+                    <tr class="fila-clickable" data-id="2" style="cursor: pointer;">
+                        <td>2</td>
+                        <td>Incidencia de ejemplo 2</td>
+                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-outline-info btn-sm">Ver detalles</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </section>
+
+
+
   <nav aria-label="Paginación de resultados">
   <ul class="pagination justify-content-center">
     <li class="page-item active" aria-current="page">
@@ -65,6 +69,6 @@
     </li>
   </ul>
 </nav>
-    
+    <script src="script.js"></script>
 </body>
 </html>
