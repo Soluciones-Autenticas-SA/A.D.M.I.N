@@ -1,11 +1,11 @@
-const form = document.getElementById('formRegistro');
+const checkbox = document.getElementById('Incidencia');
 
-form.addEventListener('submit', function(event) {
-    event.preventDefault();
-    const incidencia = document.getElementById('Incidencia').checked;
-    if (incidencia) {
+checkbox.addEventListener("change", function() {
+
+    if (checkbox.checked) {
         window.location.href = "../RegistarIncidencia/index.html";
     }else {
         window.location.href = "../index.html";
     }
-});
+
+}); 
