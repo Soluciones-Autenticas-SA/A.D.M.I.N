@@ -43,6 +43,61 @@
         </section>
 
     </div>
+    
+<!-- Modal para agregar usuario -->
+    <div class="modal fade" id="modalAgregandoUsuario" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-2">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-success">Agregar Usuario</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="formAgregarUsuario">
+                        <div class="mb-3">
+                            <label for="ci" class="form-label">CI</label>
+                            <input type="text" class="form-control" id="ci" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="rol" class="form-label">Rol</label>
+                            <select class="form-control" id="rol" required>
+                                <option value="">Seleccionar rol</option>
+                                <option value="Docente">Docente</option>
+                                <option value="Tecnico">Tecnico</option>
+                                <option value="Coordinador">Coordinador</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="btnConfirmar">Confirmar</button>
+                    <button type="button" class="btn btn-primary" id="btnCancelar">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal de confirmación después de agregar un usuario -->
+    <div class="modal fade" id="modalConfirmacionUsuario" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-2">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-success">Agregando Usuario</h5>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">El usuario se ha agregado correctamente. ¿Qué deseas hacer a continuación?</p>
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="BtnAgregarOtro">Agregar Otro</button>
+                    <button type="button" class="btn btn-primary" id="BtnSalir">Salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <script src="../../../.vscode/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 </body>
