@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario De Incidencias</title>
+    <link rel="stylesheet" href="../../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+</head>
+<body>
+    <section class="container p-4 d-flex flex-column align-items-center">
+        <h1 class="text-center h1">Formulario de Incidencias</h1>
+        <p>Complete el formulario para reportar una nueva incidencia.</p>
+
+        <section class="position-absolute top-0 end-0 mt-3 me-3">
+            <a href="../BandejaDeInci/index.html" class="btn btn-outline-secondary mb-3">Volver a la Bandeja</a>
+        </section>
+    </section>    
+    </section>
+    <section class="container" style="max-width: 900px;">
+        <section class="card p-3 shadow-sm">
+            <form id="formulario-incidencia">
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripción de la Incidencia</label>
+                    <textarea class="form-control" id="descripcion" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Reportar Incidencia</button>
+            </form>
+        </section>
+    </section>
+
+    <script src="../../../.vscode/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="form_script.js"></script>
+
+
+</body>
+</html>
