@@ -8,19 +8,33 @@
 </head>
 <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
 
-    <div class="w-100" style="max-width: 600px; padding: 15px;">
+    <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
         
-        <h1 class="text-center mb-4">Menu de Soporte</h1>
+        <section class="position-absolute top-0 end-0 mt-3 me-3">
+            <a href="../login/index.html" class="btn btn-outline-danger">Logout</a>
+        </section>
         
-        <div class="card p-4 d-flex flex-column align-items-center">
-            <h4 class="text-center fs-5">Ingresar a la bandeja de incidencias</h4>
-            <a href="BandejaDeInci/index.html"><button class="btn btn-secondary mt-2 mb-4" id="IngresarBandeja">Ingresar</button></a>
-            
-            <h4 class="text-center fs-5">Ver incidencias asignadas</h4>
-            <a href="VerIncidencias/index.html"><button class="btn btn-secondary mt-2 mb-4" id="VerIncidencias">Ver</button></a>
-        </div>
-    </div>
-</body>
+        <h1 class="mb-4">Menu de Soporte</h1>
 
-<script src="script.js"></script>
+        <section class="card p-4 shadow-sm">
+            <h2 class="mb-4">Panel de Selección:</h2>
+            
+            <div class="d-flex flex-column gap-3">
+                
+                <div>
+                    <h4 class="fs-5 text-dark">Ingresar a la bandeja de incidencias</h4>
+                    <a href="BandejaDeInci/index.html" class="btn btn-secondary w-100 mt-1" id="IngresarBandeja">Ingresar</a>
+                </div>
+                
+                <div class="mt-2">
+                    <h4 class="fs-5 text-dark">Ver incidencias asignadas</h4>
+                    <a href="VerIncidencias/index.html" class="btn btn-secondary w-100 mt-1" id="VerIncidencias">Ver</a>
+                </div>
+                
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
