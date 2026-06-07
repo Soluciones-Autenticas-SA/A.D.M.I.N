@@ -19,9 +19,22 @@
     <section class="container" style="max-width: 900px;">
         <section class="card p-3 shadow-sm">
             <form id="formulario-incidencia">
+                <section class="mb-3">
+                    <h5 class="card-title">Horario y Fecha de resolución</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="fecha" class="form-label">Fecha de resolución</label>
+                            <input type="date" class="form-control" id="fecha" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="hora" class="form-label">Hora de resolución</label>
+                            <input type="time" class="form-control" id="hora" required>
+                        </div>
+                    </div>
+                </section>   
                 <div class="mb-3">
-                    <label for="descripcion" class="form-label">Descripción de la Incidencia</label>
-                    <textarea class="form-control" id="descripcion" rows="4" required></textarea>
+                    <h5 class="card-title   ">Descripción de la resolución de la incidencia</h5>
+                    <textarea class="form-control" id="descripcion" rows="4" placeholder="Describa la resolución de la incidencia..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Reportar Incidencia</button>
             </form>
