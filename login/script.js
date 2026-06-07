@@ -8,14 +8,13 @@ login.addEventListener('click', function(event) {
     if (username === 'docente' && password === 'docente123') {
         alert('Login exitoso');
         window.location.href = '../docente/index.html';
-    } else {
-        alert('Credenciales incorrectas');
-    }
-
-    if (username === 'soporte' && password === 'soporte123') {
+    } else if (username === 'soporte' && password === 'soporte123') {
         alert('Login exitoso');
         window.location.href = '../soporte/index.html';
+    } else if (username === 'admin' && password === 'admin123') {
+        alert('Login exitoso');
+        window.location.href = '../admin/index.html';
     } else {
         alert('Credenciales incorrectas');
     }
-}); 
+});
