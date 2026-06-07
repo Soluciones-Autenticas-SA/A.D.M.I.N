@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cordinacion</title>
+    <link rel="stylesheet" href="../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+    <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
+
+        <h1>Bienvenido Cordinador</h1> 
+
+        <section class="position-absolute top-0 end-0 mt-3 me-3">
+            <a href="../login/index.html" class="btn btn-outline-danger">Logout</a>
+        </section>
+
+    <section class="card p-4 shadow-sm">
+
+        <h2>Panel de Selección:</h2>
+    <div class="d-flex flex-column gap-3">
+
+        <h4>Gestion de Usuarios</h4>
+        <button class="btn btn-secondary" id="BtnGestionar">Gestionar</button>
+
+        <h4>Informes</h4>
+        <button class="btn btn-secondary" id="BtnInformes">Ver Informes</button>
+        
+        <h4>Gestionar Incidencias</h4>
+        <button class="btn btn-secondary" id="BtnGestionarIncidencias">Gestionar Incidencias</button>   
+        
+    </div>
+
+    </section>
+<script src="script.js"></script>
+</body>
+</html>

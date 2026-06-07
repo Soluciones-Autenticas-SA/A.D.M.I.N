@@ -13,7 +13,7 @@ login.addEventListener('click', function(event) {
         window.location.href = '../soporte/index.html';
     } else if (username === 'admin' && password === 'admin123') {
         alert('Login exitoso');
-        window.location.href = '../admin/index.html';
+        window.location.href = '../cordinacion/index.html';
     } else {
         alert('Credenciales incorrectas');
     }
