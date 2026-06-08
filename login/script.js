@@ -14,6 +14,9 @@ login.addEventListener('click', function(event) {
     } else if (username === 'admin' && password === 'admin123') {
         alert('Login exitoso');
         window.location.href = '../cordinacion/index.html';
+    } else if (username === 'dire' && password === 'dire123') {
+        alert('Login exitoso');
+        window.location.href = '../direccion/index.html';
     } else {
         alert('Credenciales incorrectas');
     }

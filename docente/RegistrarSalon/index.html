@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar Uso</title>
     <link rel="stylesheet" href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="icon" href="../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico">
+    <link class="rounded-circle" rel="icon" href="../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
 
@@ -59,22 +59,9 @@
                 </div>
 
                 <div class="row g-3 mb-3">
-                    <div class="col-md-3" id="Año">
-                        <label for="selectAnio" class="form-label">Año</label>
-                        <select name="Año" id="selectAnio" class="form-select" required>
-                            <option value="">Seleccione año</option>
-                            <option value="primero">1° Año</option>
-                            <option value="segundo">2° Año</option>
-                            <option value="tercero">3° Año</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3" id="Grupo">
-                        <label class="form-label">Grupo</label>
-                        <div id="subGrupoSelect">
-                            <select class="form-select" disabled>
-                                <option>Año...</option>
-                            </select>
-                        </div>
+                    <div class="col-md-6" id="AñoGrupo">
+                        <label for="inputAñoGrupo" class="form-label">Año y Grupo</label>
+                        <input type="text" id="inputAñoGrupo" name="AñoGrupo" class="form-control" placeholder="Ej: 3°A" required>
                     </div>
                     <div class="col-md-6" id="Asignatura">
                         <label for="inputAsignatura" class="form-label">Asignatura</label>

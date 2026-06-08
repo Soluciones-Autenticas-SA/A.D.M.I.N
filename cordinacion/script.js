@@ -7,9 +7,9 @@ BtnGestionar.addEventListener('click', () => {
 });
 
 BtnInformes.addEventListener('click', () => {
-    window.location.href = 'Informes/index.html';
+    window.location.href = '../Informes/index.html';
 });
 
 BtnGestionarIncidencias.addEventListener('click', () => {
-    window.location.href = 'GestionIncidencias/index.html';
+    window.location.href = '../soporte/index.html';
 });
