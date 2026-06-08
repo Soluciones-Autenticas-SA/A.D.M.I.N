@@ -1,9 +1,6 @@
 
 /* Hola tomi o santi, yo otra vez, ya saben, esta mierda me la dio gemini, anda joya, usenlo de referencia y despues me lo eliminan gracias, mirenlo si necesitan ayuda 
 document.addEventListener('DOMContentLoaded', () => {
-    const selectIncidencia = document.getElementById('Incidencia');
-    const contenedorDescripcion = document.getElementById('Descripcion');
-    const formIncidencia = document.getElementById('incidenciaForm');
     
     // Inicializamos el modal de Bootstrap
     const modalExito = new bootstrap.Modal(document.getElementById('modalExito'));
@@ -21,12 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
             contenedorDescripcion.innerHTML = '';
         }
     });
+});
+*/
+    const selectIncidencia = document.getElementById('Incidencia');
+    const contenedorDescripcion = document.getElementById('Descripcion');
+    const formIncidencia = document.getElementById('incidenciaForm');
+    const modalExito = new bootstrap.Modal(document.getElementById('modalExito'));
 
     // 2. Controlar el envío del Formulario
     formIncidencia.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        // Aquí harías tu envío de datos real (fetch / axios)
+        // Aquí harías tu envío de datos real
         
         // Mostramos el modal de éxito de Bootstrap
         modalExito.show();
@@ -43,5 +46,4 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorDescripcion.innerHTML = ''; // Quita el textarea de 'Otro' si existía
         modalExito.hide(); // Cierra el modal para poder escribir otra
     });
-});
-*/
+
