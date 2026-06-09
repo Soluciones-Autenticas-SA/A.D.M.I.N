@@ -1,0 +1,10 @@
+.tarjeta-incidencia {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    border: 1px solid transparent !important; 
+}
+
+.tarjeta-incidencia:hover {
+    border-color: #212529 !important;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important; 
+}

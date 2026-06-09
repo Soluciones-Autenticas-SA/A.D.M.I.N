@@ -8,6 +8,7 @@
       rel="stylesheet"
       href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css"
     />
+    <link rel="stylesheet" href="style.css" />
     <link
       rel="icon"
       href="../../.vscode/favicon_ADMIN/favicon.ico"
@@ -20,11 +21,52 @@
         >Volver al Menu</a
       >
     </section>
-    <section class="container p-4 d-flex flex-column align-items-center">
-      <h2 class="text-center h2 mt-5 mt-md-2 mb-2">
-        Informacion sobre Incidencias
-      </h2>
-      <p>Aqui se mostrara informacion detallada sobre las incidencias.</p>
+    <section
+      id="incidencias-info"
+      class="card w-75 mt-5 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-4 bg-light border border-secondary mx-auto"
+    >
+      <h1>Informacion sobre Incidencias Resueltas</h1>
+      <p>
+        Aqui se mostrara informacion detallada sobre las incidencias resueltas.
+      </p>
+
+      <a
+        href="detalle_index.html?id=12345"
+        class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark"
+        id="incidencia-12345"
+      >
+        <div class="card-body d-flex flex-column align-items-start p-3">
+          <h5 class="card-title">Incidencia #12345</h5>
+          <p class="card-text">
+            Descripcion: El sistema se reinicia inesperadamente.
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="detalle_index.html?id=13123"
+        class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark"
+        id="incidencia-13123"
+      >
+        <div class="card-body d-flex flex-column align-items-start p-3">
+          <h5 class="card-title">Incidencia #13123</h5>
+          <p class="card-text">Descripcion: Falta teclado.</p>
+        </div>
+      </a>
+
+      <a
+        href="detalle_index.html?id=14567"
+        class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark"
+        id="incidencia-14567"
+      >
+        <div class="card-body d-flex flex-column align-items-start p-3">
+          <h5 class="card-title">Incidencia #14567</h5>
+          <p class="card-text">Descripcion: Sin mouse.</p>
+        </div>
+      </a>
     </section>
+
+    <script src="../../.vscode/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
