@@ -10,13 +10,13 @@ login.addEventListener('click', function(event) {
         window.location.href = '../docente/index.html';
     } else if (username === 'soporte' && password === 'soporte123') {
         alert('Login exitoso');
-        window.location.href = '../soporte/index.html';
+        window.location.href = '../soporte/VerIncidencias/index.html';
     } else if (username === 'admin' && password === 'admin123') {
         alert('Login exitoso');
-        window.location.href = '../cordinacion/index.html';
+        window.location.href = '../Informes/index.html?user=admin';
     } else if (username === 'dire' && password === 'dire123') {
         alert('Login exitoso');
-        window.location.href = '../direccion/index.html';
+        window.location.href = '../Informes/index.html?user=dire';
     } else {
         alert('Credenciales incorrectas');
     }
