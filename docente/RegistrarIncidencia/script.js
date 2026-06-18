@@ -3,19 +3,16 @@ const contenedorDescripcion = document.getElementById("Descripcion");
 const formIncidencia = document.getElementById("incidenciaForm");
 const modalExito = new bootstrap.Modal(document.getElementById("modalExito"));
 
-// 1. Detectar si eligen "Otro" para crear los elementos de forma nativa
 selectIncidencia.addEventListener("change", () => {
-  // .replaceChildren() vacía el contenedor de forma segura y eficiente
   contenedorDescripcion.replaceChildren();
 
   if (selectIncidencia.value === "Otro") {
-    // Crear la etiqueta <label>
+
     const label = document.createElement("label");
-    label.htmlFor = "otraDescripcion"; // En JS se usa 'htmlFor' en lugar del atributo 'for'
+    label.htmlFor = "otraDescripcion"; 
     label.className = "form-label";
     label.textContent = "Especifique la incidencia";
 
-    // Crear el <textarea>
     const textarea = document.createElement("textarea");
     textarea.id = "otraDescripcion";
     textarea.name = "otraDescripcion";
@@ -40,18 +37,16 @@ selectIncidencia.addEventListener("change", () => {
   }
 });
 
-// 2. Controlar el envío del Formulario
+
 formIncidencia.addEventListener("submit", (e) => {
   e.preventDefault();
   modalExito.show();
 });
 
-// 3. Botón "Volver al Menú" dentro del modal
 document.getElementById("closePopup").addEventListener("click", () => {
   window.location.href = "../index.html";
 });
 
-// 4. Botón "Registrar Otra" dentro del modal
 document.getElementById("registrarOtra").addEventListener("click", () => {
   formIncidencia.reset();
   contenedorDescripcion.replaceChildren(); // Limpieza segura de los elementos hijos
