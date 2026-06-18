@@ -7,7 +7,7 @@ const tbodyTabla = document.getElementById("cuerpo-tabla");
 const containerPaginacion = document.getElementById("pagination-container");
 
 const filasOmitidas = tbodyTabla ? [...tbodyTabla.querySelectorAll("tr")] : [];
-const totalElementos = filasOmitidas.length; // Automáticamente dará 20
+const totalElementos = filasOmitidas.length; 
 const totalPaginas = Math.ceil(totalElementos / elementosPorPagina);
 
 function filtrarTabla() {
@@ -18,9 +18,9 @@ function filtrarTabla() {
 
   filasOmitidas.forEach((fila, index) => {
     if (index >= indiceInicio && index < indiceFin) {
-      fila.style.display = ""; // Muestra la fila original
+      fila.style.display = ""; 
     } else {
-      fila.style.display = "none"; // Oculta la fila original
+      fila.style.display = "none"; 
     }
   });
 }
@@ -109,7 +109,6 @@ function cambiarPagina(nuevaPagina) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Captura el ID inicial si existe en la URL al cargar
   const urlParams = new URLSearchParams(window.location.search);
   paginaActual = parseInt(urlParams.get("id")) || 1;
 
