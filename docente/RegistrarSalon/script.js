@@ -1,11 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ==========================================
-  // 1. CONTROL DINÁMICO DE SALONES
-  // ==========================================
+
   const selectTipoSalon = document.getElementById("Salon");
   const subSalonSelectDiv = document.getElementById("subSalonSelect");
 
-  // Corregido "Talleres" por "TR" para emparejar con el value del HTML
   const opcionesSalones = {
     TR: [
       "Taller A (Mecánica)",
@@ -39,9 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     subSalonSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-  // ==========================================
-  // 2. CONTROL DINÁMICO DE AÑOS Y GRUPOS
-  // ==========================================
+
   const selectAnio = document.getElementById("selectAnio");
   const subGrupoSelectDiv = document.getElementById("subGrupoSelect");
 
@@ -70,9 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     subGrupoSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-  // ==========================================
-  // 3. RESTRICCIÓN DE FECHA (Mínimo Hoy)
-  // ==========================================
+
   function fechaHoy() {
     const hoy = new Date();
     const dia = String(hoy.getDate()).padStart(2, "0");
@@ -93,18 +86,14 @@ document.addEventListener("DOMContentLoaded", () => {
     inputFecha.min = fechaLimHTML; // Bloquea días pasados
   }
 
-  // ==========================================
-  // 4. ENVÍO Y VALIDACIÓN DEL FORMULARIO
-  // ==========================================
+ 
   const formRegistro = document.getElementById("formRegistro");
 
   formRegistro.addEventListener("submit", (e) => {
-    e.preventDefault(); // Evita que la página recargue bruscamente
-
+    e.preventDefault(); 
     const formData = new FormData(formRegistro);
     const datosRegistro = Object.fromEntries(formData.entries());
 
-    // Mapeo manual del Switch de Incidencias
     datosRegistro.Incidencia = document.getElementById("Incidencia").checked
       ? "Sí"
       : "No";
@@ -115,7 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
       `¡Registro completado con éxito para la asignatura de ${datosRegistro.Asignatura}!`,
     );
 
-    // Inteligencia de redirección: Si hubo incidencia va a reportarla, sino vuelve al menú principal
     if (datosRegistro.Incidencia === "Sí") {
       window.location.href = "../RegistrarIncidencia/index.html";
     } else {
