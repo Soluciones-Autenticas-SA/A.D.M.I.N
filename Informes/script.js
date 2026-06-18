@@ -1,10 +1,17 @@
-const parametros = new URLSearchParams(window.location.search);
-const usuario = parametros.get('user'); 
+const userType = document.getElementById("user-info");
 
-console.log(usuario); 
+document.addEventListener("DOMContentLoaded", () => {
+  const botonCerrar = document.getElementById("user_info");
 
-if (usuario === 'admin') {
-    alert("Bienvenido Administrador");
-} else if (usuario === 'dire') {
-    alert("Bienvenido Director");
-}
+  botonCerrar.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const userId = sessionStorage.getItem("user_id");
+
+    if (userId === "admin") {
+      window.location.href = "../cordinacion/index.html";
+    } else if (userId === "dire") {
+      window.location.href = "../direccion/index.html";
+    }
+  });
+});
