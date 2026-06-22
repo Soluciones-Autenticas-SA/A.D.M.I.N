@@ -3,10 +3,43 @@ const contenedorDescripcion = document.getElementById("Descripcion");
 const formIncidencia = document.getElementById("incidenciaForm");
 const modalExito = new bootstrap.Modal(document.getElementById("modalExito"));
 
+selectIncidencia.addEventListener("change", () => {
+  contenedorDescripcion.replaceChildren();
+
+  if (selectIncidencia.value === "Otro") {
+
+    const label = document.createElement("label");
+    label.htmlFor = "otraDescripcion"; 
+    label.className = "form-label";
+    label.textContent = "Especifique la incidencia";
+
+    const textarea = document.createElement("textarea");
+    textarea.id = "otraDescripcion";
+    textarea.name = "otraDescripcion";
+    textarea.className = "form-control";
+    textarea.rows = 1;
+    textarea.placeholder = "Detalle el problema aquí...";
+    textarea.required = true;
+
+    // Aplicamos los estilos para controlar el comportamiento visual
+    textarea.style.resize = "none";
+    textarea.style.overflowY = "hidden";
+
+    // Escuchamos el evento de escritura directamente en este textarea
+    textarea.addEventListener("input", () => {
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
+    });
+
+    // Inyectamos los nodos recién creados al contenedor
+    contenedorDescripcion.appendChild(label);
+    contenedorDescripcion.appendChild(textarea);
+  }
+});
+
+
 formIncidencia.addEventListener("submit", (e) => {
   e.preventDefault();
-
-  // Aquí envian datos reales
   modalExito.show();
 });
 
@@ -16,6 +49,6 @@ document.getElementById("closePopup").addEventListener("click", () => {
 
 document.getElementById("registrarOtra").addEventListener("click", () => {
   formIncidencia.reset();
-  contenedorDescripcion.innerHTML = "";
+  contenedorDescripcion.replaceChildren(); // Limpieza segura de los elementos hijos
   modalExito.hide();
 });

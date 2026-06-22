@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,6 @@
             Complete los datos para registrar la actividad en el salón.
           </p>
         </div>
-
         <div>
           <a href="../index.html" class="btn btn-outline-secondary btn-sm"
             >Volver al Menú</a
@@ -89,16 +88,22 @@
           </div>
 
           <div class="row g-3 mb-3">
-            <div class="col-md-6" id="AñoGrupo">
-              <label for="inputAñoGrupo" class="form-label">Año y Grupo</label>
-              <input
-                type="text"
-                id="inputAñoGrupo"
-                name="AñoGrupo"
-                class="form-control"
-                placeholder="Ej: 3°A"
-                required
-              />
+            <div class="col-md-3">
+              <label for="selectAnio" class="form-label">Año</label>
+              <select id="selectAnio" name="Anio" class="form-select" required>
+                <option value="">Año...</option>
+                <option value="primero">1° Año</option>
+                <option value="segundo">2° Año</option>
+                <option value="tercero">3° Año</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Grupo</label>
+              <div id="subGrupoSelect">
+                <select class="form-select" disabled>
+                  <option>Grupo...</option>
+                </select>
+              </div>
             </div>
             <div class="col-md-6" id="Asignatura">
               <label for="inputAsignatura" class="form-label">Asignatura</label>
@@ -123,6 +128,7 @@
                     type="radio"
                     id="manana"
                     name="turno"
+                    value="Matutino"
                     checked
                   />
                   <label class="form-check-label" for="manana">Matutino</label>
@@ -133,6 +139,7 @@
                     type="radio"
                     id="tarde"
                     name="turno"
+                    value="Vespertino"
                   />
                   <label class="form-check-label" for="tarde">Vespertino</label>
                 </div>
@@ -142,6 +149,7 @@
                     type="radio"
                     id="noche"
                     name="turno"
+                    value="Nocturno"
                   />
                   <label class="form-check-label" for="noche">Nocturno</label>
                 </div>
@@ -172,14 +180,7 @@
             >
               Cancelar
             </button>
-            <button
-              id="Registrar"
-              type="submit"
-              class="btn btn-success px-4"
-              onclick="
-                window.location.href = '../RegistrarIncidencia/index.html'
-              "
-            >
+            <button id="Registrar" type="submit" class="btn btn-success px-4">
               Registrar Uso
             </button>
           </div>
