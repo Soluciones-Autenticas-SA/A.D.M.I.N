@@ -1,35 +1,22 @@
+<?php require_once __DIR__ . '/../../includes/guard.php'; ?>
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrar Uso</title>
-    <link
-      rel="stylesheet"
-      href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css"
-    />
-    <link
-      class="rounded-circle"
-      rel="icon"
-      href="../../.vscode/favicon_ADMIN/favicon.ico"
-      type="image/ico"
-    />
+    <link rel="stylesheet" href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link class="rounded-circle" rel="icon" href="../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex flex-column align-items-center py-4 bg-light">
     <div class="w-100 p-3" style="max-width: 750px">
-      <div
-        class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mb-4 w-100 text-center text-md-start"
-      >
+      <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mb-4 w-100 text-center text-md-start">
         <div class="mb-3 mb-md-0">
           <h1 class="h2 mb-1">Registro de Uso</h1>
-          <p class="text-muted mb-0">
-            Complete los datos para registrar la actividad en el salón.
-          </p>
+          <p class="text-muted mb-0">Complete los datos para registrar la actividad en el salón.</p>
         </div>
         <div>
-          <a href="../index.html" class="btn btn-outline-secondary btn-sm"
-            >Volver al Menú</a
-          >
+          <a href="../index.php" class="btn btn-outline-secondary btn-sm">Volver al Menú</a>
         </div>
       </div>
 
@@ -38,33 +25,15 @@
           <div class="row g-3 mb-3">
             <div class="col-md-4">
               <label for="fecha" class="form-label">Fecha</label>
-              <input
-                type="date"
-                id="fecha"
-                name="fecha"
-                class="form-control"
-                required
-              />
+              <input type="date" id="fecha" name="fecha" class="form-control" required />
             </div>
             <div class="col-md-4">
               <label for="horaEntrada" class="form-label">Hora Entrada</label>
-              <input
-                type="time"
-                id="horaEntrada"
-                name="horaEntrada"
-                class="form-control"
-                required
-              />
+              <input type="time" id="horaEntrada" name="horaEntrada" class="form-control" required />
             </div>
             <div class="col-md-4">
               <label for="horaSalida" class="form-label">Hora Salida</label>
-              <input
-                type="time"
-                id="horaSalida"
-                name="horaSalida"
-                class="form-control"
-                required
-              />
+              <input type="time" id="horaSalida" name="horaSalida" class="form-control" required />
             </div>
           </div>
 
@@ -107,14 +76,7 @@
             </div>
             <div class="col-md-6" id="Asignatura">
               <label for="inputAsignatura" class="form-label">Asignatura</label>
-              <input
-                type="text"
-                id="inputAsignatura"
-                name="Asignatura"
-                class="form-control"
-                placeholder="Ej: Programación"
-                required
-              />
+              <input type="text" id="inputAsignatura" name="Asignatura" class="form-control" placeholder="Ej: Programación" required />
             </div>
           </div>
 
@@ -123,71 +85,34 @@
               <span class="form-label d-block mb-2">Turno:</span>
               <div class="d-flex gap-3">
                 <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    id="manana"
-                    name="turno"
-                    value="Matutino"
-                    checked
-                  />
+                  <input class="form-check-input" type="radio" id="manana" name="turno" value="Matutino" checked />
                   <label class="form-check-label" for="manana">Matutino</label>
                 </div>
                 <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    id="tarde"
-                    name="turno"
-                    value="Vespertino"
-                  />
+                  <input class="form-check-input" type="radio" id="tarde" name="turno" value="Vespertino" />
                   <label class="form-check-label" for="tarde">Vespertino</label>
                 </div>
                 <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    id="noche"
-                    name="turno"
-                    value="Nocturno"
-                  />
+                  <input class="form-check-input" type="radio" id="noche" name="turno" value="Nocturno" />
                   <label class="form-check-label" for="noche">Nocturno</label>
                 </div>
               </div>
             </div>
             <div class="col-md-6 pt-md-4">
               <div class="form-check form-switch bg-light p-3 rounded border">
-                <input
-                  class="form-check-input ms-0 me-2"
-                  type="checkbox"
-                  id="Incidencia"
-                  name="Incidencia"
-                />
-                <label
-                  class="form-check-label fw-bold text-secondary"
-                  for="Incidencia"
-                  >¿Hubo alguna incidencia?</label
-                >
+                <input class="form-check-input ms-0 me-2" type="checkbox" id="Incidencia" name="Incidencia" />
+                <label class="form-check-label fw-bold text-secondary" for="Incidencia">¿Hubo alguna incidencia?</label>
               </div>
             </div>
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              onclick="window.location.href = '../index.html'"
-            >
-              Cancelar
-            </button>
-            <button id="Registrar" type="submit" class="btn btn-success px-4">
-              Registrar Uso
-            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button id="Registrar" type="submit" class="btn btn-success px-4">Registrar Uso</button>
           </div>
         </form>
       </section>
     </div>
-
     <script src="script.js"></script>
   </body>
 </html>

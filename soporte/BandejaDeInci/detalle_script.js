@@ -10,17 +10,17 @@ btnAceptar.addEventListener("click", function () {
 
 btnIrAsignadas.addEventListener("click", function () {
   modalPopup.hide();
-  window.location.href = "../VerIncidencias/index.html";
+  window.location.href = "../VerIncidencias/index.php";
 });
 
 const btnRechazar = document.getElementById("btnRechazar");
 btnRechazar.addEventListener("click", function (e) {
   e.preventDefault();
-  window.location.href = "../BandejaDeInci/index.html";
+  window.location.href = "../BandejaDeInci/index.php";
 });
 
 const btnContinuar = document.getElementById("btnContinuar");
 btnContinuar.addEventListener("click", function (e) {
   e.preventDefault();
-  window.location.href = "../BandejaDeInci/index.html";
+  window.location.href = "../BandejaDeInci/index.php";
 });

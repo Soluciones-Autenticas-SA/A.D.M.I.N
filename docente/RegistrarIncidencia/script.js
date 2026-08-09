@@ -44,7 +44,7 @@ formIncidencia.addEventListener("submit", (e) => {
 });
 
 document.getElementById("closePopup").addEventListener("click", () => {
-  window.location.href = "../index.html";
+  window.location.href = "../index.php";
 });
 
 document.getElementById("registrarOtra").addEventListener("click", () => {

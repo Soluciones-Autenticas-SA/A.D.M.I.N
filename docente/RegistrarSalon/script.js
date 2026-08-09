@@ -105,9 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (datosRegistro.Incidencia === "Sí") {
-      window.location.href = "../RegistrarIncidencia/index.html";
+      window.location.href = "../RegistrarIncidencia/index.php";
     } else {
-      window.location.href = "../index.html";
+      window.location.href = "../index.php";
     }
   });
 });

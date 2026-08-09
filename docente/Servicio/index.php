@@ -1,37 +1,22 @@
+<?php require_once __DIR__ . '/../../includes/guard.php'; ?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solicitar Servicio</title>
-    <link
-      rel="stylesheet"
-      href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css"
-    />
-    <link
-      rel="icon"
-      href="../../.vscode/favicon_ADMIN/favicon.ico"
-      type="image/ico"
-    />
+    <link rel="stylesheet" href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="icon" href="../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
-  <body
-    class="d-flex justify-content-center align-items-center vh-100 bg-light"
-  >
+  <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
     <div class="card w-100 p-3" style="max-width: 750px">
-      <div
-        class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-4"
-      >
+      <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-4">
         <div>
           <h1 class="h2 mb-1">Formulario de Solicitud de Servicio</h1>
-          <p class="text-muted mb-0">
-            Complete el formulario para solicitar un servicio en un salón
-            específico.
-          </p>
+          <p class="text-muted mb-0">Complete el formulario para solicitar un servicio en un salón específico.</p>
         </div>
         <div>
-          <a href="../index.html" class="btn btn-outline-secondary text-nowrap"
-            >Volver al Menú</a
-          >
+          <a href="../index.php" class="btn btn-outline-secondary text-nowrap">Volver al Menú</a>
         </div>
       </div>
 
@@ -55,41 +40,20 @@
 
           <div class="mb-3">
             <label for="fecha" class="form-label">Fecha</label>
-            <input
-              type="date"
-              id="fecha"
-              name="fecha"
-              class="form-control"
-              required
-            />
+            <input type="date" id="fecha" name="fecha" class="form-control" required />
           </div>
 
           <div class="mb-4">
             <label for="descripcion" class="form-label">Descripción</label>
-            <textarea
-              name="descripcion"
-              id="descripcion"
-              class="form-control"
-              rows="5"
-              required
-            ></textarea>
+            <textarea name="descripcion" id="descripcion" class="form-control" rows="5" required></textarea>
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              onclick="window.location.href = '../index.html'"
-            >
-              Cancelar
-            </button>
-            <button type="submit" class="btn btn-primary">
-              Enviar Solicitud
-            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
           </div>
         </form>
       </section>
     </div>
-  </body>
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </html>

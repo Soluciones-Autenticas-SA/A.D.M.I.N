@@ -1,10 +1,13 @@
+// USER_ID es embebido por PHP en InfoIncidencias/index.php como:
+//   <script>const USER_ID = "<?= htmlspecialchars($_SESSION['user_id']) ?>";</script>
+
 const volverMenuBtn = document.getElementById("volver-menu");
 
 volverMenuBtn.addEventListener("click", (e) => {
   e.preventDefault();
-  if (sessionStorage.getItem("user_id") === "dire") {
-    window.location.href = "../../direccion/index.html";
-  } else if (sessionStorage.getItem("user_id") === "soporte") {
-    window.location.href = "../index.html";
+  if (USER_ID === "dire") {
+    window.location.href = "../../direccion/index.php";
+  } else if (USER_ID === "soporte" || USER_ID === "admin") {
+    window.location.href = "../index.php";
   }
 });

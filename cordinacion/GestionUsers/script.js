@@ -6,7 +6,7 @@ const modalPopUpConfirmacionUsuario = new bootstrap.Modal(document.getElementByI
 const BtnAddOtro = document.getElementById("BtnAgregarOtro");
 const BtnSalir = document.getElementById("BtnSalir");
 
- // Aca es para llamar al popup cuando queres agregar un usuario nuevo, el boton esta en el index.html
+ // Aca es para llamar al popup cuando queres agregar un usuario nuevo, el boton esta en el index.php
 BtnaddUser.addEventListener('click', function () {
     modalPopupAgrUsr.show();
 });
