@@ -27,7 +27,7 @@ $USERS = [
  */
 function getRedirectByRole(string $userId): string
 {
-    $base = '/proyectoAdmin/A.D.M.I.N';
+    $base = '/A.D.M.I.N';
 
     return match ($userId) {
         'docente' => "$base/docente/index.php",
