@@ -1,7 +1,2 @@
-const salir = document.getElementById("logoutBtn");
-
-salir.addEventListener("click", (e) => {
-  e.preventDefault();
-  sessionStorage.removeItem("user_id");
-  window.location.href = "../login/index.html";
-});
+// El logout se maneja con href directo a logout.php en el HTML.
+// No se requiere lógica JS adicional para esta página.

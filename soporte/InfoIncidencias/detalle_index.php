@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../includes/guard.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,33 +11,30 @@
 <body class="d-flex justify-content-center align-items-center vh-100 bg-light text-dark">
 
     <div class="position-absolute top-0 end-0 mt-3 me-3">
-        <a href="index.html" class="btn btn-outline-secondary">Volver al Menu</a>
+        <a href="index.php" class="btn btn-outline-secondary">Volver al Menu</a>
     </div>
 
     <div class="w-100 p-3" style="max-width: 850px;">
-        
         <section class="card p-4 shadow-sm border border-secondary rounded-3 bg-white">
-            
             <h1 class="h2 mb-4">Detalle de la Incidencia #12345</h1>
-            
             <div class="mb-3">
                 <p class="mb-2"><strong>Descripcion:</strong> El sistema se reinicia inesperadamente.</p>
                 <p class="mb-2"><strong>Fecha de Resolución:</strong> 2024-06-15</p>
                 <p class="mb-2"><strong>Horario de resolución:</strong> 10:30am</p>
                 <p class="mb-3">
-                    <strong>Estado:</strong> 
+                    <strong>Estado:</strong>
                     <span class="badge bg-success px-2.5 py-1.5 fs-6 align-middle">Resuelta</span>
                 </p>
                 <p><strong class="mb-2">Tecnico:</strong> Juan Pérez</p>
                 <hr class="text-secondary my-3">
-                
                 <p class="mb-0"><strong>Solución Implementada:</strong> Se actualizo el controlador de la tarjeta grafica y se realizaron pruebas de estabilidad.</p>
             </div>
-
         </section>
     </div>
 
 <script src="../../.vscode/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
-<script src="script.js"></script>    
+<!-- USER_ID embebido para script.js -->
+<script>const USER_ID = "<?= htmlspecialchars($_SESSION['user_id']) ?>";</script>
+<script src="script.js"></script>
 </body>
 </html>

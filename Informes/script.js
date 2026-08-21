@@ -1,4 +1,4 @@
-const userType = document.getElementById("user-info");
+// USER_ID es embebido por PHP en Informes/index.php
 
 document.addEventListener("DOMContentLoaded", () => {
   const botonCerrar = document.getElementById("user_info");
@@ -6,12 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   botonCerrar.addEventListener("click", (event) => {
     event.preventDefault();
 
-    const userId = sessionStorage.getItem("user_id");
-
-    if (userId === "admin") {
-      window.location.href = "../cordinacion/index.html";
-    } else if (userId === "dire") {
-      window.location.href = "../direccion/index.html";
+    if (USER_ID === "admin") {
+      window.location.href = "../cordinacion/index.php";
+    } else if (USER_ID === "dire") {
+      window.location.href = "../direccion/index.php";
+    } else {
+      // Fallback: cualquier otro rol vuelve al login limpio
+      window.location.href = "/proyectoAdmin/A.D.M.I.N/includes/logout.php";
     }
   });
 });

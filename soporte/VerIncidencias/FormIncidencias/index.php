@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../includes/guard.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,6 @@
     <title>Formulario De Incidencias</title>
     <link rel="stylesheet" href="../../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <link rel="icon" href="../../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico">
-
 </head>
 <body>
     <section class="container p-4 d-flex flex-column align-items-center">
@@ -14,9 +14,8 @@
         <p>Complete el formulario para reportar una nueva incidencia.</p>
 
         <section class="position-absolute top-0 end-0 mt-3 me-3">
-            <a href="../index.html" class="btn btn-outline-secondary mb-3">Volver a la Bandeja</a>
+            <a href="../index.php" class="btn btn-outline-secondary mb-3">Volver a la Bandeja</a>
         </section>
-    </section>    
     </section>
     <section class="container" style="max-width: 900px;">
         <section class="card p-3 shadow-sm">
@@ -33,9 +32,9 @@
                             <input type="time" class="form-control" id="hora" required>
                         </div>
                     </div>
-                </section>   
+                </section>
                 <div class="mb-3">
-                    <h5 class="card-title   ">Descripción de la resolución de la incidencia</h5>
+                    <h5 class="card-title">Descripción de la resolución de la incidencia</h5>
                     <textarea class="form-control" id="descripcion" rows="4" placeholder="Describa la resolución de la incidencia..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Reportar Incidencia</button>
@@ -44,9 +43,6 @@
     </section>
 
     <script src="../../../.vscode/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="form_script.js"></script>
-
-
 </body>
 </html>

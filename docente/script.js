@@ -1,16 +1,12 @@
+// El logout se maneja con href directo a logout.php en el HTML.
+
 const solicitarBtn = document.getElementById("Solicitar");
 const registrarBtn = document.getElementById("Registrar");
-const logoutBtn = document.getElementById("btnLogout");
-
-logoutBtn.addEventListener("click", function () {
-  sessionStorage.removeItem("user_id");
-  window.location.href = "../login/index.html";
-});
 
 solicitarBtn.addEventListener("click", function () {
-  window.location.href = "Servicio/index.html";
+  window.location.href = "Servicio/index.php";
 });
 
 registrarBtn.addEventListener("click", function () {
-  window.location.href = "RegistrarSalon/index.html";
+  window.location.href = "RegistrarSalon/index.php";
 });

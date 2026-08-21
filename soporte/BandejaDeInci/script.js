@@ -2,13 +2,8 @@ const elementosPorPagina = 10;
 const paginasPorBloque = 10;
 
 let paginaActual = 1;
-
-const tbodyTabla = document.getElementById("cuerpo-tabla");
-const containerPaginacion = document.getElementById("pagination-container");
-
-const filasOmitidas = tbodyTabla ? [...tbodyTabla.querySelectorAll("tr")] : [];
-const totalElementos = filasOmitidas.length; 
-const totalPaginas = Math.ceil(totalElementos / elementosPorPagina);
+let filasOmitidas = [];
+let totalPaginas = 0;
 
 function filtrarTabla() {
   if (filasOmitidas.length === 0) return;
@@ -17,15 +12,12 @@ function filtrarTabla() {
   const indiceFin = indiceInicio + elementosPorPagina;
 
   filasOmitidas.forEach((fila, index) => {
-    if (index >= indiceInicio && index < indiceFin) {
-      fila.style.display = ""; 
-    } else {
-      fila.style.display = "none"; 
-    }
+    fila.style.display = index >= indiceInicio && index < indiceFin ? "" : "none";
   });
 }
 
 function generarPaginacion() {
+  const containerPaginacion = document.getElementById("pagination-container");
   if (!containerPaginacion) return;
   containerPaginacion.textContent = "";
 
@@ -49,10 +41,8 @@ function generarPaginacion() {
   const paginaInicio = bloqueActual * paginasPorBloque + 1;
   const paginaFin = Math.min(paginaInicio + paginasPorBloque - 1, totalPaginas);
 
-  // Números de Página
   for (let i = paginaInicio; i <= paginaFin; i++) {
     const li = document.createElement("li");
-
     if (i === paginaActual) {
       li.className = "page-item active";
       li.setAttribute("aria-current", "page");
@@ -94,8 +84,6 @@ function generarPaginacion() {
 
 function cambiarPagina(nuevaPagina) {
   paginaActual = nuevaPagina;
-
-  // Actualiza la barra de navegación de forma estética sin recargar
   const nuevaUrl =
     window.location.protocol +
     "//" +
@@ -103,25 +91,32 @@ function cambiarPagina(nuevaPagina) {
     window.location.pathname +
     `?id=${nuevaPagina}`;
   window.history.pushState({ path: nuevaUrl }, "", nuevaUrl);
-
   filtrarTabla();
   generarPaginacion();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const tbodyTabla = document.getElementById("cuerpo-tabla");
+  const tabla = document.getElementById("tabla-incidencias");
+
+  if (tbodyTabla) {
+    filasOmitidas = [...tbodyTabla.querySelectorAll("tr")];
+    totalPaginas = Math.ceil(filasOmitidas.length / elementosPorPagina);
+  }
+
   const urlParams = new URLSearchParams(window.location.search);
   paginaActual = parseInt(urlParams.get("id")) || 1;
 
   filtrarTabla();
   generarPaginacion();
-});
 
-const tabla = document.getElementById("tabla-incidencias");
-
-tabla.addEventListener("click", function (event) {
-  const fila = event.target.closest(".fila-clickable");
-  if (fila) {
-    const id = fila.getAttribute("data-id");
-    window.location.href = `detalle_index.html?id=${id}`;
+  if (tabla) {
+    tabla.addEventListener("click", function (event) {
+      const fila = event.target.closest(".fila-clickable");
+      if (fila) {
+        const id = fila.getAttribute("data-id");
+        window.location.href = `detalle_index.php?id=${id}`;
+      }
+    });
   }
 });

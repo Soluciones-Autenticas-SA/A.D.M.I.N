@@ -1,29 +1,19 @@
+<?php require_once __DIR__ . '/../../includes/guard.php'; ?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestionar Usuarios</title>
-    <link
-      rel="stylesheet"
-      href="  ../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css"
-    />
-    <link
-      rel="icon"
-      href="../.vscode/favicon_ADMIN/favicon.ico"
-      type="image/ico"
-    />
+    <link rel="stylesheet" href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="icon" href="../.vscode/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <div class="container">
       <h1 class="text-center h1 mt-4 mt-md-2">Gestionar Usuarios</h1>
 
-      <section
-        class="position-md-absolute top-0 end-0 mt-3 me-3 text-center w-100 w-md-auto"
-      >
-        <a href="../index.html" class="btn btn-outline-secondary btn-sm mb-3"
-          >Volver al Panel</a
-        >
+      <section class="position-md-absolute top-0 end-0 mt-3 me-3 text-center w-100 w-md-auto">
+        <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3">Volver al Panel</a>
       </section>
 
       <section class="card p-2 shadow-sm">
@@ -43,30 +33,20 @@
               <td>John Doe</td>
               <td>Docente</td>
               <td class="text-end">
-  <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
-    <button class="btn btn-outline-primary btn-sm w-100 w-md-auto">Editar</button>
-    <button class="btn btn-outline-danger btn-sm w-100 w-md-auto">Eliminar</button>
-  </div>
-</td>
+                <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
+                  <button class="btn btn-outline-primary btn-sm w-100 w-md-auto">Editar</button>
+                  <button class="btn btn-outline-danger btn-sm w-100 w-md-auto">Eliminar</button>
+                </div>
+              </td>
             </tr>
-            <!-- Aquí se llenará dinámicamente la lista de usuarios -->
           </tbody>
         </table>
-
-        <button class="btn btn-primary" id="addUserButton">
-          Agregar Usuario
-        </button>
+        <button class="btn btn-primary" id="addUserButton">Agregar Usuario</button>
       </section>
     </div>
 
-    <!-- Modal para agregar usuario -->
-    <div
-      class="modal fade"
-      id="modalAgregandoUsuario"
-      tabindex="-1"
-      aria-hidden="true"
-      data-bs-backdrop="static"
-    >
+    <!-- Modal agregar usuario -->
+    <div class="modal fade" id="modalAgregandoUsuario" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content p-2">
           <div class="modal-header border-0 pb-0">
@@ -93,58 +73,27 @@
               </div>
             </form>
           </div>
-          <div
-            class="modal-footer border-0 d-flex justify-content-between pt-3"
-          >
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              data-bs-dismiss="modal"
-              id="btnConfirmar"
-            >
-              Confirmar
-            </button>
-            <button type="button" class="btn btn-primary" id="btnCancelar">
-              Cancelar
-            </button>
+          <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="btnConfirmar">Confirmar</button>
+            <button type="button" class="btn btn-primary" id="btnCancelar">Cancelar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal de confirmación después de agregar un usuario -->
-    <div
-      class="modal fade"
-      id="modalConfirmacionUsuario"
-      tabindex="-1"
-      aria-hidden="true"
-      data-bs-backdrop="static"
-    >
+    <!-- Modal confirmación usuario agregado -->
+    <div class="modal fade" id="modalConfirmacionUsuario" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content p-2">
           <div class="modal-header border-0 pb-0">
             <h5 class="modal-title fw-bold text-success">Agregando Usuario</h5>
           </div>
           <div class="modal-body">
-            <p class="mb-0">
-              El usuario se ha agregado correctamente. ¿Qué deseas hacer a
-              continuación?
-            </p>
+            <p class="mb-0">El usuario se ha agregado correctamente. ¿Qué deseas hacer a continuación?</p>
           </div>
-          <div
-            class="modal-footer border-0 d-flex justify-content-between pt-3"
-          >
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              data-bs-dismiss="modal"
-              id="BtnAgregarOtro"
-            >
-              Agregar Otro
-            </button>
-            <button type="button" class="btn btn-primary" id="BtnSalir">
-              Salir
-            </button>
+          <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="BtnAgregarOtro">Agregar Otro</button>
+            <button type="button" class="btn btn-primary" id="BtnSalir">Salir</button>
           </div>
         </div>
       </div>

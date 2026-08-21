@@ -9,7 +9,7 @@ btnEliminar.addEventListener('click', function () {
 const btnConfirmar = document.getElementById('btnConfirmar');
 btnConfirmar.addEventListener('click', function() {
     alert("Incidencia eliminada con éxito");
-    window.location.href = "../VerIncidencias/index.html"; 
+    window.location.href = "../VerIncidencias/index.php"; 
 });
 
 const btnCancelar = document.getElementById('btnCancelar');
@@ -20,5 +20,5 @@ btnCancelar.addEventListener('click', function() {
 btnResuelto.addEventListener('click', async function() {
     alert("Abriendo formulario para marcar como resuelto...");
     await new Promise(resolve => setTimeout(resolve, 1000)); // Simula la espera de abrir el formulario
-    window.location.href = "FormIncidencias/index.html"; 
+    window.location.href = "FormIncidencias/index.php"; 
 });

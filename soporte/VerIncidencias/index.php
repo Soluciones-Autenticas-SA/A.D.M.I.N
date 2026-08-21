@@ -1,18 +1,12 @@
+<?php require_once __DIR__ . '/../../includes/guard.php'; ?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ver Incidencias</title>
-    <link
-      rel="stylesheet"
-      href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css"
-    />
-    <link
-      rel="icon"
-      href="../../.vscode/favicon_ADMIN/favicon.ico"
-      type="image/ico"
-    />
+    <link rel="stylesheet" href="../../.vscode/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="icon" href="../../.vscode/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <section class="container p-4 d-flex flex-column align-items-center">
@@ -20,20 +14,15 @@
       <p>Lista de incidencias asignadas.</p>
 
       <section class="position-absolute top-0 end-0 mt-3 me-3">
-        <a href="../index.html" class="btn btn-outline-secondary mb-3"
-          >Ir al Menu General</a
-        >
+        <a href="../index.php" class="btn btn-outline-secondary mb-3">Ir al Menu General</a>
       </section>
       <section class="position-absolute top-0 start-0 mt-3 ms-3">
-        <a class="btn btn-outline-danger mb-3" id="btnLogout">LogOut</a>
+        <a class="btn btn-outline-danger mb-3" href="/proyectoAdmin/A.D.M.I.N/includes/logout.php">LogOut</a>
       </section>
     </section>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
-        <table
-          class="table table-striped table-hover mb-0"
-          id="tabla-incidencias-asignadas"
-        >
+        <table class="table table-striped table-hover mb-0" id="tabla-incidencias-asignadas">
           <thead>
             <tr>
               <th>ID</th>
@@ -48,16 +37,13 @@
               <td>Incidencia de ejemplo 1</td>
               <td><span class="badge bg-success">Asignada</span></td>
               <td class="text-end">
-                <button class="btn btn-outline-info btn-sm">
-                  Ver detalles
-                </button>
+                <button class="btn btn-outline-info btn-sm">Ver detalles</button>
               </td>
             </tr>
           </tbody>
         </table>
       </section>
     </section>
-    <section></section>
     <script src="script.js"></script>
   </body>
 </html>
