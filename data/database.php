@@ -18,15 +18,20 @@ function getDatabaseConnection(): mysqli
         )'
     );
 
-    $nombre = 'admin';
-    $contrasena = password_hash('admin123', PASSWORD_DEFAULT);
-    $rol = 'admin';
-    $statement = $connection->prepare(
-        'INSERT IGNORE INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
-    );
-    $statement->bind_param('sss', $nombre, $contrasena, $rol);
-    $statement->execute();
-    $statement->close();
+    $result = $connection->query('SELECT COUNT(*) AS total FROM USUARIO');
+    $totalUsers = (int) $result->fetch_assoc()['total'];
+
+    if ($totalUsers === 0) {
+        $nombre = 'coordinacion';
+        $contrasena = password_hash('coordinacion123', PASSWORD_DEFAULT);
+        $rol = 'coordinacion';
+        $statement = $connection->prepare(
+            'INSERT INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
+        );
+        $statement->bind_param('sss', $nombre, $contrasena, $rol);
+        $statement->execute();
+        $statement->close();
+    }
 
     return $connection;
 }

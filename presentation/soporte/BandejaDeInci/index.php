@@ -36,6 +36,8 @@
               <td class="text-end">
                 <button class="btn btn-outline-info btn-sm">Ver detalles</button>
               </td>
+              
+
             </tr>
             <?php endfor; ?>
           </tbody>

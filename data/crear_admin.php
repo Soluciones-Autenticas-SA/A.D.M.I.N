@@ -2,9 +2,9 @@
 
 require_once __DIR__ . '/database.php';
 
-$nombre = 'admin';
-$contrasena = 'admin123';
-$rol = 'admin';
+$nombre = 'coordinacion';
+$contrasena = 'coordinacion123';
+$rol = 'coordinacion';
 
 $connection = getDatabaseConnection();
 $statement = $connection->prepare(
@@ -15,4 +15,4 @@ $contrasenaHasheada = password_hash($contrasena, PASSWORD_DEFAULT);
 $statement->bind_param('sss', $nombre, $contrasenaHasheada, $rol);
 $statement->execute();
 
-echo "Usuario admin creado correctamente.\n";
+echo "Usuario coordinacion creado correctamente.\n";

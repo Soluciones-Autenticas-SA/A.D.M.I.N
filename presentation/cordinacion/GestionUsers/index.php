@@ -6,12 +6,17 @@ $users = getUsers();
 
 $message = match ($_GET['success'] ?? '') {
   'created' => 'Usuario creado correctamente.',
+  'deleted' => 'Usuario eliminado correctamente.',
+  'updated' => 'Usuario actualizado correctamente.',
   default => '',
 };
 $error = match ($_GET['error'] ?? '') {
   'empty' => 'Completá todos los campos y elegí un rol válido.',
   'duplicate' => 'Ya existe un usuario con ese nombre.',
   'database' => 'No se pudo guardar el usuario.',
+  'admin_exists' => 'Solo puede existir un usuario con rol coordinacion.',
+  'protected' => 'El usuario admin no se puede eliminar.',
+  'related' => 'No se puede eliminar: el usuario tiene registros relacionados.',
   default => '',
 };
 ?>
@@ -55,8 +60,17 @@ $error = match ($_GET['error'] ?? '') {
             <td><?= htmlspecialchars(ucfirst($user['rol'])) ?></td>
             <td class="text-end">
               <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
-                <button class="btn btn-outline-primary btn-sm w-100 w-md-auto" id="BtnEditarUsuario">Editar</button>
-                <button class="btn btn-outline-danger btn-sm w-100 w-md-auto" id="BtnBorrarUsuario">Eliminar</button>
+                <button class="btn btn-outline-primary btn-sm w-100 w-md-auto btn-editar-usuario"
+                  data-nombre="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
+                  data-rol="<?= htmlspecialchars(strtolower($user['rol']), ENT_QUOTES, 'UTF-8') ?>"
+                  data-bs-toggle="modal" data-bs-target="#modalEditandoUsuario"
+                  data-nombre-original="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
+                  type="button"
+                  onclick="document.getElementById('nombreActualEdit').value = this.dataset.nombreOriginal; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['admin', 'coordinacion'].includes(this.dataset.rol); document.getElementById('rolAdminEdit').value = this.dataset.rol; document.getElementById('contraEdit').value = '';">Editar</button>
+                <?php if (!in_array(strtolower($user['rol']), ['admin', 'coordinacion'], true)): ?>
+                  <button class="btn btn-outline-danger btn-sm w-100 w-md-auto btn-borrar-usuario"
+                    data-nombre="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>">Eliminar</button>
+                <?php endif; ?>
               </div>
             </td>
           </tr>
@@ -77,12 +91,12 @@ $error = match ($_GET['error'] ?? '') {
         <div class="modal-body">
           <form id="formAgregarUsuario" action="../../../business/crear_usuario.php" method="post">
             <div class="mb-3">
-              <label for="contrasena" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="contrasena" name="contrasena" required />
-            </div>
-            <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>
               <input type="text" class="form-control" id="nombre" name="nombre" required />
+            </div>
+            <div class="mb-3">
+              <label for="contrasena" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="contrasena" name="contrasena" required />
             </div>
             <div class="mb-3">
               <label for="rol" class="form-label">Rol</label>
@@ -90,7 +104,7 @@ $error = match ($_GET['error'] ?? '') {
                 <option value="">Seleccionar rol</option>
                 <option value="docente">Docente</option>
                 <option value="soporte">Soporte</option>
-                <option value="admin">Coordinador</option>
+                <option value="coordinacion">Coordinación</option>
                 <option value="dire">Dirección</option>
               </select>
             </div>
@@ -132,30 +146,33 @@ $error = match ($_GET['error'] ?? '') {
           <h5 class="modal-title fw-bold text-primary">Editar Usuario</h5>
         </div>
         <div class="modal-body">
-          <form id="formEditarUsuario">
+          <form id="formEditarUsuario" action="../../../business/editar_usuario.php" method="post">
             <div class="mb-3">
-              <label for="ciEditar" class="form-label">CI</label>
-              <input type="text" class="form-control" id="ciEditar" required />
+              <label for="nombreEdit" class="form-label">Nombre de usuario</label>
+              <input type="hidden" id="nombreActualEdit" name="nombre_actual" />
+              <input type="text" class="form-control" id="nombreEdit" name="nombre" required />
             </div>
             <div class="mb-3">
-              <label for="nombreEditar" class="form-label">Nombre</label>
-              <input type="text" class="form-control" id="nombreEditar" required />
+              <label for="nombreEditar" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="contraEdit" name="contrasena" placeholder="Nueva contraseña" />
             </div>
             <div class="mb-3">
               <label for="rolEditar" class="form-label">Rol</label>
-              <select class="form-control" id="rolEditar" required>
+              <select class="form-control" id="rolEditar" name="rol" required>
                 <option value="">Seleccionar rol</option>
-                <option value="Docente">Docente</option>
-                <option value="Tecnico">Tecnico</option>
-                <option value="Coordinador">Coordinador</option>
+                <option value="docente">Docente</option>
+                <option value="soporte">Soporte</option>
+                <option value="coordinacion">Coordinación</option>
+                <option value="dire">Dirección</option>
               </select>
+              <input type="hidden" id="rolAdminEdit" name="rol_admin" />
             </div>
           </form>
         </div>
         <div class="modal-footer border-0 d-flex justify-content-between pt-3">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
             id="btnCancelarEditar">Cancelar</button>
-          <button type="button" class="btn btn-primary" id="btnGuardarCambios">Guardar Cambios</button>
+          <button type="submit" form="formEditarUsuario" class="btn btn-primary" id="btnGuardarCambios">Guardar Cambios</button>
         </div>
       </div>
     </div>
@@ -173,7 +190,10 @@ $error = match ($_GET['error'] ?? '') {
         <div class="modal-footer border-0 d-flex justify-content-between pt-3">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
             id="btnCancelarBorrar">Cancelar</button>
-          <button type="button" class="btn btn-danger" id="btnConfirmarBorrar">Eliminar</button>
+          <form action="../../../business/eliminar_usuario.php" method="post">
+            <input type="hidden" name="nombre" id="nombreUsuarioBorrar">
+            <button type="submit" class="btn btn-danger" id="btnConfirmarBorrar">Eliminar</button>
+          </form>
         </div>
       </div>
     </div>
@@ -181,7 +201,7 @@ $error = match ($_GET['error'] ?? '') {
 
 
   <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 
 
 </body>

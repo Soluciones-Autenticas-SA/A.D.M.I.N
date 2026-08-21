@@ -14,14 +14,14 @@ const BtnSalir = document.getElementById("BtnSalir");
 const modalPopupEditarUsr = new bootstrap.Modal(
   document.getElementById("modalEditandoUsuario"),
 );
-const BtnEditUsr = document.getElementById("BtnEditarUsuario");
-const BtnBorrarUsr = document.getElementById("BtnBorrarUsuario");
+const botonesEditarUsr = document.querySelectorAll(".btn-editar-usuario");
+const botonesBorrarUsr = document.querySelectorAll(".btn-borrar-usuario");
 const modalPopupBorrarUsr = new bootstrap.Modal(
   document.getElementById("modalBorrandoUsuario"),
 );
-const btnConfirmarBorrar = document.getElementById("btnConfirmarBorrar");
 const btnCancelarBorrar = document.getElementById("btnCancelarBorrar");
 const btnGuardarCambios = document.getElementById("btnGuardarCambios");
+const formEditarUsuario = document.getElementById("formEditarUsuario");
 
 // Aca es para llamar al popup cuando queres agregar un usuario nuevo, el boton esta en el index.php
 BtnaddUser.addEventListener("click", function () {
@@ -42,14 +42,31 @@ BtnSalir.addEventListener("click", function () {
   modalPopUpConfirmacionUsuario.hide();
 });
 
-BtnEditUsr.addEventListener("click", function () {
-  modalPopupEditarUsr.show();
-});
+botonesEditarUsr.forEach((boton) =>
+  boton.addEventListener("click", function () {
+    document.getElementById("nombreEdit").value = boton.dataset.nombre;
+    document.getElementById("nombreActualEdit").value =
+      boton.dataset.nombreOriginal;
+    document.getElementById("rolEditar").value = boton.dataset.rol;
+    document.getElementById("rolEditar").disabled = [
+      "admin",
+      "coordinacion",
+    ].includes(boton.dataset.rol);
+    document.getElementById("rolAdminEdit").value = boton.dataset.rol;
+    document.getElementById("contraEdit").value = "";
+    modalPopupEditarUsr.show();
+  }),
+);
 
-BtnBorrarUsr.addEventListener("click", function () {
-  modalPopupBorrarUsr.show();
-});
+botonesBorrarUsr.forEach((boton) =>
+  boton.addEventListener("click", function () {
+    document.getElementById("nombreUsuarioBorrar").value = boton.dataset.nombre;
+    modalPopupBorrarUsr.show();
+  }),
+);
 
-btnConfirmarBorrar.addEventListener("click", function () {
-  modalPopupBorrarUsr.hide();
+formEditarUsuario.addEventListener("submit", function (event) {
+  if (!window.confirm("¿Estás seguro de guardar estos cambios?")) {
+    event.preventDefault();
+  }
 });
