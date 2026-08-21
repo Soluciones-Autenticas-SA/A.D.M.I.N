@@ -1,4 +1,20 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/users.php';
+
+$users = getUsers();
+
+$message = match ($_GET['success'] ?? '') {
+  'created' => 'Usuario creado correctamente.',
+  default => '',
+};
+$error = match ($_GET['error'] ?? '') {
+  'empty' => 'Completá todos los campos y elegí un rol válido.',
+  'duplicate' => 'Ya existe un usuario con ese nombre.',
+  'database' => 'No se pudo guardar el usuario.',
+  default => '',
+};
+?>
 <!doctype html>
 <html lang="en">
 
@@ -20,6 +36,8 @@
 
     <section class="card p-2 shadow-sm">
       <h2>Lista de Usuarios</h2>
+      <?php if ($message): ?><div class="alert alert-success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
+      <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
       <table class="table table-striped">
         <thead>
           <tr>
@@ -30,10 +48,11 @@
           </tr>
         </thead>
         <tbody id="userTableBody">
+          <?php foreach ($users as $user): ?>
           <tr>
-            <td>1</td>
-            <td>John Doe</td>
-            <td>Docente</td>
+            <td>-</td>
+            <td><?= htmlspecialchars($user['nombre']) ?></td>
+            <td><?= htmlspecialchars(ucfirst($user['rol'])) ?></td>
             <td class="text-end">
               <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
                 <button class="btn btn-outline-primary btn-sm w-100 w-md-auto" id="BtnEditarUsuario">Editar</button>
@@ -41,6 +60,7 @@
               </div>
             </td>
           </tr>
+          <?php endforeach; ?>
         </tbody>
       </table>
       <button class="btn btn-primary" id="addUserButton">Agregar Usuario</button>
@@ -55,28 +75,29 @@
           <h5 class="modal-title fw-bold text-success">Agregar Usuario</h5>
         </div>
         <div class="modal-body">
-          <form id="formAgregarUsuario">
+          <form id="formAgregarUsuario" action="../../../business/crear_usuario.php" method="post">
             <div class="mb-3">
-              <label for="ci" class="form-label">CI</label>
-              <input type="text" class="form-control" id="ci" required />
+              <label for="contrasena" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="contrasena" name="contrasena" required />
             </div>
             <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>
-              <input type="text" class="form-control" id="nombre" required />
+              <input type="text" class="form-control" id="nombre" name="nombre" required />
             </div>
             <div class="mb-3">
               <label for="rol" class="form-label">Rol</label>
-              <select class="form-control" id="rol" required>
+              <select class="form-control" id="rol" name="rol" required>
                 <option value="">Seleccionar rol</option>
-                <option value="Docente">Docente</option>
-                <option value="Tecnico">Tecnico</option>
-                <option value="Coordinador">Coordinador</option>
+                <option value="docente">Docente</option>
+                <option value="soporte">Soporte</option>
+                <option value="admin">Coordinador</option>
+                <option value="dire">Dirección</option>
               </select>
             </div>
           </form>
         </div>
         <div class="modal-footer border-0 d-flex justify-content-between pt-3">
-          <button type="button" class="btn btn-primary" id="btnConfirmar">Confirmar</button>
+          <button type="submit" form="formAgregarUsuario" class="btn btn-primary" id="btnConfirmar">Confirmar</button>
           <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
         </div>
       </div>

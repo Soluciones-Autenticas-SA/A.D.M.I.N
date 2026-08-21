@@ -23,9 +23,18 @@ if ($username === '' || $password === '') {
     exit;
 }
 
-if (isset($USERS[$username]) && $USERS[$username]['password'] === $password) {
+try {
+    $user = authenticateUser($username, $password);
+} catch (mysqli_sql_exception $exception) {
+    error_log($exception->getMessage());
+    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php?error=database');
+    exit;
+}
+
+if ($user !== null) {
     session_regenerate_id(true);
-    $_SESSION['user_id'] = $USERS[$username]['user_id'];
+    $_SESSION['user_id'] = $user['user_id'];
+    $_SESSION['username'] = $user['username'];
     header('Location: ' . getRedirectByRole($_SESSION['user_id']));
     exit;
 }

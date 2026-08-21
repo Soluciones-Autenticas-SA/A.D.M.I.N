@@ -11,7 +11,11 @@ if (isset($_SESSION['user_id'])) {
 
 $error = '';
 if (isset($_GET['error'])) {
-    $error = $_GET['error'] === 'invalid' ? 'Credenciales incorrectas.' : 'Completá ambos campos.';
+    $error = match ($_GET['error']) {
+        'invalid' => 'Credenciales incorrectas.',
+        'database' => 'No se pudo conectar con la base de datos.',
+        default => 'Completá ambos campos.',
+    };
 }
 ?>
 <!DOCTYPE html>
