@@ -127,7 +127,7 @@ function getRedirectByRole(string $userId): string
     return match ($userId) {
         'docente' => "$base/docente/index.php",
         'soporte' => "$base/soporte/BandejaDeInci/index.php",
-        'coordinacion', 'admin' => "$base/cordinacion/index.php",
+        'coordinacion', 'admin' => "$base/coordinacion/index.php",
         'dire'    => "$base/direccion/index.php",
         default   => "$base/login/index.php",
     };

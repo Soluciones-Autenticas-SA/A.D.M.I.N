@@ -4,10 +4,10 @@
  * Incluir con require_once al inicio de cada página protegida.
  *
  * Uso según profundidad del archivo que lo incluye:
- *   Nivel 1 (ej: presentation/cordinacion/index.php):
+ *   Nivel 1 (ej: presentation/coordinacion/index.php):
  *     require_once __DIR__ . '/../../business/guard.php';
  *
- *   Nivel 2 (ej: presentation/cordinacion/GestionUsers/index.php):
+ *   Nivel 2 (ej: presentation/coordinacion/GestionUsers/index.php):
  *     require_once __DIR__ . '/../../business/guard.php';
  *
  *   Nivel 3 (ej: presentation/soporte/VerIncidencias/FormIncidencias/index.php):

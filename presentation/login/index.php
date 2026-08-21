@@ -25,6 +25,7 @@ if (isset($_GET['error'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login A.D.M.I.N.</title>
     <link rel="stylesheet" href="../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/custom-fonts.css">
     <link rel="icon" href="../assets/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body class="vh-100 d-flex justify-content-center align-items-center bg-light">

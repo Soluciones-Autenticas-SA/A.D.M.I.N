@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id']) || !in_array($_SESSION['user_id'], ['coordinaci
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php');
+    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php');
     exit;
 }
 
@@ -19,21 +19,21 @@ $role = strtolower(trim($_POST['rol'] ?? ''));
 $allowedRoles = ['docente', 'soporte', 'coordinacion', 'dire'];
 
 if ($username === '' || $password === '' || !in_array($role, $allowedRoles, true)) {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php?error=empty');
+    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php?error=empty');
     exit;
 }
 
 try {
     createUser($username, $password, $role);
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php?success=created');
+    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php?success=created');
 } catch (mysqli_sql_exception $exception) {
     if ($exception->getCode() === 1062) {
-        header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php?error=duplicate');
+        header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php?error=duplicate');
     } else {
         error_log($exception->getMessage());
-        header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php?error=database');
+        header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php?error=database');
     }
 } catch (RuntimeException $exception) {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php?error=admin_exists');
+    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php?error=admin_exists');
 }
 exit;

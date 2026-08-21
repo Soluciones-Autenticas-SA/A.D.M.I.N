@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
 
     if (USER_ID === "admin" || USER_ID === "coordinacion") {
-      window.location.href = "../cordinacion/index.php";
+      window.location.href = "../coordinacion/index.php";
     } else if (USER_ID === "dire") {
       window.location.href = "../direccion/index.php";
     } else {
