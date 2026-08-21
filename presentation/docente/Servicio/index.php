@@ -52,6 +52,9 @@
             <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
             <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
           </div>
+
+        <!-- Modal de confirmación -->
+
         </form>
       </section>
     </div>

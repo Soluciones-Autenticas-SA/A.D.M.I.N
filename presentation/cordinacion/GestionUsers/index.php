@@ -76,7 +76,7 @@
           </form>
         </div>
         <div class="modal-footer border-0 d-flex justify-content-between pt-3">
-          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="btnConfirmar">Confirmar</button>
+          <button type="button" class="btn btn-primary" id="btnConfirmar">Confirmar</button>
           <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
         </div>
       </div>
@@ -102,6 +102,8 @@
     </div>
   </div>
 
+
+  <!-- Modal editar usuario -->
   <div class="modal fade" id="modalEditandoUsuario" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content p-2">

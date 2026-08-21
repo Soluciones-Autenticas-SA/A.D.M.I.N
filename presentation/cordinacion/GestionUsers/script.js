@@ -12,10 +12,13 @@ const BtnEditUsr = document.getElementById("BtnEditarUsuario");
 const BtnBorrarUsr = document.getElementById("BtnBorrarUsuario");
 const modalPopupBorrarUsr = new bootstrap.Modal(document.getElementById('modalBorrandoUsuario'));
 const btnConfirmarBorrar = document.getElementById("btnConfirmarBorrar");
+const btnCancelarBorrar = document.getElementById("btnCancelarBorrar");
+const btnGuardarCambios = document.getElementById("btnGuardarCambios");
 
 // Aca es para llamar al popup cuando queres agregar un usuario nuevo, el boton esta en el index.php
 BtnaddUser.addEventListener('click', function () {
     modalPopupAgrUsr.show();
+    
 });
 
 btnConfirmar.addEventListener('click', function () {
@@ -33,6 +36,7 @@ btnCancelar.addEventListener('click', function () {
 BtnAddOtro.addEventListener('click', function () {
     modalPopUpConfirmacionUsuario.hide();
     modalPopupAgrUsr.show();
+    
 });
 
 BtnSalir.addEventListener('click', function () {
@@ -49,4 +53,12 @@ BtnBorrarUsr.addEventListener('click', function () {
 
 btnConfirmarBorrar.addEventListener('click', function () {
     modalPopupBorrarUsr.hide();
+});
+
+btnCancelarBorrar.addEventListener('click', function () {
+    modalPopupBorrarUsr.hide();
+});
+
+btnGuardarCambios.addEventListener('click', function () {
+    modalPopupEditarUsr.hide();
 });
