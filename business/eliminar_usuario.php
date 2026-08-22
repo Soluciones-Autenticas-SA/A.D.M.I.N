@@ -3,7 +3,7 @@ session_start();
 
 require_once __DIR__ . '/../data/users.php';
 
-$usersUrl = '/proyectoAdmin/A.D.M.I.N/presentation/cordinacion/GestionUsers/index.php';
+$usersUrl = '/proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php';
 
 if (!isset($_SESSION['user_id']) || !in_array($_SESSION['user_id'], ['coordinacion', 'admin'], true)) {
     header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php');
