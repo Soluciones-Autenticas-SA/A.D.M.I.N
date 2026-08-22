@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../data/paths.php';
+
 /**
  * Guard global de sesión.
  * Incluir con require_once al inicio de cada página protegida.
@@ -19,6 +21,6 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php');
+    header('Location: ' . appUrl('/presentation/login/index.php'));
     exit;
 }

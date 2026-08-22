@@ -3,17 +3,19 @@ session_start();
 
 require_once __DIR__ . '/../data/users.php';
 
-$usersUrl = '/proyectoAdmin/A.D.M.I.N/presentation/coordinacion/GestionUsers/index.php';
+$usersUrl = appUrl('/presentation/coordinacion/GestionUsers/index.php');
 
-if (!isset($_SESSION['user_id']) || !in_array($_SESSION['user_id'], ['coordinacion', 'admin'], true)) {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php');
+$sessionRole = rol($_SESSION['user_id'] ?? '');
+
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
+    header('Location: ' . appUrl('/presentation/login/index.php'));
     exit;
 }
 
 $currentUsername = trim($_POST['nombre_actual'] ?? '');
 $newUsername = trim($_POST['nombre'] ?? '');
 $password = $_POST['contrasena'] ?? '';
-$role = strtolower(trim($_POST['rol'] ?? $_POST['rol_admin'] ?? ''));
+$role = strtolower(trim($_POST['rol'] ?? ''));
 $allowedRoles = ['docente', 'soporte', 'coordinacion', 'dire'];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $currentUsername === '' || $newUsername === '' || !in_array($role, $allowedRoles, true)) {
@@ -21,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $currentUsername === '' || $newUser
     exit;
 }
 
-if (in_array(getUserRole($currentUsername), ['admin', 'coordinacion'], true)) {
+if (in_array(getUserRole($currentUsername), ['coordinacion'], true)) {
     $role = 'coordinacion';
 }
 
@@ -39,6 +41,6 @@ try {
         header('Location: ' . $usersUrl . '?error=database');
     }
 } catch (RuntimeException $exception) {
-    header('Location: ' . $usersUrl . '?error=admin_exists');
+    header('Location: ' . $usersUrl . '?error=coordinacion_exists');
 }
 exit;

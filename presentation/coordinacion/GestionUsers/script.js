@@ -48,11 +48,9 @@ botonesEditarUsr.forEach((boton) =>
     document.getElementById("nombreActualEdit").value =
       boton.dataset.nombreOriginal;
     document.getElementById("rolEditar").value = boton.dataset.rol;
-    document.getElementById("rolEditar").disabled = [
-      "admin",
-      "coordinacion",
-    ].includes(boton.dataset.rol);
-    document.getElementById("rolAdminEdit").value = boton.dataset.rol;
+    document.getElementById("rolEditar").disabled = ["coordinacion"].includes(
+      boton.dataset.rol,
+    );
     document.getElementById("contraEdit").value = "";
     modalPopupEditarUsr.show();
   }),

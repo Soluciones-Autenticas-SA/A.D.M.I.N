@@ -14,8 +14,8 @@ $error = match ($_GET['error'] ?? '') {
   'empty' => 'Completá todos los campos y elegí un rol válido.',
   'duplicate' => 'Ya existe un usuario con ese nombre.',
   'database' => 'No se pudo guardar el usuario.',
-  'admin_exists' => 'Solo puede existir un usuario con rol coordinacion.',
-  'protected' => 'El usuario admin no se puede eliminar.',
+  'coordinacion_exists' => 'Solo puede existir un usuario con rol coordinacion.',
+  'protected' => 'El usuario coordinacion no se puede eliminar.',
   'related' => 'No se puede eliminar: el usuario tiene registros relacionados.',
   default => '',
 };
@@ -67,8 +67,8 @@ $error = match ($_GET['error'] ?? '') {
                   data-bs-toggle="modal" data-bs-target="#modalEditandoUsuario"
                   data-nombre-original="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
                   type="button"
-                  onclick="document.getElementById('nombreActualEdit').value = this.dataset.nombreOriginal; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['admin', 'coordinacion'].includes(this.dataset.rol); document.getElementById('rolAdminEdit').value = this.dataset.rol; document.getElementById('contraEdit').value = '';">Editar</button>
-                <?php if (!in_array(strtolower($user['rol']), ['admin', 'coordinacion'], true)): ?>
+                  onclick="document.getElementById('nombreActualEdit').value = this.dataset.nombreOriginal; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['coordinacion'].includes(this.dataset.rol); document.getElementById('contraEdit').value = '';">Editar</button>
+                <?php if (!in_array(strtolower($user['rol']), ['coordinacion'], true)): ?>
                   <button class="btn btn-outline-danger btn-sm w-100 w-md-auto btn-borrar-usuario"
                     data-nombre="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>">Eliminar</button>
                 <?php endif; ?>
@@ -166,7 +166,6 @@ $error = match ($_GET['error'] ?? '') {
                 <option value="coordinacion">Coordinación</option>
                 <option value="dire">Dirección</option>
               </select>
-              <input type="hidden" id="rolAdminEdit" name="rol_admin" />
             </div>
           </form>
         </div>
