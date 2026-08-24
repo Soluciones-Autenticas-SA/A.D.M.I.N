@@ -6,13 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   botonCerrar.addEventListener("click", (event) => {
     event.preventDefault();
 
-    if (USER_ID === "admin" || USER_ID === "coordinacion") {
+    if (USER_ID === "coordinacion") {
       window.location.href = "../coordinacion/index.php";
     } else if (USER_ID === "dire") {
       window.location.href = "../direccion/index.php";
     } else {
       // Fallback: cualquier otro rol vuelve al login limpio
-      window.location.href = "/proyectoAdmin/A.D.M.I.N/business/logout.php";
+      window.location.href = "../../business/logout.php";
     }
   });
 });

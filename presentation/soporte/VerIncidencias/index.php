@@ -5,9 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ver Incidencias</title>
-    <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
-    <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
+    <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
+    <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <section class="container p-4 d-flex flex-column align-items-center">
@@ -18,7 +18,7 @@
         <a href="../index.php" class="btn btn-outline-secondary mb-3">Ir al Menu General</a>
       </section>
       <section class="position-absolute top-0 start-0 mt-3 ms-3">
-        <a class="btn btn-outline-danger mb-3" href="/proyectoAdmin/A.D.M.I.N/business/logout.php">LogOut</a>
+        <a class="btn btn-outline-danger mb-3" href="<?= htmlspecialchars(appUrl('/business/logout.php')) ?>">LogOut</a>
       </section>
     </section>
     <section class="container" style="max-width: 900px">

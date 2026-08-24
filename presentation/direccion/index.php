@@ -15,7 +15,7 @@
         <h1>Bienvenido Dirección</h1>
 
         <section class="position-absolute top-0 end-0 mt-3 me-3">
-            <a class="btn btn-outline-danger" href="/proyectoAdmin/A.D.M.I.N/business/logout.php">Logout</a>
+            <a class="btn btn-outline-danger" href="<?= htmlspecialchars(appUrl('/business/logout.php')) ?>">Logout</a>
         </section>
 
         <section class="card p-4 shadow-sm">

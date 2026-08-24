@@ -2,6 +2,7 @@
 session_start();
 
 require_once __DIR__ . '/../../data/users.php';
+require_once __DIR__ . '/../../data/paths.php';
 
 // Si ya hay sesión activa, redirigir según el rol sin mostrar el form
 if (isset($_SESSION['user_id'])) {

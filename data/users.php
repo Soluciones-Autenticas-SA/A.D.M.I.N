@@ -1,6 +1,12 @@
 <?php
+require_once __DIR__ . '/paths.php';
 
 require_once __DIR__ . '/database.php';
+
+function rol(string $role): string
+{
+    return strtolower(trim($role));
+}
 
 function authenticateUser(string $username, string $password): ?array
 {
@@ -20,7 +26,7 @@ function authenticateUser(string $username, string $password): ?array
 
     return [
         'username' => $user['nombre'],
-        'user_id' => strtolower(trim($user['rol'])),
+        'user_id' => rol($user['rol']),
     ];
 }
 
@@ -28,8 +34,10 @@ function createUser(string $username, string $password, string $role): void
 {
     $connection = getDatabaseConnection();
 
-    if ($role === 'coordinacion') {
-        $result = $connection->query("SELECT COUNT(*) AS total FROM USUARIO WHERE rol IN ('admin', 'coordinacion')");
+    $normalizedRole = rol($role);
+
+    if ($normalizedRole === 'coordinacion') {
+        $result = $connection->query("SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion'");
         if ((int) $result->fetch_assoc()['total'] > 0) {
             $connection->close();
             throw new RuntimeException('Ya existe un usuario coordinacion.');
@@ -40,7 +48,7 @@ function createUser(string $username, string $password, string $role): void
         'INSERT INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
     );
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-    $statement->bind_param('sss', $username, $passwordHash, $role);
+    $statement->bind_param('sss', $username, $passwordHash, $normalizedRole);
     $statement->execute();
     $statement->close();
     $connection->close();
@@ -70,18 +78,20 @@ function updateUser(string $currentUsername, string $newUsername, string $passwo
 {
     $connection = getDatabaseConnection();
 
-    if ($role === 'coordinacion') {
+    $normalizedRole = rol($role);
+
+    if ($normalizedRole === 'coordinacion') {
         $statement = $connection->prepare(
-            "SELECT COUNT(*) AS total FROM USUARIO WHERE rol IN ('admin', 'coordinacion') AND nombre <> ?"
+            "SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion' AND nombre <> ?"
         );
         $statement->bind_param('s', $currentUsername);
         $statement->execute();
-        $adminCount = (int) $statement->get_result()->fetch_assoc()['total'];
+        $coordinadorCount = (int) $statement->get_result()->fetch_assoc()['total'];
         $statement->close();
 
-        if ($adminCount > 0) {
+        if ($coordinadorCount > 0) {
             $connection->close();
-            throw new RuntimeException('Ya existe otro usuario admin.');
+            throw new RuntimeException('Ya existe otro usuario coordinacion.');
         }
     }
 
@@ -89,13 +99,13 @@ function updateUser(string $currentUsername, string $newUsername, string $passwo
         $statement = $connection->prepare(
             'UPDATE USUARIO SET nombre = ?, rol = ? WHERE nombre = ?'
         );
-        $statement->bind_param('sss', $newUsername, $role, $currentUsername);
+        $statement->bind_param('sss', $newUsername, $normalizedRole, $currentUsername);
     } else {
         $statement = $connection->prepare(
             'UPDATE USUARIO SET nombre = ?, contrasena = ?, rol = ? WHERE nombre = ?'
         );
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        $statement->bind_param('ssss', $newUsername, $passwordHash, $role, $currentUsername);
+        $statement->bind_param('ssss', $newUsername, $passwordHash, $normalizedRole, $currentUsername);
     }
 
     $statement->execute();
@@ -113,7 +123,7 @@ function getUserRole(string $username): ?string
     $statement->close();
     $connection->close();
 
-    return $user ? strtolower(trim($user['rol'])) : null;
+    return $user ? rol($user['rol']) : null;
 }
 
 /**
@@ -122,13 +132,15 @@ function getUserRole(string $username): ?string
  */
 function getRedirectByRole(string $userId): string
 {
-    $base = '/proyectoAdmin/A.D.M.I.N/presentation';
+    $base = appUrl('/presentation');
 
-    return match ($userId) {
+    $normalizedUserId = rol($userId);
+
+    return match ($normalizedUserId) {
         'docente' => "$base/docente/index.php",
         'soporte' => "$base/soporte/BandejaDeInci/index.php",
-        'coordinacion', 'admin' => "$base/coordinacion/index.php",
-        'dire'    => "$base/direccion/index.php",
-        default   => "$base/login/index.php",
+        'coordinacion' => "$base/coordinacion/index.php",
+        'dire' => "$base/direccion/index.php",
+        default => "$base/login/index.php",
     };
 }

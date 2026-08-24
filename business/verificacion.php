@@ -2,6 +2,7 @@
 session_start();
 
 require_once __DIR__ . '/../data/users.php';
+require_once __DIR__ . '/../data/paths.php';
 
 // Si ya hay sesión activa, redirigir según el rol
 if (isset($_SESSION['user_id'])) {
@@ -11,7 +12,7 @@ if (isset($_SESSION['user_id'])) {
 
 // Solo aceptar POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php');
+    header('Location: ' . appUrl('/presentation/login/index.php'));
     exit;
 }
 
@@ -19,7 +20,7 @@ $username = trim($_POST['username'] ?? '');
 $password = trim($_POST['password'] ?? '');
 
 if ($username === '' || $password === '') {
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php?error=empty');
+    header('Location: ' . appUrl('/presentation/login/index.php?error=empty'));
     exit;
 }
 
@@ -27,7 +28,7 @@ try {
     $user = authenticateUser($username, $password);
 } catch (mysqli_sql_exception $exception) {
     error_log($exception->getMessage());
-    header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php?error=database');
+    header('Location: ' . appUrl('/presentation/login/index.php?error=database'));
     exit;
 }
 
@@ -39,5 +40,5 @@ if ($user !== null) {
     exit;
 }
 
-header('Location: /proyectoAdmin/A.D.M.I.N/presentation/login/index.php?error=invalid');
+header('Location: ' . appUrl('/presentation/login/index.php?error=invalid'));
 exit;
