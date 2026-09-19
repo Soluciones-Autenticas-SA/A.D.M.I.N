@@ -7,6 +7,6 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
-    header('Location: ' . appUrl('/presentation/login/index.php'));
+    header('Location: ' . $paths->url('/presentation/login/index.php'));
     exit;
 }

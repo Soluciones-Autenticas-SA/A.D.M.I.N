@@ -3,12 +3,12 @@ session_start();
 
 require_once __DIR__ . '/../data/users.php';
 
-$usersUrl = appUrl('/presentation/coordinacion/GestionUsers/index.php');
+$usersUrl = $paths->url('/presentation/coordinacion/GestionUsers/index.php');
 
-$sessionRole = rol($_SESSION['user_id'] ?? '');
+$sessionRole = $userService->normalizeRole($_SESSION['user_id'] ?? '');
 
 if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
-    header('Location: ' . appUrl('/presentation/login/index.php'));
+    header('Location: ' . $paths->url('/presentation/login/index.php'));
     exit;
 }
 
@@ -23,12 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $currentUsername === '' || $newUser
     exit;
 }
 
-if (in_array(getUserRole($currentUsername), ['coordinacion'], true)) {
+if (in_array($userService->roleOf($currentUsername), ['coordinacion'], true)) {
     $role = 'coordinacion';
 }
 
 try {
-    updateUser($currentUsername, $newUsername, $password, $role);
+    $userService->update($currentUsername, $newUsername, $password, $role);
     if (($_SESSION['username'] ?? '') === $currentUsername) {
         $_SESSION['username'] = $newUsername;
     }

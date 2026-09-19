@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../../business/guard.php';
 require_once __DIR__ . '/../../../data/users.php';
 
-$users = getUsers();
+$userList = $userService->all();
 
 $message = match ($_GET['success'] ?? '') {
   'created' => 'Usuario creado correctamente.',
@@ -54,7 +54,7 @@ $error = match ($_GET['error'] ?? '') {
           </tr>
         </thead>
         <tbody id="userTableBody">
-          <?php foreach ($users as $user): ?>
+          <?php foreach ($userList as $user): ?>
           <tr>
             <td>-</td>
             <td><?= htmlspecialchars($user['nombre']) ?></td>

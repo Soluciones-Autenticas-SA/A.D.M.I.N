@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../data/paths.php';
 
 // Si ya hay sesión activa, redirigir según el rol sin mostrar el form
 if (isset($_SESSION['user_id'])) {
-    header('Location: ' . getRedirectByRole($_SESSION['user_id']));
+    header('Location: ' . $userService->redirectForRole($_SESSION['user_id']));
     exit;
 }
 
