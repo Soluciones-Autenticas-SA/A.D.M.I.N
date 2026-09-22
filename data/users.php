@@ -20,6 +20,7 @@ class UserService
     {
         $statement = $this->connection->prepare(
             'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
+            'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
         );
         $statement->bind_param('s', $username);
         $statement->execute();
