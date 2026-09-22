@@ -2,32 +2,44 @@
 require_once __DIR__ . '/paths.php';
 require_once __DIR__ . '/database.php';
 
-Class RegistroService
+class RegistroService
 {
     private mysqli $connection;
 
-        public function __construct(DatabaseConnection $database, private PathManager $paths)
-        {
+    public function __construct(DatabaseConnection $database, private PathManager $paths)
+    {
         $this->connection = $database->connection;
-        }
+    }
 
-        public function normalizeRole(string $role): string
-        {
-        return strtolower(trim($role));
-        }
-    
-    public function create(string $username, string $password, string $role): void
+    public function create(
+        string $aula,
+        string $horaEntrada,
+        string $horaSalida,
+        string $fecha,
+        string $grupo,
+        string $turno,
+        string $cedula,
+        string $asignatura
+    ): void
     {
         $statement = $this->connection->prepare(
-            'INSERT INTO REGISTRO(, contrasena, rol) VALUES (?, ?, ?)'
+            'INSERT INTO REGISTRO (aula, hora_entrada, hora_salida, fecha_creacion, grupo, turno, cedula, asignatura)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
         );
-        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        $statement->bind_param('sss', $username, $passwordHash, $normalizedRole);
+        $statement->bind_param(
+            'ssssssss',
+            $aula,
+            $horaEntrada,
+            $horaSalida,
+            $fecha,
+            $grupo,
+            $turno,
+            $cedula,
+            $asignatura
+        );
         $statement->execute();
         $statement->close();
     }
-
 }
 
-
-?>
+$registroService = new RegistroService(new DatabaseConnection(), $paths);

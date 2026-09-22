@@ -1,6 +1,6 @@
 // USER_ID es embebido por PHP en Informes/index.php
 
-document.addEventListener("DOMContentLoaded", async() => {
+document.addEventListener("DOMContentLoaded", async () => {
   // Manejo del botón volver según rol
   const botonCerrar = document.getElementById("user_info");
   if (botonCerrar) {
@@ -22,22 +22,21 @@ document.addEventListener("DOMContentLoaded", async() => {
   Chart.defaults.maintainAspectRatio = false;
 
   //Cargar datos desde la base de datos
-  try{
+  try {
     const respuesta = await fetch("../../business/obtener_metricas.php");
-    if(!respuesta.ok){
-      throw new Error("Error al obtener las métricas del servidor")
+    if (!respuesta.ok) {
+      throw new Error("Error al obtener las métricas del servidor");
     }
     const metricas = await respuesta.json();
     inicializarGraficos(metricas);
-
-  } catch(error){
+  } catch (error) {
     console.error("Fallo la carga de datos para los gráficos:", error);
   }
 });
-function inicializarGraficos(datos){
+function inicializarGraficos(datos) {
   // Grafico de linea
   const grafLinea = document.getElementById("chartTiempos");
-  if(grafLinea){
+  if (grafLinea) {
     new Chart(grafLinea, {
       type: "line",
       data: {
@@ -47,18 +46,18 @@ function inicializarGraficos(datos){
             label: "Horas promedio",
             data: datos.tiempos.valores,
             borderColor: "#91c6ff",
-            backgroundColor: "rbga(13, 110, 253, 0.15",
+            backgroundColor: "rgba(13, 110, 253, 0.15)",
             tension: 0.35,
             fill: true,
             pointRadius: 4,
           },
         ],
       },
-      options:{
-        scales:{
-          y:{
+      options: {
+        scales: {
+          y: {
             beginAtZero: true,
-            title: { display: true, text: "Horas"},
+            title: { display: true, text: "Horas" },
           },
         },
       },
@@ -66,8 +65,8 @@ function inicializarGraficos(datos){
   }
 
   // Torta
-  const grafTorta = document.getElementById("chartDistribuicion");
-  if(grafTorta){
+  const grafTorta = document.getElementById("chartDistribucion");
+  if (grafTorta) {
     new Chart(grafTorta, {
       type: "doughnut",
       data: {
@@ -75,20 +74,20 @@ function inicializarGraficos(datos){
         datasets: [
           {
             data: datos.distribucion.valores,
-            backgroundColor:[
+            backgroundColor: [
               "#0d6efd",
               "#e607a3",
               "#ffc107",
               "#6e010c",
               "#6f42c1",
             ],
-            hoverOFFset: 6,
+            hoverOffset: 6,
           },
         ],
       },
-      options:{
-        plugins:{
-          legend: {position: "bottom"},
+      options: {
+        plugins: {
+          legend: { position: "bottom" },
         },
       },
     });
@@ -96,7 +95,7 @@ function inicializarGraficos(datos){
 
   // Barra
   const grafBarras = document.getElementById("chartErrores");
-  if (grafBarras){
+  if (grafBarras) {
     new Chart(grafBarras, {
       type: "bar",
       data: {
@@ -126,4 +125,3 @@ function inicializarGraficos(datos){
     });
   }
 }
-

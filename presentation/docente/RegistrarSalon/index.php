@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+requireRole(['docente']);
+?>
 <!doctype html>
 <html lang="es">
   <head>
@@ -22,7 +25,7 @@
       </div>
 
       <section class="card p-4 shadow-sm">
-        <form id="formRegistro" method="post">
+        <form id="formRegistro" action="../../../business/crear_registro.php" method="post">
           <div class="row g-3 mb-3">
             <div class="col-md-4">
               <label for="fecha" class="form-label">Fecha</label>

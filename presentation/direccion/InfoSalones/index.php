@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+requireRole(['dire']);
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -21,26 +24,26 @@
       <h1>Informacion sobre salones</h1>
       <p>Aqui se mostraran la informacion de los salones</p>
 
-      <a href="detalle_index.php?id=12345" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-12345">
+      <article class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary" id="salon-12345">
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #12345</h5>
           <p class="card-text">Descripcion: El sistema se reinicia inesperadamente.</p>
         </div>
-      </a>
+      </article>
 
-      <a href="detalle_index.php?id=13123" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-13123">
+      <article class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary" id="salon-13123">
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #13123</h5>
           <p class="card-text">Descripcion: Falta teclado.</p>
         </div>
-      </a>
+      </article>
 
-      <a href="detalle_index.php?id=14567" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-14567">
+      <article class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary" id="salon-14567">
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #14567</h5>
           <p class="card-text">Descripcion: Sin mouse.</p>
         </div>
-      </a>
+      </article>
     </section>
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>

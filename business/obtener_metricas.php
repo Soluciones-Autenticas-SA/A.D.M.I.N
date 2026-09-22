@@ -1,14 +1,14 @@
 <?php
-ini_set('display_errors', 1);
+ini_set('display_errors', '0');
 error_reporting(E_ALL);
 
-session_star();
+session_start();
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../data/database.php';
 require_once __DIR__ . '/../data/paths.php';
 
 //validar
-if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === ''){
+if (!isset($_SESSION['user_id']) || !in_array(strtolower((string) $_SESSION['user_id']), ['coordinacion', 'dire'], true)) {
     http_response_code(401);
     echo json_encode(['error' => 'No autorizado']);
     exit;

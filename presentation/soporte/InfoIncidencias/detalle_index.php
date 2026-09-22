@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../business/guard.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
+requireRole(['soporte', 'dire']);
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $incidencia = $id ? $incidenciaService->find($id) : null;
 if (!$incidencia || $incidencia['estado'] !== 'resuelta') {

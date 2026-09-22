@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const selectTipoSalon = document.getElementById("Salon");
   const subSalonSelectDiv = document.getElementById("subSalonSelect");
 
@@ -36,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     subSalonSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-
   const selectAnio = document.getElementById("selectAnio");
   const subGrupoSelectDiv = document.getElementById("subGrupoSelect");
 
@@ -65,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
     subGrupoSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-
   function fechaHoy() {
     const hoy = new Date();
     const dia = String(hoy.getDate()).padStart(2, "0");
@@ -86,28 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
     inputFecha.min = fechaLimHTML; // Bloquea días pasados
   }
 
- 
   const formRegistro = document.getElementById("formRegistro");
 
-  formRegistro.addEventListener("submit", (e) => {
-    e.preventDefault(); 
-    const formData = new FormData(formRegistro);
-    const datosRegistro = Object.fromEntries(formData.entries());
-
-    datosRegistro.Incidencia = document.getElementById("Incidencia").checked
-      ? "Sí"
-      : "No";
-
-    console.log("Datos listos para enviar:", datosRegistro);
-
-    alert(
-      `¡Registro completado con éxito para la asignatura de ${datosRegistro.Asignatura}!`,
-    );
-
-    if (datosRegistro.Incidencia === "Sí") {
-      window.location.href = "../RegistrarIncidencia/index.php";
-    } else {
-      window.location.href = "../index.php";
-    }
+  formRegistro.addEventListener("submit", () => {
+    document.getElementById("Registrar").disabled = true;
   });
 });

@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../business/guard.php';
+requireRole(['soporte']);
+?>
 <!doctype html>
 <html lang="en">
   <head>
