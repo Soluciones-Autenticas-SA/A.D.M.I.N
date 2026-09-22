@@ -5,10 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Informacion de salones</title>
-    <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../assets/custom-fonts.css">
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
+    <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <section class="position-absolute top-0 end-0 mt-2 me-4">

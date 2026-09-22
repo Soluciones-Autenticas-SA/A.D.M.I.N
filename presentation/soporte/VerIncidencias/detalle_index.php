@@ -1,4 +1,32 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$incidencia = $id ? $incidenciaService->find($id) : null;
+if (!$incidencia || $incidencia['soporte_cedula'] !== $_SESSION['cedula']) {
+  http_response_code(404);
+  exit('Incidencia no encontrada.');
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $accion = $_POST['accion'] ?? '';
+  if ($accion === 'eliminar') {
+    $incidenciaService->delete($id, $_SESSION['cedula']);
+    header('Location: index.php');
+    exit;
+  }
+  if ($accion === 'resolver') {
+    $incidenciaService->resolve(
+      $id,
+      trim($_POST['descripcion'] ?? ''),
+      $_POST['fecha'] ?? '',
+      $_POST['hora'] ?? '',
+      $_SESSION['cedula']
+    );
+    header('Location: detalle_index.php?id=' . $id);
+    exit;
+  }
+}
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -20,15 +48,16 @@
     </section>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
-        <h2>Incidencia #1</h2>
-        <p><strong>Descripción:</strong> Incidencia de ejemplo 1</p>
-        <p><strong>Estado:</strong><span class="badge bg-success">Asignada</span></p>
-        <p><strong>Fecha de creación:</strong> 2024-06-01</p>
-        <p><strong>Asignada a:</strong> Juan Pérez</p>
+        <h2>Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
+        <p><strong>Descripción:</strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+        <p><strong>Estado:</strong> <span class="badge bg-success"><?= htmlspecialchars($incidencia['estado']) ?></span></p>
+        <p><strong>Fecha de creación:</strong> <?= htmlspecialchars($incidencia['fecha_creacion']) ?></p>
+        <p><strong>Reportada por:</strong> <?= htmlspecialchars($incidencia['reportada_por']) ?></p>
+        <?php if ($incidencia['descripcion_solucion']): ?><p><strong>Solución:</strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p><?php endif; ?>
       </section>
       <section class="container mt-3 d-flex justify-content-end">
-        <button class="btn btn-outline-primary mt-3" id="btn-resuelto">Marcar como Resuelta</button>
-        <button class="btn btn-outline-danger mt-3 ms-2" id="btn-eliminar">Eliminar</button>
+        <?php if ($incidencia['estado'] !== 'resuelta'): ?><a class="btn btn-outline-primary mt-3" href="FormIncidencias/index.php?id=<?= (int) $id ?>">Marcar como Resuelta</a><?php endif; ?>
+        <form method="post" class="d-inline"><input type="hidden" name="accion" value="eliminar"><button class="btn btn-outline-danger mt-3 ms-2" type="submit">Eliminar</button></form>
       </section>
     </section>
 
@@ -50,6 +79,5 @@
     </div>
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-    <script src="detalle_script.js"></script>
   </body>
 </html>

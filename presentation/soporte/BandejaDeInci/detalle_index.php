@@ -1,4 +1,18 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$incidencia = $id ? $incidenciaService->find($id) : null;
+if (!$incidencia || $incidencia['estado'] !== 'pendiente') {
+  http_response_code(404);
+  exit('Incidencia no encontrada.');
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'aceptar') {
+  $incidenciaService->assign($id, $_SESSION['cedula']);
+  header('Location: ../VerIncidencias/index.php');
+  exit;
+}
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,14 +30,17 @@
       <p class="text-muted">Información detallada de la incidencia seleccionada.</p>
 
       <section class="card p-4 w-100 shadow-sm" id="detalle-incidencia">
-        <h2 class="h3 border-bottom pb-2 mb-3">Incidencia #1</h2>
-        <p><strong>Descripción:</strong> Incidencia de ejemplo 1</p>
-        <p><strong>Estado:</strong> <span class="badge bg-warning text-dark">Pendiente</span></p>
-        <p><strong>Fecha de creación:</strong> 2026-06-01</p>
+        <h2 class="h3 border-bottom pb-2 mb-3">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
+        <p><strong>Descripción:</strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+        <p><strong>Tipo:</strong> <?= htmlspecialchars($incidencia['tipo']) ?></p>
+        <p><strong>PC:</strong> <?= htmlspecialchars($incidencia['PC']) ?></p>
+        <p><strong>Reportada por:</strong> <?= htmlspecialchars($incidencia['reportada_por']) ?></p>
+        <p><strong>Estado:</strong> <span class="badge bg-warning text-dark"><?= htmlspecialchars($incidencia['estado']) ?></span></p>
+        <p><strong>Fecha de creación:</strong> <?= htmlspecialchars($incidencia['fecha_creacion']) ?></p>
 
         <section class="pt-4 border-top mt-4 text-center">
           <h3 class="h5 mb-3">¿Desea aceptarla?</h3>
-          <button class="btn btn-success me-2" id="btnAceptar">Aceptar</button>
+          <form method="post" class="d-inline"><input type="hidden" name="accion" value="aceptar"><button class="btn btn-success me-2" type="submit">Aceptar</button></form>
           <button class="btn btn-danger" id="btnRechazar">Rechazar</button>
         </section>
       </section>

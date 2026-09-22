@@ -1,13 +1,17 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+$incidencias = $incidenciaService->pending();
+?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bandeja de Incidencias</title>
-    <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
-    <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
+    <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <div class="container p-4 d-flex flex-column align-items-center">
@@ -29,10 +33,10 @@
             </tr>
           </thead>
           <tbody id="cuerpo-tabla">
-            <?php for ($i = 1; $i <= 20; $i++): ?>
-            <tr class="fila-clickable" data-id="<?= $i ?>" style="cursor: pointer">
-              <td><?= $i ?></td>
-              <td>Incidencia de ejemplo <?= $i ?></td>
+            <?php foreach ($incidencias as $incidencia): ?>
+            <tr class="fila-clickable" data-id="<?= (int) $incidencia['ID_INCIDENCIA'] ?>" style="cursor: pointer">
+              <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
+              <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
               <td><span class="badge bg-warning text-dark">Pendiente</span></td>
               <td class="text-end">
                 <button class="btn btn-outline-info btn-sm">Ver detalles</button>
@@ -40,7 +44,8 @@
               
 
             </tr>
-            <?php endfor; ?>
+            <?php endforeach; ?>
+            <?php if (!$incidencias): ?><tr><td colspan="4" class="text-center text-muted">No hay incidencias pendientes.</td></tr><?php endif; ?>
           </tbody>
         </table>
       </section>

@@ -7,9 +7,8 @@ selectIncidencia.addEventListener("change", () => {
   contenedorDescripcion.replaceChildren();
 
   if (selectIncidencia.value === "Otro") {
-
     const label = document.createElement("label");
-    label.htmlFor = "otraDescripcion"; 
+    label.htmlFor = "otraDescripcion";
     label.className = "form-label";
     label.textContent = "Especifique la incidencia";
 
@@ -37,10 +36,10 @@ selectIncidencia.addEventListener("change", () => {
   }
 });
 
-
 formIncidencia.addEventListener("submit", (e) => {
-  e.preventDefault();
-  modalExito.show();
+  const boton = document.getElementById("Registrar");
+  boton.disabled = true;
+  boton.textContent = "Guardando...";
 });
 
 document.getElementById("closePopup").addEventListener("click", () => {

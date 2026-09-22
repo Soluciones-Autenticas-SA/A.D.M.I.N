@@ -56,21 +56,22 @@ $error = match ($_GET['error'] ?? '') {
         <tbody id="userTableBody">
           <?php foreach ($userList as $user): ?>
           <tr>
-            <td>-</td>
+            <td><?= htmlspecialchars($user['cedula']) ?></td>
             <td><?= htmlspecialchars($user['nombre']) ?></td>
             <td><?= htmlspecialchars(ucfirst($user['rol'])) ?></td>
             <td class="text-end">
               <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
                 <button class="btn btn-outline-primary btn-sm w-100 w-md-auto btn-editar-usuario"
                   data-nombre="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
+                  data-cedula="<?= htmlspecialchars($user['cedula'], ENT_QUOTES, 'UTF-8') ?>"
                   data-rol="<?= htmlspecialchars(strtolower($user['rol']), ENT_QUOTES, 'UTF-8') ?>"
                   data-bs-toggle="modal" data-bs-target="#modalEditandoUsuario"
                   data-nombre-original="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
                   type="button"
-                  onclick="document.getElementById('nombreActualEdit').value = this.dataset.nombreOriginal; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['coordinacion'].includes(this.dataset.rol); document.getElementById('contraEdit').value = '';">Editar</button>
+                  onclick="document.getElementById('cedulaEdit').value = this.dataset.cedula; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['coordinacion'].includes(this.dataset.rol); document.getElementById('contraEdit').value = '';">Editar</button>
                 <?php if (!in_array(strtolower($user['rol']), ['coordinacion'], true)): ?>
                   <button class="btn btn-outline-danger btn-sm w-100 w-md-auto btn-borrar-usuario"
-                    data-nombre="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>">Eliminar</button>
+                    data-cedula="<?= htmlspecialchars($user['cedula'], ENT_QUOTES, 'UTF-8') ?>">Eliminar</button>
                 <?php endif; ?>
               </div>
             </td>
@@ -91,6 +92,10 @@ $error = match ($_GET['error'] ?? '') {
         </div>
         <div class="modal-body">
           <form id="formAgregarUsuario" action="../../../business/crear_usuario.php" method="post">
+            <div class="mb-3">
+              <label for="cedula" class="form-label">Cédula</label>
+              <input type="text" class="form-control" id="cedula" name="cedula" required />
+            </div>
             <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>
               <input type="text" class="form-control" id="nombre" name="nombre" required />
@@ -149,8 +154,11 @@ $error = match ($_GET['error'] ?? '') {
         <div class="modal-body">
           <form id="formEditarUsuario" action="../../../business/editar_usuario.php" method="post">
             <div class="mb-3">
+              <label for="cedulaEdit" class="form-label">Cédula</label>
+              <input type="text" class="form-control" id="cedulaEdit" name="cedula" readonly required />
+            </div>
+            <div class="mb-3">
               <label for="nombreEdit" class="form-label">Nombre de usuario</label>
-              <input type="hidden" id="nombreActualEdit" name="nombre_actual" />
               <input type="text" class="form-control" id="nombreEdit" name="nombre" required />
             </div>
             <div class="mb-3">
@@ -191,7 +199,7 @@ $error = match ($_GET['error'] ?? '') {
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
             id="btnCancelarBorrar">Cancelar</button>
           <form action="../../../business/eliminar_usuario.php" method="post">
-            <input type="hidden" name="nombre" id="nombreUsuarioBorrar">
+            <input type="hidden" name="cedula" id="cedulaUsuarioBorrar">
             <button type="submit" class="btn btn-danger" id="btnConfirmarBorrar">Eliminar</button>
           </form>
         </div>

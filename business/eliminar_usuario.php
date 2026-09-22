@@ -17,15 +17,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$username = trim($_POST['nombre'] ?? '');
+$cedula = trim($_POST['cedula'] ?? '');
 
-if ($username === '' || in_array($userService->roleOf($username), ['coordinacion'], true)) {
+if ($cedula === '' || in_array($userService->roleOfCedula($cedula), ['coordinacion'], true)) {
     header('Location: ' . $usersUrl . '?error=protected');
     exit;
 }
 
 try {
-    $userService->delete($username);
+    $userService->delete($cedula);
     header('Location: ' . $usersUrl . '?success=deleted');
 } catch (mysqli_sql_exception $exception) {
     if ($exception->getCode() === 1451) {

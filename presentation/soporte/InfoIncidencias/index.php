@@ -1,14 +1,18 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+$incidencias = $incidenciaService->resolved();
+?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Informacion sobre Incidencias</title>
-    <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../assets/custom-fonts.css">
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
+    <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <section class="position-absolute top-0 end-0 mt-2 me-4">
@@ -21,26 +25,16 @@
       <h1>Informacion sobre Incidencias Resueltas</h1>
       <p>Aqui se mostrara informacion detallada sobre las incidencias resueltas.</p>
 
-      <a href="detalle_index.php?id=12345" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-12345">
+      <?php foreach ($incidencias as $incidencia): ?>
+      <a href="detalle_index.php?id=<?= (int) $incidencia['ID_INCIDENCIA'] ?>" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark">
         <div class="card-body d-flex flex-column align-items-start p-3">
-          <h5 class="card-title">Incidencia #12345</h5>
-          <p class="card-text">Descripcion: El sistema se reinicia inesperadamente.</p>
+          <h5 class="card-title">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h5>
+          <p class="card-text">Descripción: <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+          <p class="card-text mb-0">Solución: <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
         </div>
       </a>
-
-      <a href="detalle_index.php?id=13123" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-13123">
-        <div class="card-body d-flex flex-column align-items-start p-3">
-          <h5 class="card-title">Incidencia #13123</h5>
-          <p class="card-text">Descripcion: Falta teclado.</p>
-        </div>
-      </a>
-
-      <a href="detalle_index.php?id=14567" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" id="incidencia-14567">
-        <div class="card-body d-flex flex-column align-items-start p-3">
-          <h5 class="card-title">Incidencia #14567</h5>
-          <p class="card-text">Descripcion: Sin mouse.</p>
-        </div>
-      </a>
+      <?php endforeach; ?>
+      <?php if (!$incidencias): ?><p class="text-muted mt-3">No hay incidencias resueltas.</p><?php endif; ?>
     </section>
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
