@@ -92,6 +92,10 @@ $error = match ($_GET['error'] ?? '') {
         <div class="modal-body">
           <form id="formAgregarUsuario" action="../../../business/crear_usuario.php" method="post">
             <div class="mb-3">
+              <label for="cedula" class="form-label">Cédula</label>
+              <input type="text" class="form-control" id="cedula" name="cedula" maxlength="8" required />
+            </div>
+            <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>
               <input type="text" class="form-control" id="nombre" name="nombre" required />
             </div>

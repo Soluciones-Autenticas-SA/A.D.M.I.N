@@ -36,7 +36,7 @@ class UserService
         ];
     }
 
-    public function create(string $username, string $password, string $role): void
+    public function create(string $username, string $password, string $role, string $cedula): void
     {
         $normalizedRole = $this->normalizeRole($role);
 
@@ -48,10 +48,10 @@ class UserService
         }
 
         $statement = $this->connection->prepare(
-            'INSERT INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
+            'INSERT INTO USUARIO (nombre, contrasena, rol, cedula) VALUES (?, ?, ?, ?)'
         );
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        $statement->bind_param('sss', $username, $passwordHash, $normalizedRole);
+        $statement->bind_param('ssss', $username, $passwordHash, $normalizedRole, $cedula);
         $statement->execute();
         $statement->close();
     }

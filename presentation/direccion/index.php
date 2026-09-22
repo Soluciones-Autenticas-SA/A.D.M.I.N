@@ -25,6 +25,8 @@
                 <button class="btn btn-secondary" id="VerInformes" onclick="window.location.href='../Informes/index.php'">Ver</button>
                 <h4>Ver Historial de tickets</h4>
                 <button class="btn btn-secondary" id="VerHistorial" onclick="window.location.href='../soporte/InfoIncidencias/index.php'">Ver</button>
+                <h4>Información de salones</h4>
+                <button class="btn btn-secondary" id="VerSalones" onclick="window.location.href='InfoSalones/index.php'">Ver</button>
             </div>
         </section>
     </div>
