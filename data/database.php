@@ -8,7 +8,7 @@ class DatabaseConnection
 
     public function __construct()
     {
-        $this->connection = new mysqli('localhost', 'root', '');
+        $this->connection = new mysqli('127.0.0.1', 'root', 'shirone');
         $this->connection->set_charset('utf8mb4');
         $this->connection->query(
             'CREATE DATABASE IF NOT EXISTS ADMIN CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
@@ -16,20 +16,12 @@ class DatabaseConnection
         $this->connection->select_db('ADMIN');
         $this->connection->query(
             'CREATE TABLE IF NOT EXISTS USUARIO (
-                nombre VARCHAR(50) NOT NULL,
+                cedula VARCHAR(20) NOT NULL PRIMARY KEY,
+                nombre VARCHAR(50) NOT NULL UNIQUE,
                 contrasena VARCHAR(255) NOT NULL,
-                rol VARCHAR(15) NOT NULL,
-                cedula VARCHAR(8) NOT NULL PRIMARY KEY
+                rol VARCHAR(15) NOT NULL
             )'
         );
-        $column = $this->connection->query(
-            "SELECT COUNT(*) AS total
-             FROM INFORMATION_SCHEMA.COLUMNS
-             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'USUARIO' AND COLUMN_NAME = 'cedula'"
-        )->fetch_assoc();
-        if ((int) $column['total'] === 0) {
-            $this->connection->query('ALTER TABLE USUARIO ADD cedula VARCHAR(8) NULL UNIQUE');
-        }
         $this->connection->query(
             'CREATE TABLE IF NOT EXISTS REGISTRO (
                 ID INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
@@ -39,7 +31,7 @@ class DatabaseConnection
                 fecha_creacion DATE NOT NULL,
                 grupo VARCHAR(10) NOT NULL,
                 turno VARCHAR(15) NOT NULL,
-                cedula VARCHAR(8) NOT NULL,
+                cedula VARCHAR(20) NOT NULL,
                 asignatura VARCHAR(40) NOT NULL,
                 FOREIGN KEY (cedula) REFERENCES USUARIO(cedula)
             )'
@@ -54,19 +46,24 @@ class DatabaseConnection
         );
         $this->connection->query(
             'CREATE TABLE IF NOT EXISTS INCIDENCIA (
-                ID INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
-                ID_Registro INT NOT NULL,
+                ID_INCIDENCIA INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+                registro_id INT NULL,
                 PC VARCHAR(5) NOT NULL,
-                responsable VARCHAR(20) NOT NULL,
+                responsable VARCHAR(50) NOT NULL,
                 tipo VARCHAR(40) NOT NULL,
                 descripcion VARCHAR(255) NOT NULL,
-                descripcion_solucion VARCHAR(255) NOT NULL,
-                fecha_solucion DATE NOT NULL,
-                hora_solucion TIME NOT NULL,
-                cedula VARCHAR(8) NOT NULL,
+                descripcion_solucion VARCHAR(255) NULL,
+                fecha_solucion DATE NULL,
+                hora_solucion TIME NULL,
+                cedula VARCHAR(20) NOT NULL,
+                estado VARCHAR(15) NOT NULL DEFAULT "pendiente",
+                soporte_cedula VARCHAR(20) NULL,
+                fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (registro_id) REFERENCES REGISTRO(ID) ON DELETE SET NULL,
                 FOREIGN KEY (cedula) REFERENCES USUARIO(cedula),
-                FOREIGN KEY (ID_Registro) REFERENCES REGISTRO(ID)
+                FOREIGN KEY (soporte_cedula) REFERENCES USUARIO(cedula)
             )'
         );
+
     }
 }

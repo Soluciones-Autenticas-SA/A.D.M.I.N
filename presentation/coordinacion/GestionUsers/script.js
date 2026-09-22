@@ -45,8 +45,7 @@ BtnSalir.addEventListener("click", function () {
 botonesEditarUsr.forEach((boton) =>
   boton.addEventListener("click", function () {
     document.getElementById("nombreEdit").value = boton.dataset.nombre;
-    document.getElementById("nombreActualEdit").value =
-      boton.dataset.nombreOriginal;
+    document.getElementById("cedulaEdit").value = boton.dataset.cedula;
     document.getElementById("rolEditar").value = boton.dataset.rol;
     document.getElementById("rolEditar").disabled = ["coordinacion"].includes(
       boton.dataset.rol,
@@ -58,7 +57,7 @@ botonesEditarUsr.forEach((boton) =>
 
 botonesBorrarUsr.forEach((boton) =>
   boton.addEventListener("click", function () {
-    document.getElementById("nombreUsuarioBorrar").value = boton.dataset.nombre;
+    document.getElementById("cedulaUsuarioBorrar").value = boton.dataset.cedula;
     modalPopupBorrarUsr.show();
   }),
 );

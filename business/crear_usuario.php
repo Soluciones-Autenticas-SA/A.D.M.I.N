@@ -27,7 +27,7 @@ if ($username === '' || $password === '' || !in_array($role, $allowedRoles, true
 }
 
 try {
-    $userService->create($username, $password, $role , $cedula);
+    $userService->create($cedula, $username, $password, $role);
     header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php?success=created'));
 } catch (mysqli_sql_exception $exception) {
     if ($exception->getCode() === 1062) {

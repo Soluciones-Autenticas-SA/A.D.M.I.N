@@ -1,13 +1,18 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+requireRole(['soporte']);
+$incidencias = $incidenciaService->assignedTo($_SESSION['cedula']);
+?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ver Incidencias</title>
-    <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
-    <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
+    <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <section class="container p-4 d-flex flex-column align-items-center">
@@ -33,14 +38,17 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="fila-clickable" data-id="1" style="cursor: pointer">
-              <td>1</td>
-              <td>Incidencia de ejemplo 1</td>
-              <td><span class="badge bg-success">Asignada</span></td>
+            <?php foreach ($incidencias as $incidencia): ?>
+            <tr class="fila-clickable" data-id="<?= (int) $incidencia['ID_INCIDENCIA'] ?>" style="cursor: pointer">
+              <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
+              <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
+              <td><span class="badge <?= $incidencia['estado'] === 'resuelta' ? 'bg-success' : 'bg-primary' ?>"><?= htmlspecialchars($incidencia['estado']) ?></span></td>
               <td class="text-end">
                 <button class="btn btn-outline-info btn-sm">Ver detalles</button>
               </td>
             </tr>
+            <?php endforeach; ?>
+            <?php if (!$incidencias): ?><tr><td colspan="4" class="text-center text-muted">No tienes incidencias asignadas.</td></tr><?php endif; ?>
           </tbody>
         </table>
       </section>

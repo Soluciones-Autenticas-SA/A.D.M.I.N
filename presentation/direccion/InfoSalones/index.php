@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../business/guard.php';
+requireRole(['dire']);
 require_once __DIR__ . '/../../../data/database.php';
 
 $database = new DatabaseConnection();
@@ -62,7 +63,6 @@ $registrosSalones = $result->fetch_all(MYSQLI_ASSOC);
         <p id="sin-resultados" class="text-center text-muted my-4 d-none">No se encontraron registros con esos filtros.</p>
       </section>
     </main>
-
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
     <!-- user_id embebido para que el JS pueda redirigir al menú correcto -->

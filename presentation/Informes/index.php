@@ -1,4 +1,7 @@
-    <?php require_once __DIR__ . '/../../business/guard.php'; ?>
+    <?php
+    require_once __DIR__ . '/../../business/guard.php';
+    requireRole(['coordinacion', 'dire']);
+    ?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -47,7 +50,7 @@
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Comparativa de errores comunes</h5>
             <div class="card-body position-relative" style="min-height: 250px">
-              <span id="chartErrores"></span>
+              <canvas id="chartErrores"></canvas>
             </div>
           </div>
         </div>
@@ -76,6 +79,7 @@
 
     <!-- user_id embebido para que el JS sepa a qué menú volver -->
     <script>const USER_ID = "<?= htmlspecialchars($_SESSION['user_id']) ?>";</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>

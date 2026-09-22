@@ -36,6 +36,7 @@ if ($user !== null) {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $user['user_id'];
     $_SESSION['username'] = $user['username'];
+    $_SESSION['cedula'] = $user['cedula'];
     header('Location: ' . $userService->redirectForRole($_SESSION['user_id']));
     exit;
 }
