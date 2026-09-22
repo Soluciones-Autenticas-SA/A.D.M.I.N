@@ -15,18 +15,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$cedula = trim($_POST['cedula'] ?? '');
 $username = trim($_POST['nombre'] ?? '');
 $password = $_POST['contrasena'] ?? '';
 $role = strtolower(trim($_POST['rol'] ?? ''));
 $allowedRoles = ['docente', 'soporte', 'coordinacion', 'dire'];
 
-if ($username === '' || $password === '' || !in_array($role, $allowedRoles, true)) {
+if ($username === '' || $password === '' || !in_array($role, $allowedRoles, true) || $cedula === '') {
     header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php?error=empty'));
     exit;
 }
 
 try {
-    $userService->create($username, $password, $role);
+    $userService->create($username, $password, $role , $cedula);
     header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php?success=created'));
 } catch (mysqli_sql_exception $exception) {
     if ($exception->getCode() === 1062) {

@@ -1,10 +1,10 @@
-<?php require_once __DIR__ . '/../../business/guard.php'; ?>
+    <?php require_once __DIR__ . '/../../business/guard.php'; ?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Informes</title>
+    <title>Informes - A.D.M.I.N</title>
     <link rel="stylesheet" href="../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="../assets/custom-fonts.css">
     <link rel="icon" href="../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
@@ -21,33 +21,38 @@
       </div>
 
       <div class="row g-4">
+        <!-- Grafico de Linea -->
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Tiempos de Reparación de incidencias</h5>
-            <div class="card-body d-flex justify-content-center align-items-center" style="min-height: 200px">
-              <span class="text-muted">[ Gráfico de Línea 📈 ]</span>
+            <div class="card-body position-relative" style="min-height: 250px">
+              <canvas id="chartTiempos"></canvas>
             </div>
           </div>
         </div>
 
+        <!-- Grafico de Torta -->
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Distribución de Errores en Laboratorios y Talleres</h5>
-            <div class="card-body d-flex justify-content-center align-items-center" style="min-height: 200px">
-              <span class="text-muted">[ Gráfico de Torta 📊 ]</span>
+            <div class="card-body position-relative d-flex justify-content-center" style="min-height: 250px">
+              <canvas id="chartDistribucion"></canvas>
             </div>
           </div>
         </div>
 
+
+        <!-- Grafico de Barras -->
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Comparativa de errores comunes</h5>
-            <div class="card-body d-flex justify-content-center align-items-center" style="min-height: 200px">
-              <span class="text-muted">[ Gráfico de Barras 📊 ]</span>
+            <div class="card-body position-relative" style="min-height: 250px">
+              <span id="chartErrores"></span>
             </div>
           </div>
         </div>
 
+        <!-- Turnos -->
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Turno con más incidencias</h5>

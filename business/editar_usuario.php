@@ -11,7 +11,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($se
     header('Location: ' . $paths->url('/presentation/login/index.php'));
     exit;
 }
-
+$cedula = trim($_POST['cedula'] ?? '');
 $currentUsername = trim($_POST['nombre_actual'] ?? '');
 $newUsername = trim($_POST['nombre'] ?? '');
 $password = $_POST['contrasena'] ?? '';
@@ -24,11 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $currentUsername === '' || $newUser
 }
 
 if (in_array($userService->roleOf($currentUsername), ['coordinacion'], true)) {
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
+    header('Location: ' . $paths->url('/presentation/login/index.php'));
+    exit;
+}
     $role = 'coordinacion';
 }
 
 try {
-    $userService->update($currentUsername, $newUsername, $password, $role);
+    $userService->update($currentUsername, $newUsername, $password, $role, $cedula);
     if (($_SESSION['username'] ?? '') === $currentUsername) {
         $_SESSION['username'] = $newUsername;
     }
