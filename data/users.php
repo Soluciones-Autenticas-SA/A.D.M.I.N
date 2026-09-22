@@ -19,7 +19,7 @@ class UserService
     public function authenticate(string $username, string $password): ?array
     {
         $statement = $this->connection->prepare(
-            'SELECT nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
+            'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
         );
         $statement->bind_param('s', $username);
         $statement->execute();
@@ -36,7 +36,7 @@ class UserService
         ];
     }
 
-    public function create(string $username, string $password, string $role): void
+    public function create( string cedula, string $username, string $password, string $role): void
     {
         $normalizedRole = $this->normalizeRole($role);
 
@@ -48,10 +48,10 @@ class UserService
         }
 
         $statement = $this->connection->prepare(
-            'INSERT INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
+            'INSERT INTO USUARIO (cedula, nombre, contrasena, rol) VALUES (?, ?, ?, ?)'
         );
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        $statement->bind_param('sss', $username, $passwordHash, $normalizedRole);
+        $statement->bind_param('ssss', $cedula, $username, $passwordHash, $normalizedRole);
         $statement->execute();
         $statement->close();
     }
@@ -62,10 +62,10 @@ class UserService
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
-    public function delete(string $username): void
+    public function delete(string $cedula): void
     {
-        $statement = $this->connection->prepare('DELETE FROM USUARIO WHERE nombre = ?');
-        $statement->bind_param('s', $username);
+        $statement = $this->connection->prepare('DELETE FROM USUARIO WHERE cedula = ?');
+        $statement->bind_param('s', $cedula);
         $statement->execute();
         $statement->close();
     }
