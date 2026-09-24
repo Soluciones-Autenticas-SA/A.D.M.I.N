@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const metricas = await respuesta.json();
     inicializarGraficos(metricas);
+    renderizarTurnos(metricas.turnos);
   } catch (error) {
     console.error("Fallo la carga de datos para los gráficos:", error);
   }
@@ -124,4 +125,30 @@ function inicializarGraficos(datos) {
       },
     });
   }
+}
+
+function renderizarTurnos(turnos) {
+  const lista = document.querySelector(".list-group");
+  if (!lista) return;
+
+  lista.replaceChildren();
+  if (!turnos || turnos.length === 0) {
+    const vacio = document.createElement("li");
+    vacio.className = "list-group-item text-muted";
+    vacio.textContent = "Sin datos de turnos.";
+    lista.appendChild(vacio);
+    return;
+  }
+
+  turnos.forEach(({ label, total }, index) => {
+    const item = document.createElement("li");
+    item.className =
+      "list-group-item d-flex justify-content-between align-items-center";
+    item.textContent = label;
+    const badge = document.createElement("span");
+    badge.className = `badge ${index === 0 ? "bg-danger" : index === 1 ? "bg-warning" : "bg-info"} rounded-pill`;
+    badge.textContent = total;
+    item.appendChild(badge);
+    lista.appendChild(item);
+  });
 }

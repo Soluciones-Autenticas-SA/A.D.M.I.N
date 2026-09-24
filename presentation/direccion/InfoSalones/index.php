@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . '/../../../business/guard.php';
-requireRole(['dire']);
+requireRole(['dire', 'coordinacion']);
 require_once __DIR__ . '/../../../data/database.php';
 
 $database = new DatabaseConnection();
-$result = $database->connection->query(
+  $result = $database->connection->query(
   'SELECT r.fecha_creacion, r.hora_entrada, r.hora_salida, r.aula, r.asignatura, u.nombre AS docente
    FROM REGISTRO r
    INNER JOIN USUARIO u ON u.cedula = r.cedula

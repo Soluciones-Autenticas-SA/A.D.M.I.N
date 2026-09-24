@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../../business/guard.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 requireRole(['docente']);
 
+$registroId = filter_input(INPUT_GET, 'registro_id', FILTER_VALIDATE_INT) ?: null;
 $registrada = false;
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -15,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Completa todos los datos de la incidencia.';
   } else {
     try {
-      $incidenciaService->create($pc, $responsable, $tipo, $descripcion, $_SESSION['cedula']);
+      $incidenciaService->create($pc, $responsable, $tipo, $descripcion, $_SESSION['cedula'], $registroId);
       $registrada = true;
     } catch (mysqli_sql_exception $exception) {
       error_log($exception->getMessage());
@@ -44,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <section class="card p-4 shadow-sm">
         <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
         <form method="post" id="incidenciaForm">
+          <?php if ($registroId): ?><input type="hidden" name="registro_id" value="<?= (int) $registroId ?>" /><?php endif; ?>
           <div class="mb-3">
             <label for="alumno" class="form-label">Alumno / Responsable</label>
             <input type="text" id="alumno" name="alumno" class="form-control" placeholder="Nombre completo" required />

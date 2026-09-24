@@ -41,9 +41,16 @@ class DatabaseConnection
                 ID_Pedido INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
                 aula VARCHAR(25) NOT NULL,
                 descripcion VARCHAR(255) NOT NULL,
-                fecha_pedido DATE NOT NULL
+                fecha_pedido DATE NOT NULL,
+                estado VARCHAR(15) NOT NULL DEFAULT "pendiente"
             )'
         );
+        $configColumns = $this->connection->query('SHOW COLUMNS FROM CONFIGURACION LIKE "estado"');
+        if ($configColumns->num_rows === 0) {
+            $this->connection->query(
+                'ALTER TABLE CONFIGURACION ADD COLUMN estado VARCHAR(15) NOT NULL DEFAULT "pendiente"'
+            );
+        }
         $this->connection->query(
             'CREATE TABLE IF NOT EXISTS INCIDENCIA (
                 ID_INCIDENCIA INT AUTO_INCREMENT NOT NULL PRIMARY KEY,

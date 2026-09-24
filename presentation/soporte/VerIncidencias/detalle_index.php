@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -41,10 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <body>
     <section class="container p-4 d-flex flex-column align-items-center">
       <h1 class="text-center h2 mt-5 mt-md-2 mb-2">Detalles de Incidencia</h1>
-      <p>Información detallada de la incidencia seleccionada.</p>
+      <p>Revisa los datos de la incidencia y elige una acción.</p>
 
       <section class="position-absolute top-0 end-0 mt-3 me-3">
-        <a href="../VerIncidencias/index.php" class="btn btn-outline-secondary mb-3">Volver a Ver Incidencias</a>
+        <a href="../VerIncidencias/index.php" class="btn btn-outline-secondary btn-sm mb-3">Volver</a>
       </section>
     </section>
     <section class="container" style="max-width: 900px">
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </section>
       <section class="container mt-3 d-flex justify-content-end">
         <?php if ($incidencia['estado'] !== 'resuelta'): ?><a class="btn btn-outline-primary mt-3" href="FormIncidencias/index.php?id=<?= (int) $id ?>">Marcar como Resuelta</a><?php endif; ?>
-        <form method="post" class="d-inline"><input type="hidden" name="accion" value="eliminar"><button class="btn btn-outline-danger mt-3 ms-2" type="submit">Eliminar</button></form>
+        <form method="post" class="d-inline" id="form-eliminar"><input type="hidden" name="accion" value="eliminar"><button class="btn btn-outline-danger mt-3 ms-2" type="button" id="btn-eliminar">Eliminar</button></form>
       </section>
     </section>
 
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content p-2">
           <div class="modal-header border-0 pb-0">
-            <h5 class="modal-title fw-bold text-success">¿Confirmar acción?</h5>
+            <h5 class="modal-title fw-bold">¿Eliminar incidencia?</h5>
           </div>
           <div class="modal-body">
             <p class="mb-0">Esta a punto de eliminar la incidencia. ¿Estás seguro?</p>
@@ -80,5 +80,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="detalle_script.js"></script>
   </body>
 </html>

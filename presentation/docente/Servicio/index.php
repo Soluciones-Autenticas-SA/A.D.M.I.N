@@ -1,6 +1,33 @@
 <?php
 require_once __DIR__ . '/../../../business/guard.php';
 requireRole(['docente']);
+require_once __DIR__ . '/../../../data/database.php';
+
+$enviado = false;
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $aula = trim($_POST['servicio'] ?? '');
+  $descripcion = trim($_POST['descripcion'] ?? '');
+  $fecha = trim($_POST['fecha'] ?? '');
+
+  if ($aula === '' || $descripcion === '' || $fecha === '') {
+    $error = 'Completa todos los datos de la solicitud.';
+  } else {
+    try {
+      $database = new DatabaseConnection();
+      $statement = $database->connection->prepare(
+        'INSERT INTO CONFIGURACION (aula, descripcion, fecha_pedido) VALUES (?, ?, ?)'
+      );
+      $statement->bind_param('sss', $aula, $descripcion, $fecha);
+      $statement->execute();
+      $statement->close();
+      $enviado = true;
+    } catch (mysqli_sql_exception $exception) {
+      error_log($exception->getMessage());
+      $error = 'No se pudo guardar la solicitud.';
+    }
+  }
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -25,6 +52,8 @@ requireRole(['docente']);
       </div>
 
       <section class="card p-4 shadow-sm">
+        <?php if ($enviado): ?><div class="alert alert-success">Solicitud enviada correctamente.</div><?php endif; ?>
+        <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
         <form method="post" title="Servicio">
           <div class="mb-3">
             <label for="servicio" class="form-label">Salón</label>

@@ -61,15 +61,7 @@
             <h5 class="card-title text-secondary border-bottom pb-2">Turno con más incidencias</h5>
             <div class="card-body mt-4">
               <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Mañana <span class="badge bg-danger rounded-pill">45</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Tarde <span class="badge bg-warning rounded-pill">30</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Noche <span class="badge bg-info rounded-pill">20</span>
-                </li>
+                <li id="turnosSinDatos" class="list-group-item text-muted">Sin datos de turnos.</li>
               </ul>
             </div>
           </div>

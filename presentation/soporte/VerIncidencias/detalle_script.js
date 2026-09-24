@@ -1,24 +1,15 @@
-const btnEliminar = document.getElementById('btn-eliminar');
-const modalConfirmacion = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
-const btnResuelto = document.getElementById('btn-resuelto');
+const botonEliminar = document.getElementById("btn-eliminar");
+const formularioEliminar = document.getElementById("form-eliminar");
+const modalConfirmacion = new bootstrap.Modal(
+    document.getElementById("modalConfirmacion"),
+);
 
-btnEliminar.addEventListener('click', function () { 
-    modalConfirmacion.show();
+botonEliminar.addEventListener("click", () => modalConfirmacion.show());
+
+document.getElementById("btnConfirmar").addEventListener("click", () => {
+    formularioEliminar.submit();
 });
 
-const btnConfirmar = document.getElementById('btnConfirmar');
-btnConfirmar.addEventListener('click', function() {
-    alert("Incidencia eliminada con éxito");
-    window.location.href = "../VerIncidencias/index.php"; 
-});
-
-const btnCancelar = document.getElementById('btnCancelar');
-btnCancelar.addEventListener('click', function() {
+document.getElementById("btnCancelar").addEventListener("click", () => {
     modalConfirmacion.hide();
-});
-
-btnResuelto.addEventListener('click', async function() {
-    alert("Abriendo formulario para marcar como resuelto...");
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simula la espera de abrir el formulario
-    window.location.href = "FormIncidencias/index.php"; 
 });

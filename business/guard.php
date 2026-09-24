@@ -14,6 +14,11 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
 function requireRole(array $roles): void
 {
     $role = strtolower(trim((string) ($_SESSION['user_id'] ?? '')));
+
+    if ($role === 'coordinacion') {
+        return;
+    }
+
     $allowedRoles = array_map(static fn (string $allowedRole): string => strtolower(trim($allowedRole)), $roles);
 
     if (!in_array($role, $allowedRoles, true)) {

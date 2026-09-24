@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../business/guard.php';
-requireRole(['soporte']);
+requireRole(['soporte', 'coordinacion']);
 ?>
 <!doctype html>
 <html lang="en">
@@ -14,8 +14,11 @@ requireRole(['soporte']);
   </head>
   <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px">
-      <section class="position-absolute top-0 end-0 mt-3 me-3">
-        <a class="btn btn-outline-danger" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>">Logout</a>
+      <section class="position-absolute top-0 end-0 mt-3 me-3 d-flex gap-2">
+        <?php if (($_SESSION['user_id'] ?? '') === 'coordinacion'): ?>
+          <a class="btn btn-outline-primary btn-sm" href="../coordinacion/index.php">Volver</a>
+        <?php endif; ?>
+        <a class="btn btn-outline-danger btn-sm" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>">Logout</a>
       </section>
 
       <h1 class="mb-4">Menu de Soporte</h1>

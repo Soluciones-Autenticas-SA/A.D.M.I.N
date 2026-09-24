@@ -20,7 +20,7 @@ class RegistroService
         string $turno,
         string $cedula,
         string $asignatura
-    ): void
+    ): int
     {
         $statement = $this->connection->prepare(
             'INSERT INTO REGISTRO (aula, hora_entrada, hora_salida, fecha_creacion, grupo, turno, cedula, asignatura)
@@ -38,7 +38,10 @@ class RegistroService
             $asignatura
         );
         $statement->execute();
+        $id = $this->connection->insert_id;
         $statement->close();
+
+        return $id;
     }
 }
 

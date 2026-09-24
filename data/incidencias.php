@@ -10,12 +10,20 @@ class IncidenciaService
         $this->connection = $database->connection;
     }
 
-    public function create(string $pc, string $responsable, string $tipo, string $descripcion, string $cedula): int
+    public function create(string $pc, string $responsable, string $tipo, string $descripcion, string $cedula, ?int $registroId = null): int
     {
-        $statement = $this->connection->prepare(
-            'INSERT INTO INCIDENCIA (PC, responsable, tipo, descripcion, cedula) VALUES (?, ?, ?, ?, ?)'
-        );
-        $statement->bind_param('sssss', $pc, $responsable, $tipo, $descripcion, $cedula);
+        if ($registroId === null) {
+            $statement = $this->connection->prepare(
+                'INSERT INTO INCIDENCIA (PC, responsable, tipo, descripcion, cedula) VALUES (?, ?, ?, ?, ?)'
+            );
+            $statement->bind_param('sssss', $pc, $responsable, $tipo, $descripcion, $cedula);
+        } else {
+            $statement = $this->connection->prepare(
+                'INSERT INTO INCIDENCIA (registro_id, PC, responsable, tipo, descripcion, cedula)
+                 VALUES (?, ?, ?, ?, ?, ?)'
+            );
+            $statement->bind_param('isssss', $registroId, $pc, $responsable, $tipo, $descripcion, $cedula);
+        }
         $statement->execute();
         $id = $this->connection->insert_id;
         $statement->close();

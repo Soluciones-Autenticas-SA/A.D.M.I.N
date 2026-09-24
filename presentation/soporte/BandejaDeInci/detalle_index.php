@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'acept
 }
 ?>
 <!doctype html>
-<html lang="en">
+  <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,9 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'acept
   </head>
   <body class="bg-light">
     <main class="container p-4 d-flex flex-column align-items-center" style="max-width: 700px">
-      <a href="index.php" class="btn btn-outline-secondary btn-sm align-self-start mb-2">&lsaquo; Volver a Bandeja</a>
+      <a href="index.php" class="btn btn-outline-secondary btn-sm align-self-start mb-2">Volver</a>
       <h1 class="mt-3">Detalle de Incidencia</h1>
-      <p class="text-muted">Información detallada de la incidencia seleccionada.</p>
+      <p class="text-muted">Revisa los datos antes de aceptar la incidencia.</p>
 
       <section class="card p-4 w-100 shadow-sm" id="detalle-incidencia">
         <h2 class="h3 border-bottom pb-2 mb-3">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
@@ -40,31 +40,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'acept
         <p><strong>Fecha de creación:</strong> <?= htmlspecialchars($incidencia['fecha_creacion']) ?></p>
 
         <section class="pt-4 border-top mt-4 text-center">
-          <h3 class="h5 mb-3">¿Desea aceptarla?</h3>
+          <h3 class="h5 mb-3">¿Desea aceptar esta incidencia?</h3>
           <form method="post" class="d-inline"><input type="hidden" name="accion" value="aceptar"><button class="btn btn-success me-2" type="submit">Aceptar</button></form>
-          <button class="btn btn-danger" id="btnRechazar">Rechazar</button>
+          <a class="btn btn-outline-secondary" href="index.php">Volver</a>
         </section>
       </section>
     </main>
 
-    <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content p-2">
-          <div class="modal-header border-0 pb-0">
-            <h5 class="modal-title fw-bold text-success">¡Incidencia Aceptada!</h5>
-          </div>
-          <div class="modal-body">
-            <p class="mb-0">La incidencia se ha asignado correctamente. ¿Qué deseas hacer a continuación?</p>
-          </div>
-          <div class="modal-footer border-0 d-flex justify-content-between pt-3">
-            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="btnContinuar">Seguir viendo</button>
-            <button type="button" class="btn btn-primary" id="btnIrAsignadas">Ver mis asignadas</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-    <script src="detalle_script.js"></script>
   </body>
 </html>

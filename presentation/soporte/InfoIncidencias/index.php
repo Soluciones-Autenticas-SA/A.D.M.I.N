@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../business/guard.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
-requireRole(['soporte', 'dire']);
+requireRole(['soporte', 'dire', 'coordinacion']);
 $incidencias = $incidenciaService->resolved();
 ?>
 <!doctype html>
@@ -17,7 +17,7 @@ $incidencias = $incidenciaService->resolved();
   </head>
   <body>
     <section class="position-absolute top-0 end-0 mt-2 me-4">
-      <a class="btn btn-outline-secondary mb-3" id="volver-menu">Volver al Menu</a>
+      <a class="btn btn-outline-secondary btn-sm mb-3" id="volver-menu">Volver</a>
     </section>
     <section
       id="incidencias-info"

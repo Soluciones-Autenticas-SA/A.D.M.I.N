@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <section class="container p-4 d-flex flex-column align-items-center">
         <h1 class="text-center h2 mt-5 mt-md-2 mb-2">Formulario de Incidencias</h1>
-        <p>Complete el formulario para reportar una nueva incidencia.</p>
+        <p>Indica cómo resolviste la incidencia.</p>
 
         <section class="position-absolute top-0 end-0 mt-3 me-3">
             <a href="../index.php" class="btn btn-outline-secondary mb-3">Volver a la Bandeja</a>
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <h5 class="card-title">Descripción de la resolución de la incidencia</h5>
                     <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="Describa la resolución de la incidencia..." required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Reportar Incidencia</button>
+                <button type="submit" class="btn btn-primary">Guardar resolución</button>
             </form>
         </section>
     </section>

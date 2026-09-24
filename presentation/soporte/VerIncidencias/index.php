@@ -20,7 +20,7 @@ $incidencias = $incidenciaService->assignedTo($_SESSION['cedula']);
       <p>Lista de incidencias asignadas.</p>
 
       <section class="position-absolute top-0 end-0 mt-3 me-3">
-        <a href="../index.php" class="btn btn-outline-secondary mb-3">Ir al Menu General</a>
+        <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3">Volver</a>
       </section>
       <section class="position-absolute top-0 start-0 mt-3 ms-3">
         <a class="btn btn-outline-danger mb-3" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>">LogOut</a>

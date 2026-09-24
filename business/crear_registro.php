@@ -23,9 +23,9 @@ if ($aula === '' || $horaEntrada === '' || $horaSalida === '' || $fecha === '' |
 }
 
 try {
-	$registroService->create($aula, $horaEntrada, $horaSalida, $fecha, $grupo, $turno, $_SESSION['cedula'], $asignatura);
+	$registroId = $registroService->create($aula, $horaEntrada, $horaSalida, $fecha, $grupo, $turno, $_SESSION['cedula'], $asignatura);
 	$destination = isset($_POST['Incidencia'])
-		? '/presentation/docente/RegistrarIncidencia/index.php'
+		? '/presentation/docente/RegistrarIncidencia/index.php?registro_id=' . $registroId
 		: '/presentation/docente/index.php';
 	header('Location: ' . $paths->url($destination . '?success=created'));
 } catch (mysqli_sql_exception $exception) {
