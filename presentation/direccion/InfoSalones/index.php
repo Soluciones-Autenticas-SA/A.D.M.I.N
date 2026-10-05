@@ -49,7 +49,7 @@ $registrosSalones = $result->fetch_all(MYSQLI_ASSOC);
             <select class="form-select" id="filtro-mes"><option value="">Todos</option></select>
           </div>
           <div class="col-6 col-lg-1 d-flex align-items-end">
-            <button type="reset" class="btn btn-outline-secondary w-100" id="limpiar-filtros" title="Limpiar filtros">Limpiar</button>
+            <button type="reset" class="btn btn-outline-secondary w-90 text-nowrap" id="limpiar-filtros" title="Limpiar filtros">Limpiar</button>
           </div>
         </form>
 

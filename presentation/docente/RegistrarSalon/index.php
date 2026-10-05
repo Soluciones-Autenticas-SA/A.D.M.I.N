@@ -111,7 +111,7 @@ requireRole(['docente']);
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'"style="margin-right: 10px;" >Cancelar</button>
             <button id="Registrar" type="submit" class="btn btn-success px-4">Registrar Uso</button>
           </div>
         </form>

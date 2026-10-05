@@ -77,12 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </div>
 
           <div class="mb-4">
-            <label for="descripcion" class="form-label">Descripción</label>
+            <label for="descripcion" class="form-label" >Descripción</label>
             <textarea name="descripcion" id="descripcion" class="form-control" rows="5" required></textarea>
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'" style="margin-right: 10px;">Cancelar</button>
             <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
           </div>
 

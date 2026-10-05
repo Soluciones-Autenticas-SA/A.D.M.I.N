@@ -27,7 +27,7 @@ $incidencias = $incidenciaService->resolved();
       <p>Aqui se mostrara informacion detallada sobre las incidencias resueltas.</p>
 
       <?php foreach ($incidencias as $incidencia): ?>
-      <a href="detalle_index.php?id=<?= (int) $incidencia['ID_INCIDENCIA'] ?>" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark">
+      <a href="detalle_index.php?id=<?= (int) $incidencia['ID_INCIDENCIA'] ?>" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" style="margin-left: 1px; margin-right: 10px">
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h5>
           <p class="card-text">Descripción: <?= htmlspecialchars($incidencia['descripcion']) ?></p>

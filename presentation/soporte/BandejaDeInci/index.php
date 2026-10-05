@@ -89,7 +89,7 @@ $configuraciones = $database->connection->query(
               <td><?= htmlspecialchars($configuracion['descripcion']) ?></td>
               <td><?= htmlspecialchars($configuracion['fecha_pedido']) ?></td>
               <td class="text-end">
-                <button class="btn btn-outline-info btn-sm" type="button">Ver detalles</button>
+                <button class="btn btn-outline-info btn-sm" style="margin-right: 10px;" type="button">Ver detalles</button>
                 <form action="../../../business/aceptar_configuracion.php" method="post" class="d-inline">
                   <input type="hidden" name="id" value="<?= (int) $configuracion['ID_Pedido'] ?>">
                   <button class="btn btn-success btn-sm" type="submit">Aceptar</button>
