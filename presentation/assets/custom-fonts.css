@@ -4,69 +4,164 @@
 :root {
   --font-title: "Program", sans-serif;
   --font-body: "Glacial Indifference", sans-serif;
+
+  /* Paleta basada en la esencia del logo */
+  --px-dark: #152726;        /* Contorno oscuro principal */
+  --px-shadow: #204033;      /* Sombra verde oscuro */
+  --px-green: #4d9a69;       /* Verde botones */
+  --px-teal: #55847e;
+  --px-bg-light: #e8f3ec;    /* Fondo verde claro */
+  --px-card-bg: #ffffff;     /* Fondo paneles */
 }
 
-h1,
-h2 {
-  font-family: var(--font-title) !important;
-}
+/* ===== TIPOGRAFÍA GENERAL ===== */
+h1, h2 { font-family: var(--font-title) !important; }
+h1 { font-size: 2.1rem; line-height: 1.2; }
+h2 { font-size: 1.75rem; line-height: 1.3; }
 
-h1 {
-  font-size: 2.1rem;
-  line-height: 1.2;
-}
-
-h2 {
-  font-size: 1.75rem;
-  line-height: 1.3;
-}
-
-body,
-p,
-div,
-span,
-label,
-input,
-textarea,
-select,
-button,
-a,
-li,
-ul,
-ol,
-td,
-th,
-small,
-strong,
-form,
-section,
-article,
-header,
-footer,
-nav,
-h3,
-h4,
-h5,
-h6,
-.card-title,
-.titulo,
-.subtitulo,
-.title,
-.subtitle,
-.panel-title,
-.section-title,
-.modal-title,
-.content,
-.text,
-.description,
-.caption {
+body, p, div, span, label, input, textarea, select, button, a, li, ul, ol, td, th, small, strong, form, section, article, header, footer, nav, h3, h4, h5, h6, .card-title, .titulo, .subtitulo, .title, .subtitle, .panel-title, .section-title, .modal-title, .content, .text, .description, .caption {
   font-family: var(--font-body) !important;
 }
 
-h3,
-h4,
-h5,
-h6 {
-  font-size: inherit;
-  line-height: 1.4;
+h3, h4, h5, h6 { font-size: inherit; line-height: 1.4; }
+
+/* ===== FONDOS Y NITIDEZ ===== */
+body, body.bg-light {
+  background-color: var(--px-bg-light) !important;
+}
+
+img, .icon-pixel, canvas {
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
+}
+
+h1.display-6, h1, h2 {
+  color: var(--px-dark);
+  text-shadow: none !important;
+  letter-spacing: 0.5px;
+}
+
+/* ===== TARJETAS ===== */
+.card, .tarjeta-incidencia {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: var(--px-card-bg) !important;
+  margin: 16px 16px 30px 16px;
+  
+  /* Borde de 5px (Crea la "mordida" grande en la esquina) + Sombra verde */
+  box-shadow: 
+    0 -5px 0 0 var(--px-dark), 
+    0 5px 0 0 var(--px-dark), 
+    -5px 0 0 0 var(--px-dark), 
+    5px 0 0 0 var(--px-dark), 
+    10px 10px 0 0 var(--px-shadow) !important;
+}
+
+.card-title {
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: var(--px-dark) !important;
+  border-bottom: 3px solid var(--px-dark) !important;
+  padding-bottom: 5px;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 20px;
+  
+  /* Borde de 4px para botones + Sombra verde */
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    6px 6px 0 0 var(--px-shadow) !important;
+    
+  transition: transform 0.05s steps(2), box-shadow 0.05s steps(2) !important;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    8px 8px 0 0 var(--px-shadow) !important;
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    3px 3px 0 0 var(--px-shadow) !important;
+}
+
+/* Colores de botones y reparación del botón VOLVER */
+.btn-primary, .btn-success { background-color: var(--px-green) !important; color: #fff !important; }
+.btn-secondary { background-color: var(--px-teal) !important; color: #fff !important; }
+.btn-dark { background-color: var(--px-dark) !important; color: #fff !important; }
+
+.btn-outline-danger { 
+  background-color: #ffb8b8 !important; 
+  color: var(--px-dark) !important; 
+}
+
+/* Para que el botón VOLVER sin fondo se vea bien y aplique la sombra a la caja, no a la letra */
+.btn-outline-primary, .btn-outline-dark, .btn-outline-secondary {
+  background-color: transparent !important;
+  color: var(--px-dark) !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-dark:hover, .btn-outline-secondary:hover {
+  background-color: #d8e5de !important;
+}
+
+/* ===== LISTAS ===== */
+.list-group-item {
+  border: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 10px;
+  background-color: #fbfdfc !important;
+  box-shadow: 
+    0 -3px 0 0 var(--px-dark), 
+    0 3px 0 0 var(--px-dark), 
+    -3px 0 0 0 var(--px-dark), 
+    3px 0 0 0 var(--px-dark), 
+    4px 4px 0 0 var(--px-shadow) !important;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 0.85rem !important;
+  padding: 0.35em 0.65em !important;
+  box-shadow: 
+    0 -2px 0 0 var(--px-dark), 
+    0 2px 0 0 var(--px-dark), 
+    -2px 0 0 0 var(--px-dark), 
+    2px 0 0 0 var(--px-dark), 
+    3px 3px 0 0 var(--px-shadow) !important;
+}
+
+/* ===== INPUTS Y FORMULARIOS ===== */
+.form-control, .form-select {
+  border: 3px solid var(--px-dark) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #d0ddd5 !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--px-green) !important;
+  box-shadow: 3px 3px 0 var(--px-shadow) !important;
+  outline: none !important;
 }
