@@ -28,7 +28,7 @@
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Tiempos de Reparación de incidencias</h5>
-            <div class="card-body position-relative" style="min-height: 250px">
+            <div class="card-body position-relative" style="height: 300px; width: 100%;">
               <canvas id="chartTiempos"></canvas>
             </div>
           </div>
@@ -38,7 +38,7 @@
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Distribución de Errores en Laboratorios y Talleres</h5>
-            <div class="card-body position-relative d-flex justify-content-center" style="min-height: 250px">
+            <div class="card-body position-relative d-flex justify-content-center" style="height: 300px; width: 100%">
               <canvas id="chartDistribucion"></canvas>
             </div>
           </div>
@@ -49,7 +49,7 @@
         <div class="col-md-6">
           <div class="card h-100 shadow-sm p-3">
             <h5 class="card-title text-secondary border-bottom pb-2">Comparativa de errores comunes</h5>
-            <div class="card-body position-relative" style="min-height: 250px">
+            <div class="card-body position-relative" style="height: 300px; width: 100%;">
               <canvas id="chartErrores"></canvas>
             </div>
           </div>

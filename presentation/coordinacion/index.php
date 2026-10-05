@@ -16,9 +16,9 @@ requireRole(['coordinacion']);
 
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
 
-        <h1 class="h1 mt-5 mt-md-2">Bienvenido Coordinador</h1>
+        <h1 class="h1 mt-3 pe-5" style="padding-right: 120px !important;">Bienvenido Coordinador</h1>
 
-        <section class="position-absolute top-0 end-0 mt-3 me-3">
+        <section class="position-absolute top-0 end-0 mt-4 me-3">
             <a class="btn btn-outline-danger" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>">Logout</a>
         </section>
 
