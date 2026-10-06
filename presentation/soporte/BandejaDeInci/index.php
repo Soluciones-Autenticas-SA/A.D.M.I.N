@@ -91,11 +91,13 @@ $configuraciones = $database->connection->query(
               <td><?= htmlspecialchars($configuracion['descripcion']) ?></td>
               <td><?= htmlspecialchars(date('d/m/Y', strtotime($configuracion['fecha_pedido']))) ?></td>
               <td class="text-end">
-                <button class="btn btn-outline-info btn-sm" type="button">Ver detalles</button>
-                <form action="../../../business/aceptar_configuracion.php" method="post" class="d-inline">
-                  <input type="hidden" name="id" value="<?= (int) $configuracion['ID_Pedido'] ?>">
-                  <button class="btn btn-success btn-sm" type="submit">Aceptar</button>
-                </form>
+                <div class="d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                  <button class="btn btn-outline-info btn-sm" type="button">Ver detalles</button>
+                  <form action="../../../business/aceptar_configuracion.php" method="post" class="d-inline m-0">
+                    <input type="hidden" name="id" value="<?= (int) $configuracion['ID_Pedido'] ?>">
+                    <button class="btn btn-success btn-sm" type="submit">Aceptar</button>
+                  </form>
+                </div>
               </td>
             </tr>
             <?php endforeach; ?>

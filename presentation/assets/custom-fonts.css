@@ -4,172 +4,159 @@
 :root {
   --font-title: "Program", sans-serif;
   --font-body: "Glacial Indifference", sans-serif;
+
+  
+  --px-dark: #152726;        /* Contorno oscuro */
+  --px-shadow: #204033;      /* Sombra verde oscuro */
+  --px-green: #4d9a69;       /* Verde botones */
+  --px-teal: #55847e;
+  --px-bg-light: #e8f3ec;    /* Fondo verde claro */
+  --px-card-bg: #ffffff;     /* Fondo paneles */
 }
 
-h1,
-h2 {
-  font-family: var(--font-title) !important;
-}
+h1, h2 { font-family: var(--font-title) !important; }
+h1 { font-size: 2.1rem; line-height: 1.2; }
+h2 { font-size: 1.75rem; line-height: 1.3; }
 
-h1 {
-  font-size: 2.1rem;
-  line-height: 1.2;
-}
-
-h2 {
-  font-size: 1.75rem;
-  line-height: 1.3;
-}
-
-body,
-p,
-div,
-span,
-label,
-input,
-textarea,
-select,
-button,
-a,
-li,
-ul,
-ol,
-td,
-th,
-small,
-strong,
-form,
-section,
-article,
-header,
-footer,
-nav,
-h3,
-h4,
-h5,
-h6,
-.card-title,
-.titulo,
-.subtitulo,
-.title,
-.subtitle,
-.panel-title,
-.section-title,
-.modal-title,
-.content,
-.text,
-.description,
-.caption {
+body, p, div, span, label, input, textarea, select, button, a, li, ul, ol, td, th, small, strong, form, section, article, header, footer, nav, h3, h4, h5, h6, .card-title, .titulo, .subtitulo, .title, .subtitle, .panel-title, .section-title, .modal-title, .content, .text, .description, .caption {
   font-family: var(--font-body) !important;
 }
 
-h3,
-h4,
-h5,
-h6 {
-  font-size: inherit;
-  line-height: 1.4;
+h3, h4, h5, h6 { font-size: inherit; line-height: 1.4; }
+
+
+body, body.bg-light {
+  background-color: var(--px-bg-light) !important;
 }
 
-.date-picker-control {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
-  background: var(--bs-tertiary-bg);
-  border-radius: var(--bs-border-radius);
+img, .icon-pixel, canvas {
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
 }
 
-.date-picker-input.form-control {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  border-radius: var(--bs-border-radius) 0 0 var(--bs-border-radius);
-  background: transparent;
-  box-shadow: none;
+h1.display-6, h1, h2 {
+  color: var(--px-dark);
+  text-shadow: none !important;
+  letter-spacing: 0.5px;
 }
 
-.date-picker-input.form-control:focus {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+
+.card, .tarjeta-incidencia {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: var(--px-card-bg) !important;
+  margin: 16px 16px 30px 16px;
+  
+  
+  box-shadow: 
+    0 -5px 0 0 var(--px-dark), 
+    0 5px 0 0 var(--px-dark), 
+    -5px 0 0 0 var(--px-dark), 
+    5px 0 0 0 var(--px-dark), 
+    10px 10px 0 0 var(--px-shadow) !important;
 }
 
-.date-picker-toggle {
-  display: grid;
-  place-items: center;
-  padding: 0.5rem 0.75rem;
-  border: 0;
-  border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
-  background: transparent;
-  color: var(--bs-secondary-color);
+.card-title {
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: var(--px-dark) !important;
+  border-bottom: 3px solid var(--px-dark) !important;
+  padding-bottom: 5px;
 }
 
-.date-picker-control:focus-within {
-  outline: 2px solid rgba(var(--bs-primary-rgb), 0.25);
-  outline-offset: 1px;
+.btn {
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 20px;
+  
+  
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    6px 6px 0 0 var(--px-shadow) !important;
+    
+  transition: transform 0.05s steps(2), box-shadow 0.05s steps(2) !important;
 }
 
-.date-picker-popover {
-  position: absolute;
-  z-index: 1050;
-  top: calc(100% + 0.4rem);
-  left: 0;
-  width: min(20rem, calc(100vw - 2rem));
-  padding: 0.75rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: var(--bs-body-bg);
-  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.16);
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    8px 8px 0 0 var(--px-shadow) !important;
+  filter: brightness(1.05);
 }
 
-.date-picker-calendar-header,
-.date-picker-calendar-week,
-.date-picker-calendar-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.25rem;
+.btn:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 
+    0 -4px 0 0 var(--px-dark), 
+    0 4px 0 0 var(--px-dark), 
+    -4px 0 0 0 var(--px-dark), 
+    4px 0 0 0 var(--px-dark), 
+    3px 3px 0 0 var(--px-shadow) !important;
 }
 
-.date-picker-calendar-header {
-  grid-column: 1 / -1;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  margin-bottom: 0.5rem;
+.btn-primary, .btn-success { background-color: var(--px-green) !important; color: #fff !important; }
+.btn-secondary { background-color: var(--px-teal) !important; color: #fff !important; }
+.btn-dark { background-color: var(--px-dark) !important; color: #fff !important; }
+
+.btn-outline-danger { 
+  background-color: #ffb8b8 !important; 
+  color: var(--px-dark) !important; 
 }
 
-.date-picker-calendar-header button,
-.date-picker-calendar-day {
-  display: grid;
-  min-width: 2rem;
-  min-height: 2rem;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--bs-body-color);
+.btn-outline-primary, .btn-outline-dark, .btn-outline-secondary {
+  background-color: #fff !important;
+  color: var(--px-dark) !important;
 }
 
-.date-picker-calendar-header button:disabled,
-.date-picker-calendar-day:disabled {
-  color: var(--bs-tertiary-color);
-  cursor: not-allowed;
+.btn-outline-primary:hover, .btn-outline-dark:hover, .btn-outline-secondary:hover {
+  background-color: #0aff7c !important;
 }
 
-.date-picker-calendar-week {
-  margin-bottom: 0.25rem;
-  color: var(--bs-secondary-color);
-  font-size: 0.8rem;
-  text-align: center;
+
+.list-group-item {
+  border: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 10px;
+  background-color: #fbfdfc !important;
+  box-shadow: 
+    0 -3px 0 0 var(--px-dark), 
+    0 3px 0 0 var(--px-dark), 
+    -3px 0 0 0 var(--px-dark), 
+    3px 0 0 0 var(--px-dark), 
+    4px 4px 0 0 var(--px-shadow) !important;
 }
 
-.date-picker-calendar-day:hover:not(:disabled),
-.date-picker-calendar-day:focus-visible,
-.date-picker-calendar-header button:hover:not(:disabled) {
-  background: var(--bs-secondary-bg);
+
+.badge {
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 0.85rem !important;
+  padding: 0.35em 0.65em !important;
+  box-shadow: 
+    0 -2px 0 0 var(--px-dark), 
+    0 2px 0 0 var(--px-dark), 
+    -2px 0 0 0 var(--px-dark), 
+    2px 0 0 0 var(--px-dark), 
+    3px 3px 0 0 var(--px-shadow) !important;
 }
 
-.date-picker-calendar-day.is-selected {
-  background: var(--bs-primary);
-  color: var(--bs-white);
+.form-control, .form-select {
+  border: 3px solid var(--px-dark) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #d0ddd5 !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--px-green) !important;
+  box-shadow: 3px 3px 0 var(--px-shadow) !important;
+  outline: none !important;
 }

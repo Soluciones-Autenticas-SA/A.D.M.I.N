@@ -69,7 +69,7 @@ $error = match ($_GET['error'] ?? '') {
                   data-bs-toggle="modal" data-bs-target="#modalEditandoUsuario"
                   data-nombre-original="<?= htmlspecialchars($user['nombre'], ENT_QUOTES, 'UTF-8') ?>"
                   type="button"
-                  onclick="document.getElementById('cedulaEdit').value = this.dataset.cedula; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['coordinacion'].includes(this.dataset.rol); document.getElementById('contraEdit').value = '';">Editar</button>
+                  onclick="document.getElementById('cedulaEdit').value = this.dataset.cedula; document.getElementById('nombreEdit').value = this.dataset.nombre; document.getElementById('rolEditar').value = this.dataset.rol; document.getElementById('rolEditar').disabled = ['coordinacion'].includes(this.dataset.rol); document.getElementById('contraEdit').value = '';" style="margin-right: 10px;">Editar</button>
                 <?php if (!in_array(strtolower($user['rol']), ['coordinacion'], true)): ?>
                   <button class="btn btn-outline-danger btn-sm w-100 w-md-auto btn-borrar-usuario"
                     data-cedula="<?= htmlspecialchars($user['cedula'], ENT_QUOTES, 'UTF-8') ?>">Eliminar</button>

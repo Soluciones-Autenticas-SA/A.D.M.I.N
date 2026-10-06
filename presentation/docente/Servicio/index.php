@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../../assets/custom-fonts.css">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
-  <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <body class="d-flex justify-content-center align-items-start min-vh-100 bg-light py-4">
     <?php require __DIR__ . '/../shared_header.php'; ?>
     <div class="card w-100 p-3" style="max-width: 750px">
       <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-4">
@@ -86,12 +86,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </div>
 
           <div class="mb-4">
-            <label for="descripcion" class="form-label">Descripción</label>
+            <label for="descripcion" class="form-label" >Descripción</label>
             <textarea name="descripcion" id="descripcion" class="form-control" rows="5" required></textarea>
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'" style="margin-right: 10px;">Cancelar</button>
             <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
           </div>
 
