@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 requireRole(['soporte', 'dire', 'coordinacion']);
 $incidencias = $incidenciaService->resolved();
@@ -31,6 +31,7 @@ $incidencias = $incidenciaService->resolved();
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h5>
           <p class="card-text">Descripción: <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+          <p class="card-text">Lugar: <?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></p>
           <p class="card-text mb-0">Solución: <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
         </div>
       </a>

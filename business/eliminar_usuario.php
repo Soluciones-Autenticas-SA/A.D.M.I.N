@@ -1,16 +1,9 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/Api/api.php';
 require_once __DIR__ . '/../data/users.php';
+requireRole(['coordinacion']);
 
 $usersUrl = $paths->url('/presentation/coordinacion/GestionUsers/index.php');
-
-$sessionRole = $userService->normalizeRole($_SESSION['user_id'] ?? '');
-
-if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
-    header('Location: ' . $paths->url('/presentation/login/index.php'));
-    exit;
-}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . $usersUrl);
@@ -18,8 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $cedula = trim($_POST['cedula'] ?? '');
+$currentUser = $cedula === '' ? null : $userService->findByCedula($cedula);
 
-if ($cedula === '' || in_array($userService->roleOfCedula($cedula), ['coordinacion'], true)) {
+if ($cedula === '' || ($currentUser['role'] ?? null) === 'coordinacion') {
     header('Location: ' . $usersUrl . '?error=protected');
     exit;
 }

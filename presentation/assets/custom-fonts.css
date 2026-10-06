@@ -70,3 +70,106 @@ h6 {
   font-size: inherit;
   line-height: 1.4;
 }
+
+.date-picker-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  background: var(--bs-tertiary-bg);
+  border-radius: var(--bs-border-radius);
+}
+
+.date-picker-input.form-control {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--bs-border-radius) 0 0 var(--bs-border-radius);
+  background: transparent;
+  box-shadow: none;
+}
+
+.date-picker-input.form-control:focus {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.date-picker-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+  background: transparent;
+  color: var(--bs-secondary-color);
+}
+
+.date-picker-control:focus-within {
+  outline: 2px solid rgba(var(--bs-primary-rgb), 0.25);
+  outline-offset: 1px;
+}
+
+.date-picker-popover {
+  position: absolute;
+  z-index: 1050;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.16);
+}
+
+.date-picker-calendar-header,
+.date-picker-calendar-week,
+.date-picker-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.date-picker-calendar-header {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.date-picker-calendar-header button,
+.date-picker-calendar-day {
+  display: grid;
+  min-width: 2rem;
+  min-height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-body-color);
+}
+
+.date-picker-calendar-header button:disabled,
+.date-picker-calendar-day:disabled {
+  color: var(--bs-tertiary-color);
+  cursor: not-allowed;
+}
+
+.date-picker-calendar-week {
+  margin-bottom: 0.25rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.date-picker-calendar-day:hover:not(:disabled),
+.date-picker-calendar-day:focus-visible,
+.date-picker-calendar-header button:hover:not(:disabled) {
+  background: var(--bs-secondary-bg);
+}
+
+.date-picker-calendar-day.is-selected {
+  background: var(--bs-primary);
+  color: var(--bs-white);
+}

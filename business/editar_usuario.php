@@ -1,19 +1,14 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/Api/api.php';
 require_once __DIR__ . '/../data/users.php';
+requireRole(['coordinacion']);
 
 $usersUrl = $paths->url('/presentation/coordinacion/GestionUsers/index.php');
 
-$sessionRole = $userService->normalizeRole($_SESSION['user_id'] ?? '');
-
-if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
-    header('Location: ' . $paths->url('/presentation/login/index.php'));
-    exit;
-}
 $cedula = trim($_POST['cedula'] ?? '');
-$currentUsername = $userService->usernameOfCedula($cedula);
-$currentRole = $userService->roleOfCedula($cedula);
+$currentUser = $cedula === '' ? null : $userService->findByCedula($cedula);
+$currentUsername = $currentUser['username'] ?? null;
+$currentRole = $currentUser['role'] ?? null;
 $newUsername = trim($_POST['nombre'] ?? '');
 $password = $_POST['contrasena'] ?? '';
 $role = strtolower(trim($_POST['rol'] ?? ''));

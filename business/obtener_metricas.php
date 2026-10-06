@@ -8,6 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../data/database.php';
 require_once __DIR__ . '/../data/paths.php';
+require_once __DIR__ . '/../data/incidencia_sql.php';
 
 //validar
 if (!isset($_SESSION['user_id']) || !in_array(strtolower((string) $_SESSION['user_id']), ['coordinacion', 'dire'], true)) {
@@ -47,14 +48,7 @@ try {
     $result = $conn->query(
         "SELECT COALESCE(NULLIF(r.aula, ''), 'Sin registro') AS aula, COUNT(*) AS total
          FROM INCIDENCIA i
-         LEFT JOIN REGISTRO r ON r.ID = COALESCE(
-             i.registro_id,
-             (SELECT r2.ID
-              FROM REGISTRO r2
-              WHERE r2.cedula = i.cedula
-              ORDER BY r2.fecha_creacion DESC, r2.ID DESC
-              LIMIT 1)
-         )
+         LEFT JOIN REGISTRO r ON r.ID = " . incidenciaRegistroIdExpression() . "
          GROUP BY aula
          ORDER BY total DESC, aula"
     );
@@ -82,14 +76,7 @@ try {
     $result = $conn->query(
         "SELECT r.turno, COUNT(*) AS total
          FROM INCIDENCIA i
-         INNER JOIN REGISTRO r ON r.ID = COALESCE(
-             i.registro_id,
-             (SELECT r2.ID
-              FROM REGISTRO r2
-              WHERE r2.cedula = i.cedula
-              ORDER BY r2.fecha_creacion DESC, r2.ID DESC
-              LIMIT 1)
-         )
+         INNER JOIN REGISTRO r ON r.ID = " . incidenciaRegistroIdExpression() . "
          GROUP BY r.turno
          ORDER BY total DESC, r.turno"
     );

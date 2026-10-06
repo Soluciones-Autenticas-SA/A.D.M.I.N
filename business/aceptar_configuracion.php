@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/guard.php';
+require_once __DIR__ . '/Api/api.php';
 require_once __DIR__ . '/../data/database.php';
 requireRole(['soporte']);
 

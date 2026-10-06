@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 requireRole(['soporte', 'dire', 'coordinacion']);
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -30,7 +30,8 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
             <h1 class="h2 mb-4">Detalle de la Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h1>
             <div class="mb-3">
                 <p class="mb-2"><strong>Descripción:</strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
-                <p class="mb-2"><strong>Fecha de Resolución:</strong> <?= htmlspecialchars($incidencia['fecha_solucion']) ?></p>
+                <p class="mb-2"><strong>Lugar:</strong> <?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></p>
+                <p class="mb-2"><strong>Fecha de Resolución:</strong> <?= htmlspecialchars($incidencia['fecha_solucion'] ? date('d/m/Y', strtotime($incidencia['fecha_solucion'])) : '') ?></p>
                 <p class="mb-2"><strong>Horario de resolución:</strong> <?= htmlspecialchars($incidencia['hora_solucion']) ?></p>
                 <p class="mb-3">
                     <strong>Estado:</strong>

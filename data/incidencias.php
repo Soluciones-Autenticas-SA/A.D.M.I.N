@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/incidencia_sql.php';
 
 class IncidenciaService
 {
@@ -8,6 +9,11 @@ class IncidenciaService
     public function __construct(DatabaseConnection $database)
     {
         $this->connection = $database->connection;
+    }
+
+    private function registroJoin(): string
+    {
+        return 'LEFT JOIN REGISTRO r ON r.ID = ' . incidenciaRegistroIdExpression();
     }
 
     public function create(string $pc, string $responsable, string $tipo, string $descripcion, string $cedula, ?int $registroId = null): int
@@ -34,10 +40,12 @@ class IncidenciaService
     public function pending(): array
     {
         $result = $this->connection->query(
-            "SELECT i.*, u.nombre AS reportada_por
-             FROM INCIDENCIA i JOIN USUARIO u ON u.cedula = i.cedula
-               WHERE i.estado = 'pendiente' AND i.soporte_cedula IS NULL
-               ORDER BY i.fecha_creacion DESC"
+              "SELECT i.*, r.aula AS aula, u.nombre AS reportada_por
+               FROM INCIDENCIA i
+               " . $this->registroJoin() . "
+               JOIN USUARIO u ON u.cedula = i.cedula
+             WHERE i.estado = 'pendiente'
+             ORDER BY i.fecha_creacion DESC"
         );
         return $result->fetch_all(MYSQLI_ASSOC);
     }
@@ -45,9 +53,11 @@ class IncidenciaService
     public function assignedTo(string $cedula): array
     {
         $statement = $this->connection->prepare(
-            "SELECT i.*, u.nombre AS reportada_por
-             FROM INCIDENCIA i JOIN USUARIO u ON u.cedula = i.cedula
-             WHERE i.soporte_cedula = ? AND i.estado IN ('asignada', 'resuelta')
+            "SELECT i.*, r.aula AS aula, u.nombre AS reportada_por
+             FROM INCIDENCIA i
+             " . $this->registroJoin() . "
+             JOIN USUARIO u ON u.cedula = i.cedula
+             WHERE i.soporte_cedula = ? AND i.estado = 'asignada'
              ORDER BY i.fecha_creacion DESC"
         );
         $statement->bind_param('s', $cedula);
@@ -61,8 +71,9 @@ class IncidenciaService
     public function resolved(): array
     {
         $result = $this->connection->query(
-            "SELECT i.*, u.nombre AS reportada_por, s.nombre AS soporte_nombre
+            "SELECT i.*, r.aula AS aula, u.nombre AS reportada_por, s.nombre AS soporte_nombre
              FROM INCIDENCIA i
+             " . $this->registroJoin() . "
              JOIN USUARIO u ON u.cedula = i.cedula
              LEFT JOIN USUARIO s ON s.cedula = i.soporte_cedula
              WHERE i.estado = 'resuelta'
@@ -74,8 +85,9 @@ class IncidenciaService
     public function find(int $id): ?array
     {
         $statement = $this->connection->prepare(
-            'SELECT i.*, u.nombre AS reportada_por, s.nombre AS soporte_nombre
+            'SELECT i.*, r.aula AS aula, u.nombre AS reportada_por, s.nombre AS soporte_nombre
              FROM INCIDENCIA i
+             ' . $this->registroJoin() . '
              JOIN USUARIO u ON u.cedula = i.cedula
              LEFT JOIN USUARIO s ON s.cedula = i.soporte_cedula
              WHERE i.ID_INCIDENCIA = ? LIMIT 1'
@@ -101,6 +113,7 @@ class IncidenciaService
 
     public function resolve(int $id, string $description, string $date, string $time, string $cedula): void
     {
+        $date = str_replace('/', '-', $date);
         $statement = $this->connection->prepare(
             "UPDATE INCIDENCIA SET estado = 'resuelta', descripcion_solucion = ?,
              fecha_solucion = ?, hora_solucion = ?

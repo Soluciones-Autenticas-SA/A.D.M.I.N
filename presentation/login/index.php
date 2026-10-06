@@ -39,8 +39,8 @@ if (isset($_GET['error'])) {
 
         <form action="../../business/verificacion.php" method="post">
             <div class="form-group">
-                <label for="username">Usuario:</label>
-                <input type="text" class="form-control" id="usuario" name="username" required>
+                <label for="cedula">C.I.:</label>
+                <input type="text" class="form-control" id="cedula" name="cedula" required>
             </div>
             <div class="form-group">
                 <label for="password">Contraseña:</label>

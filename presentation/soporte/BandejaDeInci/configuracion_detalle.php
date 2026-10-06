@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/database.php';
 requireRole(['soporte']);
 
@@ -37,7 +37,7 @@ if (!$configuracion) {
       <section class="card p-4 shadow-sm">
         <h1 class="h3 border-bottom pb-2 mb-3">Solicitud de servicio #<?= (int) $configuracion['ID_Pedido'] ?></h1>
         <p><strong>Salón:</strong> <?= htmlspecialchars($configuracion['aula']) ?></p>
-        <p><strong>Fecha solicitada:</strong> <?= htmlspecialchars($configuracion['fecha_pedido']) ?></p>
+        <p><strong>Fecha solicitada:</strong> <?= htmlspecialchars(date('d/m/Y', strtotime($configuracion['fecha_pedido']))) ?></p>
         <p><strong>Estado:</strong> <?= htmlspecialchars($configuracion['estado']) ?></p>
         <p class="mb-0"><strong>Descripción:</strong> <?= htmlspecialchars($configuracion['descripcion']) ?></p>
         <?php if ($configuracion['estado'] === 'pendiente'): ?>

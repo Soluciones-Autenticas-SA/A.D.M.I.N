@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 require_once __DIR__ . '/../../../data/database.php';
 requireRole(['soporte']);
@@ -32,12 +32,12 @@ $configuraciones = $database->connection->query(
     </section>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
-        <?php if (($_GET['success'] ?? '') === 'configuracion_aceptada'): ?><div class="alert alert-success">Solicitud aceptada correctamente.</div><?php endif; ?>
         <table class="table table-striped table-hover mb-0" id="tabla-incidencias">
           <thead>
             <tr>
               <th>ID</th>
               <th>Descripción</th>
+              <th>Lugar</th>
               <th>Estado</th>
               <th class="text-end">Acciones</th>
             </tr>
@@ -47,6 +47,7 @@ $configuraciones = $database->connection->query(
             <tr class="fila-clickable" data-id="<?= (int) $incidencia['ID_INCIDENCIA'] ?>" style="cursor: pointer">
               <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
               <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
+              <td><?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></td>
               <td><span class="badge bg-warning text-dark">Pendiente</span></td>
               <td class="text-end">
                 <button class="btn btn-outline-info btn-sm">Ver detalles</button>
@@ -55,7 +56,7 @@ $configuraciones = $database->connection->query(
 
             </tr>
             <?php endforeach; ?>
-            <?php if (!$incidencias): ?><tr><td colspan="4" class="text-center text-muted">No hay incidencias pendientes.</td></tr><?php endif; ?>
+            <?php if (!$incidencias): ?><tr><td colspan="5" class="text-center text-muted">No hay incidencias pendientes.</td></tr><?php endif; ?>
           </tbody>
         </table>
       </section>
@@ -71,6 +72,7 @@ $configuraciones = $database->connection->query(
     </div>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
+         <?php if (($_GET['success'] ?? '') === 'configuracion_aceptada'): ?><div class="alert alert-success">Solicitud aceptada correctamente.</div><?php endif; ?>
         <table class="table table-striped table-hover mb-0" id="tabla-configuraciones">
           <thead>
             <tr>
@@ -87,7 +89,7 @@ $configuraciones = $database->connection->query(
               <td><?= (int) $configuracion['ID_Pedido'] ?></td>
               <td><?= htmlspecialchars($configuracion['aula']) ?></td>
               <td><?= htmlspecialchars($configuracion['descripcion']) ?></td>
-              <td><?= htmlspecialchars($configuracion['fecha_pedido']) ?></td>
+              <td><?= htmlspecialchars(date('d/m/Y', strtotime($configuracion['fecha_pedido']))) ?></td>
               <td class="text-end">
                 <button class="btn btn-outline-info btn-sm" type="button">Ver detalles</button>
                 <form action="../../../business/aceptar_configuracion.php" method="post" class="d-inline">

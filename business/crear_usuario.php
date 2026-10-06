@@ -1,14 +1,7 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/Api/api.php';
 require_once __DIR__ . '/../data/users.php';
-
-$sessionRole = $userService->normalizeRole($_SESSION['user_id'] ?? '');
-
-if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '' || !in_array($sessionRole, ['coordinacion'], true)) {
-    header('Location: ' . $paths->url('/presentation/login/index.php'));
-    exit;
-}
+requireRole(['coordinacion']);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php'));

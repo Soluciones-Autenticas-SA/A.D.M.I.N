@@ -1,12 +1,11 @@
 <?php
-require_once __DIR__ . '/paths.php';
 require_once __DIR__ . '/database.php';
 
 class RegistroService
 {
     private mysqli $connection;
 
-    public function __construct(DatabaseConnection $database, private PathManager $paths)
+    public function __construct(DatabaseConnection $database)
     {
         $this->connection = $database->connection;
     }
@@ -22,6 +21,7 @@ class RegistroService
         string $asignatura
     ): int
     {
+        $fecha = str_replace('/', '-', $fecha);
         $statement = $this->connection->prepare(
             'INSERT INTO REGISTRO (aula, hora_entrada, hora_salida, fecha_creacion, grupo, turno, cedula, asignatura)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
@@ -45,4 +45,4 @@ class RegistroService
     }
 }
 
-$registroService = new RegistroService(new DatabaseConnection(), $paths);
+$registroService = new RegistroService(new DatabaseConnection());

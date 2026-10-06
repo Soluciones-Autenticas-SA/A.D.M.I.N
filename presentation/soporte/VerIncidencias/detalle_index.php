@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 requireRole(['soporte']);
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -51,8 +51,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <section class="card p-3 shadow-sm">
         <h2>Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
         <p><strong>Descripción:</strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+        <p><strong>Lugar:</strong> <?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></p>
         <p><strong>Estado:</strong> <span class="badge bg-success"><?= htmlspecialchars($incidencia['estado']) ?></span></p>
-        <p><strong>Fecha de creación:</strong> <?= htmlspecialchars($incidencia['fecha_creacion']) ?></p>
+        <p><strong>Fecha de creación:</strong> <?= htmlspecialchars(date('d/m/Y H:i', strtotime($incidencia['fecha_creacion']))) ?></p>
         <p><strong>Reportada por:</strong> <?= htmlspecialchars($incidencia['reportada_por']) ?></p>
         <?php if ($incidencia['descripcion_solucion']): ?><p><strong>Solución:</strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p><?php endif; ?>
       </section>

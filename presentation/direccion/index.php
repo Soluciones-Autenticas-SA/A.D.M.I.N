@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../business/guard.php';
+require_once __DIR__ . '/../../business/Api/api.php';
 requireRole(['dire']);
 ?>
 <!DOCTYPE html>

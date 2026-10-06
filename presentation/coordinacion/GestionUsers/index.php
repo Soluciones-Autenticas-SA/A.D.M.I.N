@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/users.php';
 requireRole(['coordinacion']);
 
@@ -59,7 +59,7 @@ $error = match ($_GET['error'] ?? '') {
           <tr>
             <td><?= htmlspecialchars($user['cedula']) ?></td>
             <td><?= htmlspecialchars($user['nombre']) ?></td>
-            <td><?= htmlspecialchars(ucfirst($user['rol'])) ?></td>
+            <td><?= htmlspecialchars($user['rol'] === 'dire' ? 'Dirección' : ucfirst($user['rol'])) ?></td>
             <td class="text-end">
               <div class="d-flex flex-column d-md-inline-flex flex-md-row gap-2 justify-content-md-end">
                 <button class="btn btn-outline-primary btn-sm w-100 w-md-auto btn-editar-usuario"

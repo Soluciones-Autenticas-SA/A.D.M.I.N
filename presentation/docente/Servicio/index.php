@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 requireRole(['docente']);
 require_once __DIR__ . '/../../../data/database.php';
 
@@ -8,7 +8,7 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $aula = trim($_POST['servicio'] ?? '');
   $descripcion = trim($_POST['descripcion'] ?? '');
-  $fecha = trim($_POST['fecha'] ?? '');
+  $fecha = str_replace('/', '-', trim($_POST['fecha'] ?? ''));
 
   if ($aula === '' || $descripcion === '' || $fecha === '') {
     $error = 'Completa todos los datos de la solicitud.';
@@ -16,9 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $database = new DatabaseConnection();
       $statement = $database->connection->prepare(
-        'INSERT INTO CONFIGURACION (aula, descripcion, fecha_pedido) VALUES (?, ?, ?)'
+        'INSERT INTO CONFIGURACION (aula, descripcion, fecha_pedido, cedula) VALUES (?, ?, ?, ?)'
       );
-      $statement->bind_param('sss', $aula, $descripcion, $fecha);
+      $cedula = $_SESSION['cedula'];
+      $statement->bind_param('ssss', $aula, $descripcion, $fecha, $cedula);
       $statement->execute();
       $statement->close();
       $enviado = true;
@@ -40,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <?php require __DIR__ . '/../shared_header.php'; ?>
     <div class="card w-100 p-3" style="max-width: 750px">
       <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-4">
         <div>
@@ -73,7 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <div class="mb-3">
             <label for="fecha" class="form-label">Fecha</label>
-            <input type="date" id="fecha" name="fecha" class="form-control" required />
+            <div class="date-picker-control" data-date-picker="fechaDB">
+              <input type="text" id="fecha" name="fecha_visible" class="form-control date-picker-input" data-date-input inputmode="numeric" placeholder="dd/mm/yyyy" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" required />
+              <button type="button" class="date-picker-toggle" data-date-picker-toggle aria-label="Seleccionar fecha" aria-haspopup="dialog" aria-expanded="false" title="Seleccionar fecha">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+              </button>
+              <div class="date-picker-popover" data-date-picker-popover role="dialog" aria-label="Seleccionar fecha" hidden></div>
+            </div>
+            <input type="hidden" id="fechaDB" name="fecha" />
           </div>
 
           <div class="mb-4">
@@ -91,6 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
       </section>
     </div>
+    <script src="../../assets/date-picker.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

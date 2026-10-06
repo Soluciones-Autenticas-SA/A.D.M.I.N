@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../business/guard.php';
+require_once __DIR__ . '/../../../business/Api/api.php';
 require_once __DIR__ . '/../../../data/incidencias.php';
 requireRole(['docente']);
 
@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <?php require __DIR__ . '/../shared_header.php'; ?>
     <div class="w-100 p-3" style="max-width: 600px">
       <div class="text-center mb-4">
         <h1 class="h2 mb-1">Registrar Incidencia</h1>

@@ -8,7 +8,7 @@ class DatabaseConnection
 
     public function __construct()
     {
-        $this->connection = new mysqli('127.0.0.1', 'root', '');
+        $this->connection = new mysqli('127.0.0.1', 'root', 'shirone');
         $this->connection->set_charset('utf8mb4');
         $this->connection->query(
             'CREATE DATABASE IF NOT EXISTS ADMIN CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
@@ -42,13 +42,25 @@ class DatabaseConnection
                 aula VARCHAR(25) NOT NULL,
                 descripcion VARCHAR(255) NOT NULL,
                 fecha_pedido DATE NOT NULL,
-                estado VARCHAR(15) NOT NULL DEFAULT "pendiente"
+                estado VARCHAR(15) NOT NULL DEFAULT "pendiente",
+                cedula VARCHAR(20) NULL,
+                notificacion_leida TINYINT(1) NOT NULL DEFAULT 0
             )'
         );
         $configColumns = $this->connection->query('SHOW COLUMNS FROM CONFIGURACION LIKE "estado"');
         if ($configColumns->num_rows === 0) {
             $this->connection->query(
                 'ALTER TABLE CONFIGURACION ADD COLUMN estado VARCHAR(15) NOT NULL DEFAULT "pendiente"'
+            );
+        }
+        $configOwnerColumns = $this->connection->query('SHOW COLUMNS FROM CONFIGURACION LIKE "cedula"');
+        if ($configOwnerColumns->num_rows === 0) {
+            $this->connection->query('ALTER TABLE CONFIGURACION ADD COLUMN cedula VARCHAR(20) NULL');
+        }
+        $configReadColumns = $this->connection->query('SHOW COLUMNS FROM CONFIGURACION LIKE "notificacion_leida"');
+        if ($configReadColumns->num_rows === 0) {
+            $this->connection->query(
+                'ALTER TABLE CONFIGURACION ADD COLUMN notificacion_leida TINYINT(1) NOT NULL DEFAULT 0'
             );
         }
         $this->connection->query(
