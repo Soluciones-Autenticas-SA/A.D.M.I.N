@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../business/Api/api.php';
+requireRole(['dire']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +18,7 @@
         <h1>Bienvenido Dirección</h1>
 
         <section class="position-absolute top-0 end-0 mt-3 me-3">
-            <a class="btn btn-outline-danger" href="<?= htmlspecialchars(appUrl('/business/logout.php')) ?>">Logout</a>
+            <a class="btn btn-outline-danger" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>">Logout</a>
         </section>
 
         <section class="card p-4 shadow-sm">
@@ -25,6 +28,8 @@
                 <button class="btn btn-secondary" id="VerInformes" onclick="window.location.href='../Informes/index.php'">Ver</button>
                 <h4>Ver Historial de tickets</h4>
                 <button class="btn btn-secondary" id="VerHistorial" onclick="window.location.href='../soporte/InfoIncidencias/index.php'">Ver</button>
+                <h4>Información de salones</h4>
+                <button class="btn btn-secondary" id="VerSalones" onclick="window.location.href='InfoSalones/index.php'">Ver</button>
             </div>
         </section>
     </div>

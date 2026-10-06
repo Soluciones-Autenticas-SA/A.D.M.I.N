@@ -4,6 +4,9 @@ const paginasPorBloque = 10;
 let paginaActual = 1;
 let filasOmitidas = [];
 let totalPaginas = 0;
+let paginaConfiguraciones = 1;
+let filasConfiguraciones = [];
+let totalPaginasConfiguraciones = 0;
 
 function filtrarTabla() {
   if (filasOmitidas.length === 0) return;
@@ -12,7 +15,8 @@ function filtrarTabla() {
   const indiceFin = indiceInicio + elementosPorPagina;
 
   filasOmitidas.forEach((fila, index) => {
-    fila.style.display = index >= indiceInicio && index < indiceFin ? "" : "none";
+    fila.style.display =
+      index >= indiceInicio && index < indiceFin ? "" : "none";
   });
 }
 
@@ -95,6 +99,40 @@ function cambiarPagina(nuevaPagina) {
   generarPaginacion();
 }
 
+function renderizarPaginacionConfiguraciones() {
+  const container = document.getElementById("pagination-configuraciones");
+  if (!container) return;
+  container.textContent = "";
+  for (let pagina = 1; pagina <= totalPaginasConfiguraciones; pagina++) {
+    const item = document.createElement("li");
+    item.className = `page-item${pagina === paginaConfiguraciones ? " active" : ""}`;
+    const enlace = document.createElement(
+      pagina === paginaConfiguraciones ? "span" : "a",
+    );
+    enlace.className = "page-link";
+    enlace.textContent = pagina;
+    if (pagina !== paginaConfiguraciones) {
+      enlace.href = "#";
+      enlace.addEventListener("click", (event) => {
+        event.preventDefault();
+        paginaConfiguraciones = pagina;
+        mostrarConfiguraciones();
+      });
+    }
+    item.appendChild(enlace);
+    container.appendChild(item);
+  }
+}
+
+function mostrarConfiguraciones() {
+  const inicio = (paginaConfiguraciones - 1) * elementosPorPagina;
+  filasConfiguraciones.forEach((fila, index) => {
+    fila.style.display =
+      index >= inicio && index < inicio + elementosPorPagina ? "" : "none";
+  });
+  renderizarPaginacionConfiguraciones();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const tbodyTabla = document.getElementById("cuerpo-tabla");
   const tabla = document.getElementById("tabla-incidencias");
@@ -116,6 +154,29 @@ document.addEventListener("DOMContentLoaded", () => {
       if (fila) {
         const id = fila.getAttribute("data-id");
         window.location.href = `detalle_index.php?id=${id}`;
+      }
+    });
+  }
+
+  const cuerpoConfiguraciones = document.getElementById(
+    "cuerpo-configuraciones",
+  );
+  const tablaConfiguraciones = document.getElementById("tabla-configuraciones");
+  if (cuerpoConfiguraciones) {
+    filasConfiguraciones = [
+      ...cuerpoConfiguraciones.querySelectorAll(".fila-configuracion"),
+    ];
+    totalPaginasConfiguraciones = Math.ceil(
+      filasConfiguraciones.length / elementosPorPagina,
+    );
+    mostrarConfiguraciones();
+  }
+  if (tablaConfiguraciones) {
+    tablaConfiguraciones.addEventListener("click", (event) => {
+      if (event.target.closest("form")) return;
+      const fila = event.target.closest(".fila-configuracion");
+      if (fila) {
+        window.location.href = `configuracion_detalle.php?id=${fila.dataset.id}`;
       }
     });
   }

@@ -5,5 +5,5 @@ session_start();
 session_unset();
 session_destroy();
 
-header('Location: ' . appUrl('/presentation/login/index.php'));
+header('Location: ' . $paths->url('/presentation/login/index.php'));
 exit;

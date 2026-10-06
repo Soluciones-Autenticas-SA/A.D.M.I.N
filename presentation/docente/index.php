@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../business/Api/api.php';
+requireRole(['docente']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,14 +13,11 @@
     <link rel="icon" href="../assets/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <?php require __DIR__ . '/shared_header.php'; ?>
 
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
 
         <h1 class="m-0 fs-3">Bienvenido Docente</h1>
-
-        <section class="position-absolute top-0 end-0 mt-1 me-3">
-            <a class="btn btn-outline-danger" href="<?= htmlspecialchars(appUrl('/business/logout.php')) ?>">Logout</a>
-        </section>
 
         <section class="card p-4 shadow-sm">
             <h2>Panel de Selección:</h2>

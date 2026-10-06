@@ -6,29 +6,29 @@ require_once __DIR__ . '/../data/paths.php';
 
 // Si ya hay sesión activa, redirigir según el rol
 if (isset($_SESSION['user_id'])) {
-    header('Location: ' . getRedirectByRole($_SESSION['user_id']));
+    header('Location: ' . $userService->redirectForRole($_SESSION['user_id']));
     exit;
 }
 
 // Solo aceptar POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . appUrl('/presentation/login/index.php'));
+    header('Location: ' . $paths->url('/presentation/login/index.php'));
     exit;
 }
 
-$username = trim($_POST['username'] ?? '');
+$cedula = trim($_POST['cedula'] ?? '');
 $password = trim($_POST['password'] ?? '');
 
-if ($username === '' || $password === '') {
-    header('Location: ' . appUrl('/presentation/login/index.php?error=empty'));
+if ($cedula === '' || $password === '') {
+    header('Location: ' . $paths->url('/presentation/login/index.php?error=empty'));
     exit;
 }
 
 try {
-    $user = authenticateUser($username, $password);
+    $user = $userService->authenticate($cedula, $password);
 } catch (mysqli_sql_exception $exception) {
     error_log($exception->getMessage());
-    header('Location: ' . appUrl('/presentation/login/index.php?error=database'));
+    header('Location: ' . $paths->url('/presentation/login/index.php?error=database'));
     exit;
 }
 
@@ -36,9 +36,10 @@ if ($user !== null) {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $user['user_id'];
     $_SESSION['username'] = $user['username'];
-    header('Location: ' . getRedirectByRole($_SESSION['user_id']));
+    $_SESSION['cedula'] = $user['cedula'];
+    header('Location: ' . $userService->redirectForRole($_SESSION['user_id']));
     exit;
 }
 
-header('Location: ' . appUrl('/presentation/login/index.php?error=invalid'));
+header('Location: ' . $paths->url('/presentation/login/index.php?error=invalid'));
 exit;

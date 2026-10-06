@@ -1,4 +1,7 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/Api/api.php';
+requireRole(['docente']);
+?>
 <!doctype html>
 <html lang="es">
   <head>
@@ -10,6 +13,7 @@
     <link class="rounded-circle" rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex flex-column align-items-center py-4 bg-light">
+    <?php require __DIR__ . '/../shared_header.php'; ?>
     <div class="w-100 p-3" style="max-width: 750px">
       <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mb-4 w-100 text-center text-md-start">
         <div class="mb-3 mb-md-0">
@@ -22,11 +26,18 @@
       </div>
 
       <section class="card p-4 shadow-sm">
-        <form id="formRegistro" method="post">
+        <form id="formRegistro" action="../../../business/crear_registro.php" method="post">
           <div class="row g-3 mb-3">
             <div class="col-md-4">
               <label for="fecha" class="form-label">Fecha</label>
-              <input type="date" id="fecha" name="fecha" class="form-control" required />
+              <div class="date-picker-control" data-date-picker="fechaDB">
+                <input type="text" id="fecha" name="fecha_visible" class="form-control date-picker-input" data-date-input value="<?= date('d/m/Y') ?>" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" readonly required />
+                <button type="button" class="date-picker-toggle" data-date-picker-toggle aria-label="Seleccionar fecha" aria-haspopup="dialog" aria-expanded="false" title="Seleccionar fecha">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+                </button>
+                <div class="date-picker-popover" data-date-picker-popover role="dialog" aria-label="Seleccionar fecha" hidden></div>
+              </div>
+              <input type="hidden" id="fechaDB" name="fecha" value="<?= date('Y/m/d') ?>" />
             </div>
             <div class="col-md-4">
               <label for="horaEntrada" class="form-label">Hora Entrada</label>
@@ -108,12 +119,13 @@
           </div>
 
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = '../index.php'"style="margin-right: 10px;" >Cancelar</button>
             <button id="Registrar" type="submit" class="btn btn-success px-4">Registrar Uso</button>
           </div>
         </form>
       </section>
     </div>
+    <script src="../../assets/date-picker.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

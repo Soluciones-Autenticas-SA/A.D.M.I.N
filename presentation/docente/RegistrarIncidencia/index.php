@@ -1,4 +1,30 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/Api/api.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+requireRole(['docente']);
+
+$registroId = filter_input(INPUT_GET, 'registro_id', FILTER_VALIDATE_INT) ?: null;
+$registrada = false;
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $pc = trim($_POST['pc'] ?? '');
+  $tipo = trim($_POST['Incidencia'] ?? '');
+  $responsable = trim($_POST['alumno'] ?? '');
+  $descripcion = $tipo === 'Otro' ? trim($_POST['otraDescripcion'] ?? '') : $tipo;
+
+  if ($pc === '' || $tipo === '' || $responsable === '' || $descripcion === '' || empty($_SESSION['cedula'])) {
+    $error = 'Completa todos los datos de la incidencia.';
+  } else {
+    try {
+      $incidenciaService->create($pc, $responsable, $tipo, $descripcion, $_SESSION['cedula'], $registroId);
+      $registrada = true;
+    } catch (mysqli_sql_exception $exception) {
+      error_log($exception->getMessage());
+      $error = 'No se pudo guardar la incidencia.';
+    }
+  }
+}
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -10,6 +36,7 @@
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <?php require __DIR__ . '/../shared_header.php'; ?>
     <div class="w-100 p-3" style="max-width: 600px">
       <div class="text-center mb-4">
         <h1 class="h2 mb-1">Registrar Incidencia</h1>
@@ -17,7 +44,9 @@
       </div>
 
       <section class="card p-4 shadow-sm">
+        <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
         <form method="post" id="incidenciaForm">
+          <?php if ($registroId): ?><input type="hidden" name="registro_id" value="<?= (int) $registroId ?>" /><?php endif; ?>
           <div class="mb-3">
             <label for="alumno" class="form-label">Alumno / Responsable</label>
             <input type="text" id="alumno" name="alumno" class="form-control" placeholder="Nombre completo" required />
@@ -84,5 +113,6 @@
 
     <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
+    <?php if ($registrada): ?><script>new bootstrap.Modal(document.getElementById('modalExito')).show();</script><?php endif; ?>
   </body>
 </html>

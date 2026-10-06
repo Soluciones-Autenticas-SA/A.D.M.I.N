@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../data/paths.php';
 
 // Si ya hay sesión activa, redirigir según el rol sin mostrar el form
 if (isset($_SESSION['user_id'])) {
-    header('Location: ' . getRedirectByRole($_SESSION['user_id']));
+    header('Location: ' . $userService->redirectForRole($_SESSION['user_id']));
     exit;
 }
 
@@ -39,8 +39,8 @@ if (isset($_GET['error'])) {
 
         <form action="../../business/verificacion.php" method="post">
             <div class="form-group">
-                <label for="username">Usuario:</label>
-                <input type="text" class="form-control" id="usuario" name="username" required>
+                <label for="cedula">C.I.:</label>
+                <input type="text" class="form-control" id="cedula" name="cedula" required>
             </div>
             <div class="form-group">
                 <label for="password">Contraseña:</label>

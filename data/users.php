@@ -1,146 +1,139 @@
 <?php
 require_once __DIR__ . '/paths.php';
-
 require_once __DIR__ . '/database.php';
 
-function rol(string $role): string
+class UserService
 {
-    return strtolower(trim($role));
-}
+    private mysqli $connection;
 
-function authenticateUser(string $username, string $password): ?array
-{
-    $connection = getDatabaseConnection();
-    $statement = $connection->prepare(
-        'SELECT nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
-    );
-    $statement->bind_param('s', $username);
-    $statement->execute();
-    $user = $statement->get_result()->fetch_assoc();
-    $statement->close();
-    $connection->close();
-
-    if (!$user || !password_verify($password, $user['contrasena'])) {
-        return null;
+    public function __construct(DatabaseConnection $database, private PathManager $paths)
+    {
+        $this->connection = $database->connection;
     }
 
-    return [
-        'username' => $user['nombre'],
-        'user_id' => rol($user['rol']),
-    ];
-}
-
-function createUser(string $username, string $password, string $role): void
-{
-    $connection = getDatabaseConnection();
-
-    $normalizedRole = rol($role);
-
-    if ($normalizedRole === 'coordinacion') {
-        $result = $connection->query("SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion'");
-        if ((int) $result->fetch_assoc()['total'] > 0) {
-            $connection->close();
-            throw new RuntimeException('Ya existe un usuario coordinacion.');
-        }
+    public function normalizeRole(string $role): string
+    {
+        return strtolower(trim($role));
     }
 
-    $statement = $connection->prepare(
-        'INSERT INTO USUARIO (nombre, contrasena, rol) VALUES (?, ?, ?)'
-    );
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-    $statement->bind_param('sss', $username, $passwordHash, $normalizedRole);
-    $statement->execute();
-    $statement->close();
-    $connection->close();
-}
-
-function getUsers(): array
-{
-    $connection = getDatabaseConnection();
-    $result = $connection->query('SELECT nombre, rol FROM USUARIO ORDER BY nombre');
-    $users = $result->fetch_all(MYSQLI_ASSOC);
-    $connection->close();
-
-    return $users;
-}
-
-function deleteUser(string $username): void
-{
-    $connection = getDatabaseConnection();
-    $statement = $connection->prepare('DELETE FROM USUARIO WHERE nombre = ?');
-    $statement->bind_param('s', $username);
-    $statement->execute();
-    $statement->close();
-    $connection->close();
-}
-
-function updateUser(string $currentUsername, string $newUsername, string $password, string $role): void
-{
-    $connection = getDatabaseConnection();
-
-    $normalizedRole = rol($role);
-
-    if ($normalizedRole === 'coordinacion') {
-        $statement = $connection->prepare(
-            "SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion' AND nombre <> ?"
+    public function authenticate(string $cedula, string $password): ?array
+    {
+        $statement = $this->connection->prepare(
+            'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE cedula = ? LIMIT 1'
         );
-        $statement->bind_param('s', $currentUsername);
+        $statement->bind_param('s', $cedula);
         $statement->execute();
-        $coordinadorCount = (int) $statement->get_result()->fetch_assoc()['total'];
+        $user = $statement->get_result()->fetch_assoc();
         $statement->close();
 
-        if ($coordinadorCount > 0) {
-            $connection->close();
-            throw new RuntimeException('Ya existe otro usuario coordinacion.');
+        if (!$user || !password_verify($password, $user['contrasena'])) {
+            return null;
         }
+
+        return [
+            'username' => $user['nombre'],
+            'cedula' => $user['cedula'],
+            'user_id' => $this->normalizeRole($user['rol']),
+        ];
     }
 
-    if ($password === '') {
-        $statement = $connection->prepare(
-            'UPDATE USUARIO SET nombre = ?, rol = ? WHERE nombre = ?'
-        );
-        $statement->bind_param('sss', $newUsername, $normalizedRole, $currentUsername);
-    } else {
-        $statement = $connection->prepare(
-            'UPDATE USUARIO SET nombre = ?, contrasena = ?, rol = ? WHERE nombre = ?'
+    public function create(string $cedula, string $username, string $password, string $role): void
+    {
+        $normalizedRole = $this->normalizeRole($role);
+
+        if ($normalizedRole === 'coordinacion') {
+            $result = $this->connection->query("SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion'");
+            if ((int) $result->fetch_assoc()['total'] > 0) {
+                throw new RuntimeException('Ya existe un usuario coordinacion.');
+            }
+        }
+
+        $statement = $this->connection->prepare(
+            'INSERT INTO USUARIO (cedula, nombre, contrasena, rol) VALUES (?, ?, ?, ?)'
         );
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        $statement->bind_param('ssss', $newUsername, $passwordHash, $normalizedRole, $currentUsername);
+        $statement->bind_param('ssss', $cedula, $username, $passwordHash, $normalizedRole);
+        $statement->execute();
+        $statement->close();
     }
 
-    $statement->execute();
-    $statement->close();
-    $connection->close();
+    public function all(): array
+    {
+        $result = $this->connection->query('SELECT cedula, nombre, rol FROM USUARIO ORDER BY nombre');
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function delete(string $cedula): void
+    {
+        $statement = $this->connection->prepare('DELETE FROM USUARIO WHERE cedula = ?');
+        $statement->bind_param('s', $cedula);
+        $statement->execute();
+        $statement->close();
+    }
+
+    public function update(string $cedula, string $newUsername, string $password, string $role): void
+    {
+        $normalizedRole = $this->normalizeRole($role);
+
+        if ($normalizedRole === 'coordinacion') {
+            $statement = $this->connection->prepare(
+                "SELECT COUNT(*) AS total FROM USUARIO WHERE rol = 'coordinacion' AND cedula <> ?"
+            );
+            $statement->bind_param('s', $cedula);
+            $statement->execute();
+            $coordinatorCount = (int) $statement->get_result()->fetch_assoc()['total'];
+            $statement->close();
+
+            if ($coordinatorCount > 0) {
+                throw new RuntimeException('Ya existe otro usuario coordinacion.');
+            }
+        }
+
+        if ($password === '') {
+            $statement = $this->connection->prepare(
+                'UPDATE USUARIO SET nombre = ?, rol = ? WHERE cedula = ?'
+            );
+            $statement->bind_param('sss', $newUsername, $normalizedRole, $cedula);
+        } else {
+            $statement = $this->connection->prepare(
+                'UPDATE USUARIO SET nombre = ?, contrasena = ?, rol = ? WHERE cedula = ?'
+            );
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+            $statement->bind_param('ssss', $newUsername, $passwordHash, $normalizedRole, $cedula);
+        }
+
+        $statement->execute();
+        $statement->close();
+    }
+
+    public function findByCedula(string $cedula): ?array
+    {
+        $statement = $this->connection->prepare(
+            'SELECT nombre, rol FROM USUARIO WHERE cedula = ? LIMIT 1'
+        );
+        $statement->bind_param('s', $cedula);
+        $statement->execute();
+        $user = $statement->get_result()->fetch_assoc();
+        $statement->close();
+
+        return $user ? [
+            'username' => $user['nombre'],
+            'role' => $this->normalizeRole($user['rol']),
+        ] : null;
+    }
+
+    public function redirectForRole(string $role): string
+    {
+        $base = $this->paths->url('/presentation');
+
+        return match ($this->normalizeRole($role)) {
+            'docente' => "$base/docente/index.php",
+            'soporte' => "$base/soporte/BandejaDeInci/index.php",
+            'coordinacion' => "$base/coordinacion/index.php",
+            'dire' => "$base/direccion/index.php",
+            default => "$base/login/index.php",
+        };
+    }
 }
 
-function getUserRole(string $username): ?string
-{
-    $connection = getDatabaseConnection();
-    $statement = $connection->prepare('SELECT rol FROM USUARIO WHERE nombre = ? LIMIT 1');
-    $statement->bind_param('s', $username);
-    $statement->execute();
-    $user = $statement->get_result()->fetch_assoc();
-    $statement->close();
-    $connection->close();
-
-    return $user ? rol($user['rol']) : null;
-}
-
-/**
- * Devuelve la URL de destino según el user_id.
- * Agregar acá nuevos roles cuando sea necesario.
- */
-function getRedirectByRole(string $userId): string
-{
-    $base = appUrl('/presentation');
-
-    $normalizedUserId = rol($userId);
-
-    return match ($normalizedUserId) {
-        'docente' => "$base/docente/index.php",
-        'soporte' => "$base/soporte/BandejaDeInci/index.php",
-        'coordinacion' => "$base/coordinacion/index.php",
-        'dire' => "$base/direccion/index.php",
-        default => "$base/login/index.php",
-    };
-}
+$userService = new UserService(new DatabaseConnection(), $paths);

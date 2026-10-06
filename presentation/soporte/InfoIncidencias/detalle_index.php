@@ -1,4 +1,14 @@
-<?php require_once __DIR__ . '/../../../business/guard.php'; ?>
+<?php
+require_once __DIR__ . '/../../../business/Api/api.php';
+require_once __DIR__ . '/../../../data/incidencias.php';
+requireRole(['soporte', 'dire', 'coordinacion']);
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$incidencia = $id ? $incidenciaService->find($id) : null;
+if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
+    http_response_code(404);
+    exit('Incidencia no encontrada.');
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,18 +27,19 @@
 
     <div class="w-100 p-3" style="max-width: 850px;">
         <section class="card p-4 shadow-sm border border-secondary rounded-3 bg-white">
-            <h1 class="h2 mb-4">Detalle de la Incidencia #12345</h1>
+            <h1 class="h2 mb-4">Detalle de la Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h1>
             <div class="mb-3">
-                <p class="mb-2"><strong>Descripcion:</strong> El sistema se reinicia inesperadamente.</p>
-                <p class="mb-2"><strong>Fecha de Resolución:</strong> 2024-06-15</p>
-                <p class="mb-2"><strong>Horario de resolución:</strong> 10:30am</p>
+                <p class="mb-2"><strong>Descripción:</strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+                <p class="mb-2"><strong>Lugar:</strong> <?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></p>
+                <p class="mb-2"><strong>Fecha de Resolución:</strong> <?= htmlspecialchars($incidencia['fecha_solucion'] ? date('d/m/Y', strtotime($incidencia['fecha_solucion'])) : '') ?></p>
+                <p class="mb-2"><strong>Horario de resolución:</strong> <?= htmlspecialchars($incidencia['hora_solucion']) ?></p>
                 <p class="mb-3">
                     <strong>Estado:</strong>
                     <span class="badge bg-success px-2.5 py-1.5 fs-6 align-middle">Resuelta</span>
                 </p>
-                <p><strong class="mb-2">Tecnico:</strong> Juan Pérez</p>
+                <p><strong class="mb-2">Técnico:</strong> <?= htmlspecialchars($incidencia['soporte_nombre'] ?? 'Sin asignar') ?></p>
                 <hr class="text-secondary my-3">
-                <p class="mb-0"><strong>Solución Implementada:</strong> Se actualizo el controlador de la tarjeta grafica y se realizaron pruebas de estabilidad.</p>
+                <p class="mb-0"><strong>Solución Implementada:</strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
             </div>
         </section>
     </div>

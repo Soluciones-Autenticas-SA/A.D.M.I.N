@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const selectTipoSalon = document.getElementById("Salon");
   const subSalonSelectDiv = document.getElementById("subSalonSelect");
 
@@ -36,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     subSalonSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-
   const selectAnio = document.getElementById("selectAnio");
   const subGrupoSelectDiv = document.getElementById("subGrupoSelect");
 
@@ -65,49 +63,59 @@ document.addEventListener("DOMContentLoaded", () => {
     subGrupoSelectDiv.innerHTML = htmlNuevoSelect;
   });
 
-
-  function fechaHoy() {
+  function fechaHoyISO() {
     const hoy = new Date();
-    const dia = String(hoy.getDate()).padStart(2, "0");
-    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
     const anio = hoy.getFullYear();
-    return `${dia}/${mes}/${anio}`;
-  }
-
-  function convertirFormatoFecha(fechaString) {
-    const [dia, mes, anio] = fechaString.split("/");
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
     return `${anio}-${mes}-${dia}`;
   }
 
-  const inputFecha = document.getElementById("fecha");
-  if (inputFecha) {
-    const miFechaLimite = fechaHoy();
-    const fechaLimHTML = convertirFormatoFecha(miFechaLimite);
-    inputFecha.min = fechaLimHTML; // Bloquea días pasados
+  function convertirFormatoFecha(fechaString) {
+    const partes = /^([0-9]{2})\/([0-9]{2})\/([0-9]{4})$/.exec(fechaString);
+    if (!partes) return null;
+
+    const [, dia, mes, anio] = partes;
+    const fecha = new Date(Number(anio), Number(mes) - 1, Number(dia));
+    if (
+      fecha.getFullYear() !== Number(anio) ||
+      fecha.getMonth() !== Number(mes) - 1 ||
+      fecha.getDate() !== Number(dia)
+    ) {
+      return null;
+    }
+
+    return `${anio}/${mes}/${dia}`;
   }
 
- 
+  const inputFecha = document.getElementById("fecha");
+  const inputFechaDB = document.getElementById("fechaDB");
+  if (inputFecha) {
+    const [anio, mes, dia] = fechaHoyISO().split("-");
+    inputFecha.value = `${dia}/${mes}/${anio}`;
+    inputFecha.addEventListener("input", () =>
+      inputFecha.setCustomValidity(""),
+    );
+  }
+  if (inputFechaDB) {
+    inputFechaDB.value = fechaHoyISO().replace(/-/g, "/");
+  }
+
   const formRegistro = document.getElementById("formRegistro");
 
-  formRegistro.addEventListener("submit", (e) => {
-    e.preventDefault(); 
-    const formData = new FormData(formRegistro);
-    const datosRegistro = Object.fromEntries(formData.entries());
-
-    datosRegistro.Incidencia = document.getElementById("Incidencia").checked
-      ? "Sí"
-      : "No";
-
-    console.log("Datos listos para enviar:", datosRegistro);
-
-    alert(
-      `¡Registro completado con éxito para la asignatura de ${datosRegistro.Asignatura}!`,
-    );
-
-    if (datosRegistro.Incidencia === "Sí") {
-      window.location.href = "../RegistrarIncidencia/index.php";
-    } else {
-      window.location.href = "../index.php";
+  formRegistro.addEventListener("submit", (event) => {
+    const fechaDB = convertirFormatoFecha(inputFecha.value);
+    const fechaComparacion = fechaDB?.replace(/\//g, "-");
+    if (!fechaDB || fechaComparacion < fechaHoyISO()) {
+      inputFecha.setCustomValidity(
+        "Ingresa una fecha válida de hoy o posterior en formato dd/mm/yyyy.",
+      );
+      inputFecha.reportValidity();
+      event.preventDefault();
+      return;
     }
+
+    inputFechaDB.value = fechaDB;
+    document.getElementById("Registrar").disabled = true;
   });
 });
