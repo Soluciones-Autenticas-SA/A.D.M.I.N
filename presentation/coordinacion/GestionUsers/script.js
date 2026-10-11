@@ -63,7 +63,7 @@ botonesBorrarUsr.forEach((boton) =>
 );
 
 formEditarUsuario.addEventListener("submit", function (event) {
-  if (!window.confirm("¿Estás seguro de guardar estos cambios?")) {
+  if (!window.confirm(TRADUCCIONES_USUARIOS.confirmarCambios)) {
     event.preventDefault();
   }
 });

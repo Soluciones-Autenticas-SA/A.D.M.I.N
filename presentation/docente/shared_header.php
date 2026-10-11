@@ -21,6 +21,7 @@ if ($cedulaDocente !== '') {
 }
 $_SESSION['notification_csrf_token'] ??= bin2hex(random_bytes(32));
 ?>
+<?php require __DIR__ . '/../selector_idioma.php'; ?>
 <style>
   .docente-actions summary { list-style: none; cursor: pointer; }
   .docente-actions summary::-webkit-details-marker { display: none; }
@@ -28,14 +29,14 @@ $_SESSION['notification_csrf_token'] ??= bin2hex(random_bytes(32));
 </style>
 <div class="docente-actions position-fixed top-0 end-0 m-3 d-flex align-items-start gap-2" style="z-index: 1030">
   <details class="position-relative" data-notification-menu data-unread-count="<?= $notificacionesNoLeidas ?>" data-read-url="<?= htmlspecialchars($paths->url('/business/marcar_notificaciones_leidas.php'), ENT_QUOTES, 'UTF-8') ?>" data-csrf-token="<?= htmlspecialchars($_SESSION['notification_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-    <summary class="btn btn-outline-secondary" aria-label="Notificaciones de servicio" title="Notificaciones de servicio">
+    <summary class="btn btn-outline-secondary" aria-label="<?= htmlspecialchars(__t('service_notifications'), ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars(__t('service_notifications'), ENT_QUOTES, 'UTF-8') ?>">
       <span aria-hidden="true">&#128276;</span>
       <?php if ($notificacionesNoLeidas > 0): ?><span class="badge rounded-pill text-bg-danger" data-notification-badge><?= $notificacionesNoLeidas ?></span><?php endif; ?>
     </summary>
     <div class="docente-notifications position-absolute end-0 mt-2 p-3 bg-white border rounded shadow">
-      <h2 class="h6 mb-3">Servicios aceptados</h2>
+      <h2 class="h6 mb-3"><?= htmlspecialchars(__t('accepted_services'), ENT_QUOTES, 'UTF-8') ?></h2>
       <?php if (!$notificacionesServicio): ?>
-        <p class="text-muted small mb-0">No tienes solicitudes aceptadas.</p>
+        <p class="text-muted small mb-0"><?= htmlspecialchars(__t('no_accepted_requests'), ENT_QUOTES, 'UTF-8') ?></p>
       <?php else: ?>
         <?php foreach ($notificacionesServicio as $notificacion): ?>
           <article class="border-top py-2">
@@ -46,7 +47,7 @@ $_SESSION['notification_csrf_token'] ??= bin2hex(random_bytes(32));
       <?php endif; ?>
     </div>
   </details>
-  <a class="btn btn-outline-danger" href="<?= htmlspecialchars($paths->url('/business/logout.php'), ENT_QUOTES, 'UTF-8') ?>">Logout</a>
+  <a class="btn btn-outline-danger" href="<?= htmlspecialchars($paths->url('/business/logout.php'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(__t('logout'), ENT_QUOTES, 'UTF-8') ?></a>
 </div>
 <script>
   const notificationMenu = document.querySelector("[data-notification-menu]");

@@ -13,22 +13,23 @@ $configuraciones = $database->connection->query(
 )->fetch_all(MYSQLI_ASSOC);
 ?>
 <!doctype html>
-<html lang="en">
+<html lang="<?= htmlspecialchars($idiomaActual, ENT_QUOTES, 'UTF-8') ?>">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bandeja de Incidencias</title>
+    <title><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="../../assets/custom-fonts.css">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
+    <?php require __DIR__ . '/../../selector_idioma.php'; ?>
     <div class="container p-4 d-flex flex-column align-items-center">
-      <h2 class="mt-4 md:mt-2">Bandeja de Incidencias</h2>
-      <p>Lista de incidencias pendientes.</p>
+      <h2 class="mt-4 md:mt-2"><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></h2>
+      <p><?= htmlspecialchars(__t('pending_incidents'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
     <section class="position-absolute top-0 end-0 mt-3 me-3">
-      <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3">Volver al Menu</a>
+      <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3"><?= htmlspecialchars(__t('back_to_menu'), ENT_QUOTES, 'UTF-8') ?></a>
     </section>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
@@ -36,10 +37,10 @@ $configuraciones = $database->connection->query(
           <thead>
             <tr>
               <th>ID</th>
-              <th>Descripción</th>
-              <th>Lugar</th>
-              <th>Estado</th>
-              <th class="text-end">Acciones</th>
+              <th><?= htmlspecialchars(__t('description'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th><?= htmlspecialchars(__t('location'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th><?= htmlspecialchars(__t('status'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th class="text-end"><?= htmlspecialchars(__t('actions'), ENT_QUOTES, 'UTF-8') ?></th>
             </tr>
           </thead>
           <tbody id="cuerpo-tabla">
@@ -48,39 +49,39 @@ $configuraciones = $database->connection->query(
               <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
               <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
               <td><?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></td>
-              <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+              <td><span class="badge bg-warning text-dark"><?= htmlspecialchars(__t('pending'), ENT_QUOTES, 'UTF-8') ?></span></td>
               <td class="text-end">
-                <button class="btn btn-outline-info btn-sm">Ver detalles</button>
+                <button class="btn btn-outline-info btn-sm"><?= htmlspecialchars(__t('details'), ENT_QUOTES, 'UTF-8') ?></button>
               </td>
               
 
             </tr>
             <?php endforeach; ?>
-            <?php if (!$incidencias): ?><tr><td colspan="5" class="text-center text-muted">No hay incidencias pendientes.</td></tr><?php endif; ?>
+            <?php if (!$incidencias): ?><tr><td colspan="5" class="text-center text-muted"><?= htmlspecialchars(__t('no_pending_incidents'), ENT_QUOTES, 'UTF-8') ?></td></tr><?php endif; ?>
           </tbody>
         </table>
       </section>
     </section>
 
-    <nav aria-label="Paginación de resultados">
+    <nav aria-label="<?= htmlspecialchars(__t('pagination_results'), ENT_QUOTES, 'UTF-8') ?>">
       <ul id="pagination-container" class="pagination pagination-sm justify-content-center px-2 px-md-0 mt-3"></ul>
     </nav>
 
     <div class="container p-4 d-flex flex-column align-items-center">
-      <h2 class="mt-4">Solicitudes de servicio</h2>
-      <p>Lista de solicitudes enviadas desde Servicio.</p>
+      <h2 class="mt-4"><?= htmlspecialchars(__t('service_requests'), ENT_QUOTES, 'UTF-8') ?></h2>
+      <p><?= htmlspecialchars(__t('requests_from_service'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
-         <?php if (($_GET['success'] ?? '') === 'configuracion_aceptada'): ?><div class="alert alert-success">Solicitud aceptada correctamente.</div><?php endif; ?>
+         <?php if (($_GET['success'] ?? '') === 'configuracion_aceptada'): ?><div class="alert alert-success"><?= htmlspecialchars(__t('request_accepted'), ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
         <table class="table table-striped table-hover mb-0" id="tabla-configuraciones">
           <thead>
             <tr>
               <th>ID</th>
-              <th>Salón</th>
-              <th>Descripción</th>
-              <th>Fecha</th>
-              <th class="text-end">Acciones</th>
+              <th><?= htmlspecialchars(__t('room'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th><?= htmlspecialchars(__t('description'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th><?= htmlspecialchars(__t('date'), ENT_QUOTES, 'UTF-8') ?></th>
+              <th class="text-end"><?= htmlspecialchars(__t('actions'), ENT_QUOTES, 'UTF-8') ?></th>
             </tr>
           </thead>
           <tbody id="cuerpo-configuraciones">
@@ -92,23 +93,29 @@ $configuraciones = $database->connection->query(
               <td><?= htmlspecialchars(date('d/m/Y', strtotime($configuracion['fecha_pedido']))) ?></td>
               <td class="text-end">
                 <div class="d-flex justify-content-end align-items-center gap-2 flex-wrap">
-                  <button class="btn btn-outline-info btn-sm" type="button">Ver detalles</button>
+                  <button class="btn btn-outline-info btn-sm" type="button"><?= htmlspecialchars(__t('details'), ENT_QUOTES, 'UTF-8') ?></button>
                   <form action="../../../business/aceptar_configuracion.php" method="post" class="d-inline m-0">
                     <input type="hidden" name="id" value="<?= (int) $configuracion['ID_Pedido'] ?>">
-                    <button class="btn btn-success btn-sm" type="submit">Aceptar</button>
+                    <button class="btn btn-success btn-sm" type="submit"><?= htmlspecialchars(__t('accept'), ENT_QUOTES, 'UTF-8') ?></button>
                   </form>
                 </div>
               </td>
             </tr>
             <?php endforeach; ?>
-            <?php if (!$configuraciones): ?><tr><td colspan="5" class="text-center text-muted">No hay solicitudes de servicio.</td></tr><?php endif; ?>
+            <?php if (!$configuraciones): ?><tr><td colspan="5" class="text-center text-muted"><?= htmlspecialchars(__t('no_service_requests'), ENT_QUOTES, 'UTF-8') ?></td></tr><?php endif; ?>
           </tbody>
         </table>
       </section>
     </section>
-    <nav aria-label="Paginación de solicitudes de servicio">
+    <nav aria-label="<?= htmlspecialchars(__t('pagination_service_requests'), ENT_QUOTES, 'UTF-8') ?>">
       <ul id="pagination-configuraciones" class="pagination pagination-sm justify-content-center px-2 px-md-0 mt-3"></ul>
     </nav>
+    <script>
+      const TRADUCCIONES_PAGINACION = <?= json_encode([
+          'anterior' => __t('previous'),
+          'siguiente' => __t('next'),
+      ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    </script>
     <script src="script.js"></script>
   </body>
 </html>

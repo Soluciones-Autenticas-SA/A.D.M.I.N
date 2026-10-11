@@ -4,15 +4,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const opcionesSalones = {
     TR: [
-      "Taller A (Mecánica)",
-      "Taller B (Carpintería)",
-      "Taller C (Electricidad)",
+      ["Taller 1", "Taller 1"],
+      ["Taller 2", "Taller 2"],
+      ["Taller 3", "Taller 3"],
     ],
     Lab: [
-      "Laboratorio 1 (Química)",
-      "Laboratorio 2 (Física)",
-      "Laboratorio 3 (Informática)",
-      "Laboratorio 4 (Biología)",
+      ["Laboratorio 1", "Laboratorio 1"],
+      ["Laboratorio 2", "Laboratorio 2"],
+      ["Laboratorio 3", "Laboratorio 3"],
+      ["Laboratorio 4", "Laboratorio 4"],
     ],
   };
 
@@ -20,15 +20,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const tipoSeleccionado = e.target.value;
 
     if (!tipoSeleccionado) {
-      subSalonSelectDiv.innerHTML = `<select class="form-select" disabled><option>Seleccione tipo primero...</option></select>`;
+      subSalonSelectDiv.innerHTML = `<select class="form-select" disabled><option>${TRADUCCIONES_REGISTRO.seleccioneTipo}</option></select>`;
       return;
     }
 
     let htmlNuevoSelect = `<select name="SalonEspecifico" id="SalonEspecifico" class="form-select" required>`;
-    htmlNuevoSelect += `<option value="">Seleccione el número/letra...</option>`;
+    htmlNuevoSelect += `<option value="">${TRADUCCIONES_REGISTRO.seleccioneNumero}</option>`;
 
-    opcionesSalones[tipoSeleccionado].forEach((salon) => {
-      htmlNuevoSelect += `<option value="${salon}">${salon}</option>`;
+    opcionesSalones[tipoSeleccionado].forEach(([value, label]) => {
+      htmlNuevoSelect += `<option value="${value}">${label}</option>`;
     });
     htmlNuevoSelect += `</select>`;
 
@@ -48,12 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const anioSeleccionado = e.target.value;
 
     if (!anioSeleccionado) {
-      subGrupoSelectDiv.innerHTML = `<select class="form-select" disabled><option>Grupo...</option></select>`;
+      subGrupoSelectDiv.innerHTML = `<select class="form-select" disabled><option>${TRADUCCIONES_REGISTRO.seleccioneGrupo}</option></select>`;
       return;
     }
 
     let htmlNuevoSelect = `<select name="GrupoEspecifico" id="GrupoEspecifico" class="form-select" required>`;
-    htmlNuevoSelect += `<option value="">Grupo...</option>`;
+    htmlNuevoSelect += `<option value="">${TRADUCCIONES_REGISTRO.seleccioneGrupo}</option>`;
 
     opcionesGrupos[anioSeleccionado].forEach((grupo) => {
       htmlNuevoSelect += `<option value="${grupo}">${grupo}</option>`;
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fechaComparacion = fechaDB?.replace(/\//g, "-");
     if (!fechaDB || fechaComparacion < fechaHoyISO()) {
       inputFecha.setCustomValidity(
-        "Ingresa una fecha válida de hoy o posterior en formato dd/mm/yyyy.",
+        TRADUCCIONES_REGISTRO.fechaInvalida,
       );
       inputFecha.reportValidity();
       event.preventDefault();

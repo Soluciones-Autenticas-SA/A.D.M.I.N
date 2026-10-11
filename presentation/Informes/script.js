@@ -35,16 +35,22 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 function inicializarGraficos(datos) {
+  const etiquetasMeses = Array.from({ length: 12 }, (_, index) =>
+    new Intl.DateTimeFormat(document.documentElement.lang, {
+      month: "short",
+    }).format(new Date(2020, index, 1)),
+  );
+
   // Grafico de linea
   const grafLinea = document.getElementById("chartTiempos");
   if (grafLinea) {
     new Chart(grafLinea, {
       type: "line",
       data: {
-        labels: datos.tiempos.labels, // Vienen de PHP
+        labels: etiquetasMeses,
         datasets: [
           {
-            label: "Horas promedio",
+            label: TRADUCCIONES_INFORMES.horasPromedio,
             data: datos.tiempos.valores,
             borderColor: "#91c6ff",
             backgroundColor: "rgba(13, 110, 253, 0.15)",
@@ -58,7 +64,7 @@ function inicializarGraficos(datos) {
         scales: {
           y: {
             beginAtZero: true,
-            title: { display: true, text: "Horas" },
+            title: { display: true, text: TRADUCCIONES_INFORMES.horas },
           },
         },
       },
@@ -71,7 +77,11 @@ function inicializarGraficos(datos) {
     new Chart(grafTorta, {
       type: "doughnut",
       data: {
-        labels: datos.distribucion.labels,
+        labels: datos.distribucion.labels.map((label) =>
+          label === "Sin registro"
+            ? TRADUCCIONES_INFORMES.sinRegistro
+            : label,
+        ),
         datasets: [
           {
             data: datos.distribucion.valores,
@@ -100,10 +110,12 @@ function inicializarGraficos(datos) {
     new Chart(grafBarras, {
       type: "bar",
       data: {
-        labels: datos.errores.labels,
+        labels: datos.errores.labels.map(
+          (label) => TRADUCCIONES_INFORMES.tiposIncidencia[label] ?? label,
+        ),
         datasets: [
           {
-            label: "Cantidad de reportes",
+            label: TRADUCCIONES_INFORMES.cantidadReportes,
             data: datos.errores.valores,
             backgroundColor: "#10d5fc",
             borderColor: "#1fffc0",
@@ -135,7 +147,7 @@ function renderizarTurnos(turnos) {
   if (!turnos || turnos.length === 0) {
     const vacio = document.createElement("li");
     vacio.className = "list-group-item text-muted";
-    vacio.textContent = "Sin datos de turnos.";
+    vacio.textContent = TRADUCCIONES_INFORMES.sinDatosTurnos;
     lista.appendChild(vacio);
     return;
   }
@@ -144,7 +156,7 @@ function renderizarTurnos(turnos) {
     const item = document.createElement("li");
     item.className =
       "list-group-item d-flex justify-content-between align-items-center";
-    item.textContent = label;
+    item.textContent = TRADUCCIONES_INFORMES.turnos[label] ?? label;
     const badge = document.createElement("span");
     badge.className = `badge ${index === 0 ? "bg-danger" : index === 1 ? "bg-warning" : "bg-info"} rounded-pill`;
     badge.textContent = total;

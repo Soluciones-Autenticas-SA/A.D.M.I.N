@@ -13,25 +13,26 @@ if (isset($_SESSION['user_id'])) {
 $error = '';
 if (isset($_GET['error'])) {
     $error = match ($_GET['error']) {
-        'invalid' => 'Credenciales incorrectas.',
-        'database' => 'No se pudo conectar con la base de datos.',
-        default => 'Completá ambos campos.',
+        'invalid' => __t('login_invalid'),
+        'database' => __t('login_database_error'),
+        default => __t('login_empty_fields'),
     };
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= htmlspecialchars($idiomaActual, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login A.D.M.I.N.</title>
+    <title><?= htmlspecialchars(__t('login'), ENT_QUOTES, 'UTF-8') ?> A.D.M.I.N.</title>
     <link rel="stylesheet" href="../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/custom-fonts.css">
     <link rel="icon" href="../assets/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body class="vh-100 d-flex justify-content-center align-items-center bg-light">
+    <?php require __DIR__ . '/../selector_idioma.php'; ?>
     <div class="card p-4 shadow-sm" style="max-width: 400px; width: 100%;">
-        <h1>Login A.D.M.I.N.</h1>
+        <h1><?= htmlspecialchars(__t('login'), ENT_QUOTES, 'UTF-8') ?> A.D.M.I.N.</h1>
 
         <?php if ($error): ?>
             <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
@@ -39,14 +40,14 @@ if (isset($_GET['error'])) {
 
         <form action="../../business/verificacion.php" method="post">
             <div class="form-group">
-                <label for="cedula">C.I.:</label>
-                <input type="text" class="form-control" id="cedula" name="cedula" required>
+                <label for="username"><?= htmlspecialchars(__t('username'), ENT_QUOTES, 'UTF-8') ?></label>
+                <input type="text" class="form-control" id="username" name="username" autocomplete="username" required>
             </div>
             <div class="form-group">
-                <label for="password">Contraseña:</label>
+                <label for="password"><?= htmlspecialchars(__t('password'), ENT_QUOTES, 'UTF-8') ?></label>
                 <input type="password" class="form-control mb-3" id="contraseña" name="password" required>
             </div>
-            <button type="submit" class="btn btn-success btn-lg">Login</button>
+            <button type="submit" class="btn btn-success btn-lg"><?= htmlspecialchars(__t('login'), ENT_QUOTES, 'UTF-8') ?></button>
         </form>
     </div>
 </body>

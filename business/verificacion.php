@@ -16,16 +16,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$cedula = trim($_POST['cedula'] ?? '');
+$username = trim($_POST['username'] ?? '');
 $password = trim($_POST['password'] ?? '');
 
-if ($cedula === '' || $password === '') {
+if ($username === '' || $password === '') {
     header('Location: ' . $paths->url('/presentation/login/index.php?error=empty'));
     exit;
 }
 
 try {
-    $user = $userService->authenticate($cedula, $password);
+    $user = $userService->authenticate($username, $password);
 } catch (mysqli_sql_exception $exception) {
     error_log($exception->getMessage());
     header('Location: ' . $paths->url('/presentation/login/index.php?error=database'));

@@ -160,3 +160,16 @@ h1.display-6, h1, h2 {
   box-shadow: 3px 3px 0 var(--px-shadow) !important;
   outline: none !important;
 }
+
+.selector-idioma {
+  z-index: 1040;
+}
+
+.selector-idioma .btn {
+  padding: 0.35rem 0.65rem;
+}
+
+.selector-idioma .btn:focus-visible {
+  outline: 3px solid var(--px-green);
+  outline-offset: 3px;
+}
