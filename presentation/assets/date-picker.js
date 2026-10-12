@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const title = document.createElement("strong");
       title.className = "text-center text-capitalize";
-      title.textContent = new Intl.DateTimeFormat("es-MX", {
+      title.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
         month: "long",
         year: "numeric",
       }).format(visibleMonth);
@@ -141,7 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
         button.disabled = date < today;
         button.setAttribute(
           "aria-label",
-          new Intl.DateTimeFormat("es-MX", { dateStyle: "long" }).format(date),
+          new Intl.DateTimeFormat(document.documentElement.lang, {
+            dateStyle: "long",
+          }).format(date),
         );
         if (sameDate(date, selectedDate)) {
           button.classList.add("is-selected");

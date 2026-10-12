@@ -22,6 +22,6 @@ function requireRole(array $roles): void
 
 	if (!in_array($role, $allowedRoles, true)) {
 		http_response_code(403);
-		exit('No tienes permisos para acceder a esta sección.');
+		exit(__t('permission_denied'));
 	}
 }

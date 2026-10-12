@@ -10,14 +10,14 @@ selectIncidencia.addEventListener("change", () => {
     const label = document.createElement("label");
     label.htmlFor = "otraDescripcion";
     label.className = "form-label";
-    label.textContent = "Especifique la incidencia";
+    label.textContent = TRADUCCIONES_INCIDENCIA.especifiqueIncidencia;
 
     const textarea = document.createElement("textarea");
     textarea.id = "otraDescripcion";
     textarea.name = "otraDescripcion";
     textarea.className = "form-control";
     textarea.rows = 1;
-    textarea.placeholder = "Detalle el problema aquí...";
+    textarea.placeholder = TRADUCCIONES_INCIDENCIA.detallePlaceholder;
     textarea.required = true;
 
     // Aplicamos los estilos para controlar el comportamiento visual
@@ -39,7 +39,7 @@ selectIncidencia.addEventListener("change", () => {
 formIncidencia.addEventListener("submit", (e) => {
   const boton = document.getElementById("Registrar");
   boton.disabled = true;
-  boton.textContent = "Guardando...";
+  boton.textContent = TRADUCCIONES_INCIDENCIA.guardando;
 });
 
 document.getElementById("closePopup").addEventListener("click", () => {

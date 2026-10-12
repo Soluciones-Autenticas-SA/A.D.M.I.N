@@ -14,9 +14,16 @@
   --px-card-bg: #ffffff;     /* Fondo paneles */
 }
 
+html { font-size: 16px; }
+
 h1, h2 { font-family: var(--font-title) !important; }
 h1 { font-size: 2.1rem; line-height: 1.2; }
-h2 { font-size: 1.75rem; line-height: 1.3; }
+h2 { font-size: clamp(2rem, 2.5vw, 3rem); line-height: 1.3; }
+
+body {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
 
 body, p, div, span, label, input, textarea, select, button, a, li, ul, ol, td, th, small, strong, form, section, article, header, footer, nav, h3, h4, h5, h6, .card-title, .titulo, .subtitulo, .title, .subtitle, .panel-title, .section-title, .modal-title, .content, .text, .description, .caption {
   font-family: var(--font-body) !important;
@@ -40,6 +47,71 @@ h1.display-6, h1, h2 {
   letter-spacing: 0.5px;
 }
 
+.page-header {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.page-header > h2,
+.page-header > p {
+  width: 100%;
+  text-align: center;
+}
+
+.page-header h2 {
+  font-size: clamp(2.2rem, 2.6vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.page-header > p {
+  font-size: 1.6rem !important;
+  line-height: 1.45;
+  margin-bottom: 0.4rem;
+}
+
+.page-header > p.mt-5 {
+  font-size: 1.7rem !important;
+}
+
+.panel-tabla {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.panel-tabla .table {
+  font-size: 1.02rem;
+}
+
+.panel-tabla .table th,
+.panel-tabla .table td {
+  vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+  .page-header,
+  .panel-tabla,
+  body > nav {
+    position: relative;
+    left: calc((100vw - 100%) / 2);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-header h2 {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+
+  .page-header > p {
+    font-size: 1.4rem !important;
+  }
+
+  .page-header > p.mt-5 {
+    font-size: 1.45rem !important;
+  }
+}
 
 .card, .tarjeta-incidencia {
   border: none !important;
@@ -159,4 +231,24 @@ h1.display-6, h1, h2 {
   border-color: var(--px-green) !important;
   box-shadow: 3px 3px 0 var(--px-shadow) !important;
   outline: none !important;
+}
+
+.pixel-modal .modal-content {
+  border: 4px solid var(--px-dark);
+  border-radius: 0;
+  background-color: var(--px-card-bg);
+  box-shadow: 8px 8px 0 var(--px-shadow);
+}
+
+.selector-idioma {
+  z-index: 1040;
+}
+
+.selector-idioma .btn {
+  padding: 0.35rem 0.65rem;
+}
+
+.selector-idioma .btn:focus-visible {
+  outline: 3px solid var(--px-green);
+  outline-offset: 3px;
 }

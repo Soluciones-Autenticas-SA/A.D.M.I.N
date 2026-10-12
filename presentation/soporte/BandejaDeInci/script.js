@@ -32,7 +32,7 @@ function generarPaginacion() {
     const aAnterior = document.createElement("a");
     aAnterior.className = "page-link";
     aAnterior.href = "#";
-    aAnterior.innerHTML = "&lsaquo; Anterior";
+    aAnterior.textContent = `\u2039 ${TRADUCCIONES_PAGINACION.anterior}`;
     aAnterior.addEventListener("click", (e) => {
       e.preventDefault();
       cambiarPagina(paginaActual - 1);
@@ -76,7 +76,7 @@ function generarPaginacion() {
     const aSiguiente = document.createElement("a");
     aSiguiente.className = "page-link";
     aSiguiente.href = "#";
-    aSiguiente.innerHTML = "Siguiente &rsaquo;";
+    aSiguiente.textContent = `${TRADUCCIONES_PAGINACION.siguiente} \u203a`;
     aSiguiente.addEventListener("click", (e) => {
       e.preventDefault();
       cambiarPagina(paginaActual + 1);

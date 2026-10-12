@@ -8,20 +8,11 @@ const registrosSalones = Array.isArray(REGISTROS_SALONES)
     }))
   : [];
 
-const nombresMeses = [
-  "Enero",
-  "Febrero",
-  "Marzo",
-  "Abril",
-  "Mayo",
-  "Junio",
-  "Julio",
-  "Agosto",
-  "Septiembre",
-  "Octubre",
-  "Noviembre",
-  "Diciembre",
-];
+const nombresMeses = Array.from({ length: 12 }, (_, index) =>
+  new Intl.DateTimeFormat(document.documentElement.lang, { month: "long" }).format(
+    new Date(2020, index, 1),
+  ),
+);
 
 const formatoFecha = (fecha) => {
   const [anio, mes, dia] = fecha.split("-");
@@ -70,7 +61,7 @@ const renderizarRegistros = () => {
     .getElementById("sin-resultados")
     .classList.toggle("d-none", resultados.length > 0);
   document.getElementById("resultado-filtros").textContent =
-    `${resultados.length} registro${resultados.length === 1 ? "" : "s"} encontrado${resultados.length === 1 ? "" : "s"}`;
+    `${resultados.length} ${resultados.length === 1 ? TRADUCCIONES_SALONES.registroEncontrado : TRADUCCIONES_SALONES.registrosEncontrados}`;
 };
 
 const inicializarFiltros = () => {
