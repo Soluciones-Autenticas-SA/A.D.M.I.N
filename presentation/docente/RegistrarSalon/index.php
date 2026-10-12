@@ -135,6 +135,6 @@ requireRole(['docente']);
       </section>
     </div>
     <script src="../../assets/date-picker.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

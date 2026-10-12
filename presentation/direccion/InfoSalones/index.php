@@ -41,7 +41,7 @@ $registrosSalones = $result->fetch_all(MYSQLI_ASSOC);
             <label for="filtro-dia" class="form-label"><?= htmlspecialchars(__t('day'), ENT_QUOTES, 'UTF-8') ?></label>
             <select class="form-select" id="filtro-dia"><option value=""><?= htmlspecialchars(__t('all'), ENT_QUOTES, 'UTF-8') ?></option></select>
           </div>
-          <div class="col-6 col-lg-3">
+          <div class="col-6 col-lg-2">
             <label for="filtro-docente" class="form-label"><?= htmlspecialchars(__t('teacher'), ENT_QUOTES, 'UTF-8') ?></label>
             <select class="form-select" id="filtro-docente"><option value=""><?= htmlspecialchars(__t('all'), ENT_QUOTES, 'UTF-8') ?></option></select>
           </div>
@@ -49,8 +49,8 @@ $registrosSalones = $result->fetch_all(MYSQLI_ASSOC);
             <label for="filtro-mes" class="form-label"><?= htmlspecialchars(__t('month'), ENT_QUOTES, 'UTF-8') ?></label>
             <select class="form-select" id="filtro-mes"><option value=""><?= htmlspecialchars(__t('all'), ENT_QUOTES, 'UTF-8') ?></option></select>
           </div>
-          <div class="col-6 col-lg-1 d-flex align-items-end">
-            <button type="reset" class="btn btn-outline-secondary w-90 text-nowrap" id="limpiar-filtros" title="<?= htmlspecialchars(__t('clear'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(__t('clear'), ENT_QUOTES, 'UTF-8') ?></button>
+          <div class="col-6 col-lg-2 d-flex align-items-end">
+            <button type="reset" class="btn btn-outline-secondary w-100 text-nowrap" id="limpiar-filtros" title="<?= htmlspecialchars(__t('clear'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(__t('clear'), ENT_QUOTES, 'UTF-8') ?></button>
           </div>
         </form>
 

@@ -19,12 +19,12 @@ $configuraciones = $database->connection->query(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=5">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
     <?php require __DIR__ . '/../../selector_idioma.php'; ?>
-    <div class="container p-4 d-flex flex-column align-items-center">
+    <div class="page-header container p-4 d-flex flex-column align-items-center">
       <p class="mt-5 mb-2"><?= htmlspecialchars(__t('welcome_user'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) ($_SESSION['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
       <h2 class="mt-4 md:mt-2"><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></h2>
       <p><?= htmlspecialchars(__t('pending_incidents'), ENT_QUOTES, 'UTF-8') ?></p>
@@ -32,7 +32,7 @@ $configuraciones = $database->connection->query(
     <section class="position-absolute top-0 end-0 mt-3 me-3">
       <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3"><?= htmlspecialchars(__t('back_to_menu'), ENT_QUOTES, 'UTF-8') ?></a>
     </section>
-    <section class="container" style="max-width: 900px">
+    <section class="panel-tabla container">
       <section class="card p-3 shadow-sm">
         <table class="table table-striped table-hover mb-0" id="tabla-incidencias">
           <thead>
@@ -68,11 +68,11 @@ $configuraciones = $database->connection->query(
       <ul id="pagination-container" class="pagination pagination-sm justify-content-center px-2 px-md-0 mt-3"></ul>
     </nav>
 
-    <div class="container p-4 d-flex flex-column align-items-center">
+    <div class="page-header container p-4 d-flex flex-column align-items-center">
       <h2 class="mt-4"><?= htmlspecialchars(__t('service_requests'), ENT_QUOTES, 'UTF-8') ?></h2>
       <p><?= htmlspecialchars(__t('requests_from_service'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
-    <section class="container" style="max-width: 900px">
+    <section class="panel-tabla container">
       <section class="card p-3 shadow-sm">
          <?php if (($_GET['success'] ?? '') === 'configuracion_aceptada'): ?><div class="alert alert-success"><?= htmlspecialchars(__t('request_accepted'), ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
         <table class="table table-striped table-hover mb-0" id="tabla-configuraciones">

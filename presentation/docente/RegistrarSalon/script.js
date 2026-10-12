@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+function inicializarFormularioRegistro() {
   const selectTipoSalon = document.getElementById("Salon");
   const subSalonSelectDiv = document.getElementById("subSalonSelect");
 
@@ -123,4 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
     inputFechaDB.value = fechaDB;
     document.getElementById("Registrar").disabled = true;
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", inicializarFormularioRegistro, {
+    once: true,
+  });
+} else {
+  inicializarFormularioRegistro();
+}
