@@ -16,7 +16,7 @@ requireRole(['soporte', 'coordinacion']);
     <?php require __DIR__ . '/../selector_idioma.php'; ?>
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px">
       <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-        <h1 class="m-0 flex-grow-1"><?= htmlspecialchars(__t('welcome_support'), ENT_QUOTES, 'UTF-8') ?></h1>
+        <h1 class="m-0 flex-grow-1"><?= htmlspecialchars(__t('welcome_user'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) ($_SESSION['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h1>
         <div class="d-flex flex-wrap gap-2">
           <?php if (($_SESSION['user_id'] ?? '') === 'coordinacion'): ?>
             <a class="btn btn-outline-primary btn-sm" href="../coordinacion/index.php"><?= htmlspecialchars(__t('back'), ENT_QUOTES, 'UTF-8') ?></a>

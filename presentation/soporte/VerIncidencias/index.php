@@ -16,16 +16,13 @@ $incidencias = $incidenciaService->assignedTo($_SESSION['cedula']);
   </head>
   <body>
     <?php require __DIR__ . '/../../selector_idioma.php'; ?>
-    <section class="container p-4 d-flex flex-column align-items-center">
+    <section class="container p-4 pt-5 d-flex flex-column align-items-center">
+      <div class="w-100 d-flex justify-content-end gap-2 flex-wrap mb-3">
+        <a href="../index.php" class="btn btn-outline-secondary btn-sm"><?= htmlspecialchars(__t('back'), ENT_QUOTES, 'UTF-8') ?></a>
+        <a class="btn btn-outline-danger btn-sm" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>"><?= htmlspecialchars(__t('logout'), ENT_QUOTES, 'UTF-8') ?></a>
+      </div>
       <h2 class="text-center h2 mt-5 mt-md-2 mb-2"><?= htmlspecialchars(__t('assigned_incidents'), ENT_QUOTES, 'UTF-8') ?></h2>
       <p><?= htmlspecialchars(__t('assigned_incidents_intro'), ENT_QUOTES, 'UTF-8') ?></p>
-
-      <section class="position-absolute top-0 end-0 mt-3 me-3">
-        <a href="../index.php" class="btn btn-outline-secondary btn-sm mb-3"><?= htmlspecialchars(__t('back'), ENT_QUOTES, 'UTF-8') ?></a>
-      </section>
-      <section class="position-absolute top-0 start-0 mt-3 ms-3">
-        <a class="btn btn-outline-danger mb-3" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>"><?= htmlspecialchars(__t('logout'), ENT_QUOTES, 'UTF-8') ?></a>
-      </section>
     </section>
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">

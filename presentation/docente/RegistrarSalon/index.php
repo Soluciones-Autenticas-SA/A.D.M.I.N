@@ -84,6 +84,7 @@ requireRole(['docente']);
                 <option value="primero">1° <?= htmlspecialchars(__t('year'), ENT_QUOTES, 'UTF-8') ?></option>
                 <option value="segundo">2° <?= htmlspecialchars(__t('year'), ENT_QUOTES, 'UTF-8') ?></option>
                 <option value="tercero">3° <?= htmlspecialchars(__t('year'), ENT_QUOTES, 'UTF-8') ?></option>
+                <option value="tecnicatura"><?= htmlspecialchars(__t('technical_degree'), ENT_QUOTES, 'UTF-8') ?></option>
               </select>
             </div>
             <div class="col-md-3">

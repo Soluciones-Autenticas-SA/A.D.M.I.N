@@ -17,7 +17,7 @@ requireRole(['dire']);
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
 
         <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-            <h1 class="m-0 flex-grow-1"><?= htmlspecialchars(__t('welcome_direction'), ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="m-0 flex-grow-1"><?= htmlspecialchars(__t('welcome_user'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) ($_SESSION['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h1>
             <a class="btn btn-outline-danger flex-shrink-0" href="<?= htmlspecialchars($paths->url('/business/logout.php')) ?>"><?= htmlspecialchars(__t('logout'), ENT_QUOTES, 'UTF-8') ?></a>
         </header>
 

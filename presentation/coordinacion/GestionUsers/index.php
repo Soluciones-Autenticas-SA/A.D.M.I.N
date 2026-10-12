@@ -29,7 +29,7 @@ $error = match ($_GET['error'] ?? '') {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars(__t('user_management_title'), ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=2">
   <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
 </head>
 
@@ -124,7 +124,7 @@ $error = match ($_GET['error'] ?? '') {
             </div>
           </form>
         </div>
-        <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+        <div class="modal-footer border-3 d-flex justify-content-between pt-3">
           <button type="submit" form="formAgregarUsuario" class="btn btn-primary" id="btnConfirmar"><?= htmlspecialchars(__t('confirm'), ENT_QUOTES, 'UTF-8') ?></button>
           <button type="button" class="btn btn-secondary" id="btnCancelar"><?= htmlspecialchars(__t('cancel'), ENT_QUOTES, 'UTF-8') ?></button>
         </div>
@@ -214,14 +214,25 @@ $error = match ($_GET['error'] ?? '') {
     </div>
   </div>
 
+  <div class="modal fade" id="modalConfirmarCambios" tabindex="-1" aria-hidden="true" aria-labelledby="tituloConfirmarCambios">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content pixel-modal p-2">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="tituloConfirmarCambios"><?= htmlspecialchars(__t('confirm'), ENT_QUOTES, 'UTF-8') ?></h5>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0"><?= htmlspecialchars(__t('confirm_user_changes'), ENT_QUOTES, 'UTF-8') ?></p>
+        </div>
+        <div class="modal-footer border-0 d-flex justify-content-between pt-3">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><?= htmlspecialchars(__t('cancel'), ENT_QUOTES, 'UTF-8') ?></button>
+          <button type="button" class="btn btn-primary" id="btnConfirmarCambios"><?= htmlspecialchars(__t('confirm'), ENT_QUOTES, 'UTF-8') ?></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <script>
-    const TRADUCCIONES_USUARIOS = <?= json_encode([
-        'confirmarCambios' => __t('confirm_user_changes'),
-    ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-  </script>
   <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 
 
 </body>

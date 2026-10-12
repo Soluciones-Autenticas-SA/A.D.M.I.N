@@ -40,8 +40,8 @@ if (isset($_GET['error'])) {
 
         <form action="../../business/verificacion.php" method="post">
             <div class="form-group">
-                <label for="username"><?= htmlspecialchars(__t('username'), ENT_QUOTES, 'UTF-8') ?></label>
-                <input type="text" class="form-control" id="username" name="username" autocomplete="username" required>
+                <label for="cedula"><?= htmlspecialchars(__t('identity_card'), ENT_QUOTES, 'UTF-8') ?></label>
+                <input type="text" class="form-control" id="cedula" name="cedula" autocomplete="username" required>
             </div>
             <div class="form-group">
                 <label for="password"><?= htmlspecialchars(__t('password'), ENT_QUOTES, 'UTF-8') ?></label>

@@ -25,6 +25,7 @@ $configuraciones = $database->connection->query(
   <body>
     <?php require __DIR__ . '/../../selector_idioma.php'; ?>
     <div class="container p-4 d-flex flex-column align-items-center">
+      <p class="mt-5 mb-2"><?= htmlspecialchars(__t('welcome_user'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) ($_SESSION['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
       <h2 class="mt-4 md:mt-2"><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></h2>
       <p><?= htmlspecialchars(__t('pending_incidents'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>

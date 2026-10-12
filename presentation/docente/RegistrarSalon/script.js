@@ -38,10 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const selectAnio = document.getElementById("selectAnio");
   const subGrupoSelectDiv = document.getElementById("subGrupoSelect");
 
+  const gruposM = Array.from(
+    { length: 26 },
+    (_, index) => `M${String.fromCharCode(65 + index)}`,
+  );
   const opcionesGrupos = {
-    primero: ["1° A", "1° B", "1° C"],
-    segundo: ["2° A", "2° B"],
-    tercero: ["3° A", "3° B", "3° C", "3° D"],
+    primero: gruposM,
+    segundo: gruposM,
+    tercero: gruposM,
+    tecnicatura: ["BT"],
   };
 
   selectAnio.addEventListener("change", (e) => {

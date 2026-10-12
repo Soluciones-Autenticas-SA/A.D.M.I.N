@@ -16,12 +16,12 @@ class UserService
         return strtolower(trim($role));
     }
 
-    public function authenticate(string $username, string $password): ?array
+    public function authenticate(string $cedula, string $password): ?array
     {
         $statement = $this->connection->prepare(
-            'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE nombre = ? LIMIT 1'
+            'SELECT cedula, nombre, contrasena, rol FROM USUARIO WHERE cedula = ? LIMIT 1'
         );
-        $statement->bind_param('s', $username);
+        $statement->bind_param('s', $cedula);
         $statement->execute();
         $user = $statement->get_result()->fetch_assoc();
         $statement->close();

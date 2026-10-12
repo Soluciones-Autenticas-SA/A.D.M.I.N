@@ -17,7 +17,7 @@ requireRole(['docente']);
 
     <div class="w-100 position-relative" style="max-width: 600px; padding: 15px;">
 
-        <h1 class="m-0 fs-3"><?= htmlspecialchars(__t('welcome_teacher'), ENT_QUOTES, 'UTF-8') ?></h1>
+        <h1 class="m-0 fs-3"><?= htmlspecialchars(__t('welcome_user'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) ($_SESSION['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h1>
 
         <section class="card p-4 shadow-sm">
             <h2><?= htmlspecialchars(__t('selection_panel'), ENT_QUOTES, 'UTF-8') ?></h2>
