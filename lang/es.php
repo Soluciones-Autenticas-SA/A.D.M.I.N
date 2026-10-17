@@ -232,6 +232,7 @@ return [
     'user_deleted'          => 'Usuario eliminado correctamente.',
     'user_updated'          => 'Usuario actualizado correctamente.',
     'required_user_fields'  => 'Completá todos los campos y elegí un rol válido.',
+    'numeric_identity_card'=> 'La cédula solo puede contener números.',
     'duplicate_user'        => 'Ya existe un usuario con ese nombre.',
     'save_user_error'       => 'No se pudo guardar el usuario.',
     'single_coordinator'    => 'Solo puede existir un usuario con rol coordinacion.',

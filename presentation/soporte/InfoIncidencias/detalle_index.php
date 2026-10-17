@@ -18,6 +18,11 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/custom-fonts.css">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico">
+    <style>
+        .technician-label {
+            font-family: Arial, sans-serif !important;
+        }
+    </style>
 </head>
 <body class="d-flex justify-content-center align-items-center vh-100 bg-light text-dark">
     <?php require __DIR__ . '/../../selector_idioma.php'; ?>
@@ -38,7 +43,7 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
                     <strong><?= htmlspecialchars(__t('incident_status'), ENT_QUOTES, 'UTF-8') ?></strong>
                     <span class="badge bg-success px-2.5 py-1.5 fs-6 align-middle"><?= htmlspecialchars(__t('resolved'), ENT_QUOTES, 'UTF-8') ?></span>
                 </p>
-                <p><strong class="mb-2"><?= htmlspecialchars(__t('technician'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['soporte_nombre'] ?? __t('unassigned'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong class="technician-label mb-2"><?= htmlspecialchars(__t('technician'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['soporte_nombre'] ?? __t('unassigned'), ENT_QUOTES, 'UTF-8') ?></p>
                 <hr class="text-secondary my-3">
                 <p class="mb-0"><strong><?= htmlspecialchars(__t('implemented_solution'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
             </div>

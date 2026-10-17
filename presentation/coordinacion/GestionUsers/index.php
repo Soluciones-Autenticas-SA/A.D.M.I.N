@@ -13,6 +13,7 @@ $message = match ($_GET['success'] ?? '') {
 };
 $error = match ($_GET['error'] ?? '') {
   'empty' => __t('required_user_fields'),
+  'invalid_cedula' => __t('numeric_identity_card'),
   'duplicate' => __t('duplicate_user'),
   'database' => __t('save_user_error'),
   'coordinacion_exists' => __t('single_coordinator'),
@@ -102,7 +103,7 @@ $error = match ($_GET['error'] ?? '') {
           <form id="formAgregarUsuario" action="../../../business/crear_usuario.php" method="post">
             <div class="mb-3">
               <label for="cedula" class="form-label"><?= htmlspecialchars(__t('identity_card'), ENT_QUOTES, 'UTF-8') ?></label>
-              <input type="text" class="form-control" id="cedula" name="cedula" maxlength="20" required />
+              <input type="text" class="form-control" id="cedula" name="cedula" inputmode="numeric" pattern="[0-9]+" maxlength="20" data-numeric-only required />
             </div>
             <div class="mb-3">
               <label for="nombre" class="form-label"><?= htmlspecialchars(__t('name'), ENT_QUOTES, 'UTF-8') ?></label>
@@ -232,6 +233,7 @@ $error = match ($_GET['error'] ?? '') {
   </div>
 
   <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/numeric-input.js"></script>
   <script src="script.js?v=4"></script>
 
 

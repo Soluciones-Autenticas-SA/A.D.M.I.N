@@ -26,6 +26,7 @@ $_SESSION['notification_csrf_token'] ??= bin2hex(random_bytes(32));
   .docente-actions summary { list-style: none; cursor: pointer; }
   .docente-actions summary::-webkit-details-marker { display: none; }
   .docente-notifications { width: min(22rem, calc(100vw - 2rem)); max-height: 70vh; overflow-y: auto; }
+  .docente-notifications p { overflow-wrap: anywhere; word-break: break-all; }
 </style>
 <div class="docente-actions position-fixed top-0 end-0 m-3 d-flex align-items-start gap-2" style="z-index: 1030">
   <details class="position-relative" data-notification-menu data-unread-count="<?= $notificacionesNoLeidas ?>" data-read-url="<?= htmlspecialchars($paths->url('/business/marcar_notificaciones_leidas.php'), ENT_QUOTES, 'UTF-8') ?>" data-csrf-token="<?= htmlspecialchars($_SESSION['notification_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">

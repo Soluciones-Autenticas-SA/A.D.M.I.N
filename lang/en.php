@@ -232,6 +232,7 @@ return [
     'user_deleted'          => 'User deleted successfully.',
     'user_updated'          => 'User updated successfully.',
     'required_user_fields'  => 'Complete all fields and select a valid role.',
+    'numeric_identity_card'=> 'The identity card can contain numbers only.',
     'duplicate_user'        => 'A user with that name already exists.',
     'save_user_error'       => 'Could not save the user.',
     'single_coordinator'    => 'Only one coordinator account is allowed.',
