@@ -252,3 +252,4 @@ h1.display-6, h1, h2 {
   outline: 3px solid var(--px-green);
   outline-offset: 3px;
 }
+.panel-tabla .descripcion-contenido { overflow-wrap: anywhere; word-break: break-all; }

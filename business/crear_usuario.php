@@ -19,6 +19,11 @@ if ($username === '' || $password === '' || !in_array($role, $allowedRoles, true
     exit;
 }
 
+if (!preg_match('/\A[0-9]+\z/', $cedula)) {
+    header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php?error=invalid_cedula'));
+    exit;
+}
+
 try {
     $userService->create($cedula, $username, $password, $role);
     header('Location: ' . $paths->url('/presentation/coordinacion/GestionUsers/index.php?success=created'));
