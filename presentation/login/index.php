@@ -32,7 +32,8 @@ if (isset($_GET['error'])) {
 <body class="vh-100 d-flex justify-content-center align-items-center bg-light">
     <?php require __DIR__ . '/../selector_idioma.php'; ?>
     <div class="card p-4 shadow-sm" style="max-width: 400px; width: 100%;">
-        <h1><?= htmlspecialchars(__t('login'), ENT_QUOTES, 'UTF-8') ?> A.D.M.I.N.</h1>
+        <img src="../assets/ITI-logo.png" class="img-fluid align-self-center mb-3" alt="ITI CETP" />
+        <h1 class="text-center"><?= htmlspecialchars(__t('login'), ENT_QUOTES, 'UTF-8') ?> A.D.M.I.N.</h1>
 
         <?php if ($error): ?>
             <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
