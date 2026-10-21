@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $horaValida = preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D', $hora) === 1;
 
     if ($descripcion === '' || !$fechaValida || !$horaValida) {
-        $error = 'Completa la descripción e ingresa una fecha válida de hoy o posterior y una hora válida.';
+        $error = __t('invalid_resolution_form');
     } else {
         $incidenciaService->resolve($id, $descripcion, $fecha, $hora, $_SESSION['cedula']);
         header('Location: ../detalle_index.php?id=' . $id);
@@ -33,22 +33,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= htmlspecialchars($idiomaActual, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario De Incidencias</title>
+    <title><?= htmlspecialchars(__t('resolution_form'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../../assets/custom-fonts.css?v=6">
     <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body>
+    <?php require __DIR__ . '/../../../selector_idioma.php'; ?>
     <section class="container p-4 d-flex flex-column align-items-center">
-        <h1 class="text-center h2 mt-5 mt-md-2 mb-2">Formulario de Incidencias</h1>
-        <p>Indica cómo resolviste la incidencia.</p>
+        <h1 class="text-center h2 mt-5 mt-md-2 mb-2"><?= htmlspecialchars(__t('resolution_form'), ENT_QUOTES, 'UTF-8') ?></h1>
+        <p><?= htmlspecialchars(__t('resolution_instructions'), ENT_QUOTES, 'UTF-8') ?></p>
 
         <section class="position-absolute top-0 end-0 mt-3 me-3">
-            <a href="../index.php" class="btn btn-outline-secondary mb-3">Volver a la Bandeja</a>
+            <a href="../index.php" class="btn btn-outline-secondary mb-3"><?= htmlspecialchars(__t('back_to_queue'), ENT_QUOTES, 'UTF-8') ?></a>
         </section>
     </section>
     <section class="container" style="max-width: 900px;">
@@ -58,28 +59,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="alert alert-danger" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
                 <?php endif; ?>
                 <section class="mb-3">
-                    <h5 class="card-title">Horario y Fecha de resolución</h5>
+                    <h5 class="card-title"><?= htmlspecialchars(__t('resolution_datetime'), ENT_QUOTES, 'UTF-8') ?></h5>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label for="fecha" class="form-label">Fecha de resolución</label>
-                            <input type="date" class="form-control" id="fecha" name="fecha" min="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($_POST['fecha'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+                            <label for="fecha" class="form-label"><?= htmlspecialchars(__t('resolution_date'), ENT_QUOTES, 'UTF-8') ?></label>
+                            <input type="date" class="form-control" id="fecha" name="fecha" min="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($_POST['fecha'] ?? '', ENT_QUOTES, 'UTF-8') ?>" data-invalid-date-message="<?= htmlspecialchars(__t('invalid_usage_date'), ENT_QUOTES, 'UTF-8') ?>" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="hora" class="form-label">Hora de resolución</label>
+                            <label for="hora" class="form-label"><?= htmlspecialchars(__t('resolution_time'), ENT_QUOTES, 'UTF-8') ?></label>
                             <input type="time" class="form-control" id="hora" name="hora" value="<?= htmlspecialchars($_POST['hora'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                         </div>
                     </div>
                 </section>
                 <div class="mb-3">
-                    <h5 class="card-title">Descripción de la resolución de la incidencia</h5>
-                    <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="Describa la resolución de la incidencia..." required><?= htmlspecialchars($_POST['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <h5 class="card-title"><?= htmlspecialchars(__t('resolution_description'), ENT_QUOTES, 'UTF-8') ?></h5>
+                    <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="<?= htmlspecialchars(__t('resolution_placeholder'), ENT_QUOTES, 'UTF-8') ?>" required><?= htmlspecialchars($_POST['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Guardar resolución</button>
+                <button type="submit" class="btn btn-primary"><?= htmlspecialchars(__t('save_resolution'), ENT_QUOTES, 'UTF-8') ?></button>
             </form>
         </section>
     </section>
-
-    <!-- Modal de confirmación -->
 
     <script src="../../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
     <script src="form_script.js"></script>

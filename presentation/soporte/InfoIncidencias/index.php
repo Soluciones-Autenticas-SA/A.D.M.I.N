@@ -11,7 +11,7 @@ $incidencias = $incidenciaService->resolved();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('resolved_incidents_heading'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=6">
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
@@ -31,9 +31,9 @@ $incidencias = $incidenciaService->resolved();
       <a href="detalle_index.php?id=<?= (int) $incidencia['ID_INCIDENCIA'] ?>" class="card tarjeta-incidencia w-100 mt-4 shadow-sm border-0 rounded-3 d-flex flex-column align-items-start p-3 bg-light border border-secondary text-decoration-none text-dark" style="margin-left: 1px; margin-right: 10px">
         <div class="card-body d-flex flex-column align-items-start p-3">
           <h5 class="card-title">Incidencia #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h5>
-          <p class="card-text"><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+          <p class="card-text"><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion']) ?></span></p>
           <p class="card-text"><?= htmlspecialchars(__t('incident_location'), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($incidencia['aula'] ?? __t('not_associated_room'), ENT_QUOTES, 'UTF-8') ?></p>
-          <p class="card-text mb-0"><?= htmlspecialchars(__t('solution'), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
+          <p class="card-text mb-0"><?= htmlspecialchars(__t('solution'), ENT_QUOTES, 'UTF-8') ?> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion_solucion']) ?></span></p>
         </div>
       </a>
       <?php endforeach; ?>
