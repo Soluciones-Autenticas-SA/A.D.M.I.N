@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2><?= htmlspecialchars(__t('incident'), ENT_QUOTES, 'UTF-8') ?> #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
         <p><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
         <p><strong><?= htmlspecialchars(__t('incident_location'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['aula'] ?? __t('no_room_associated'), ENT_QUOTES, 'UTF-8') ?></p>
-        <p><strong><?= htmlspecialchars(__t('incident_status'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="badge bg-success"><?= htmlspecialchars(__t($incidencia['estado'] === 'resuelta' ? 'resolved' : 'pending'), ENT_QUOTES, 'UTF-8') ?></span></p>
+        <p><strong><?= htmlspecialchars(__t('incident_status'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="badge <?= $incidencia['estado'] === 'resuelta' ? 'bg-success' : 'bg-primary' ?>"><?= htmlspecialchars(__t($incidencia['estado'] === 'resuelta' ? 'resolved' : 'assigned'), ENT_QUOTES, 'UTF-8') ?></span></p>
         <p><strong><?= htmlspecialchars(__t('incident_created_at'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars(date('d/m/Y H:i', strtotime($incidencia['fecha_creacion']))) ?></p>
         <p><strong><?= htmlspecialchars(__t('reported_by'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['reportada_por']) ?></p>
         <?php if ($incidencia['descripcion_solucion']): ?><p><strong><?= htmlspecialchars(__t('solution'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p><?php endif; ?>

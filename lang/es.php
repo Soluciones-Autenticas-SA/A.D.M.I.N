@@ -156,6 +156,7 @@ return [
     'incident_queue'       => 'Bandeja de Incidencias',
     'pending_incidents'    => 'Lista de incidencias pendientes.',
     'pending'              => 'Pendiente',
+    'assigned'             => 'Asignada',
     'resolved'             => 'Resuelta',
     'no_pending_incidents' => 'No hay incidencias pendientes.',
     'service_requests'     => 'Solicitudes de servicio',

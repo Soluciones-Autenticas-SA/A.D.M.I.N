@@ -156,6 +156,7 @@ return [
     'incident_queue'       => 'Incident Queue',
     'pending_incidents'    => 'List of pending incidents.',
     'pending'              => 'Pending',
+    'assigned'             => 'Assigned',
     'resolved'             => 'Resolved',
     'no_pending_incidents' => 'There are no pending incidents.',
     'service_requests'     => 'Service Requests',

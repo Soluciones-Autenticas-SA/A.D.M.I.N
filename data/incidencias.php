@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/database.php';
-require_once __DIR__ . '/incidencia_sql.php';
 
 class IncidenciaService
 {
@@ -13,7 +12,19 @@ class IncidenciaService
 
     private function registroJoin(): string
     {
-        return 'LEFT JOIN REGISTRO r ON r.ID = ' . incidenciaRegistroIdExpression();
+        return 'LEFT JOIN REGISTRO r ON r.ID = ' . $this->registroIdExpression();
+    }
+
+    private function registroIdExpression(): string
+    {
+        return "COALESCE(
+            i.registro_id,
+            (SELECT r2.ID
+             FROM REGISTRO r2
+             WHERE r2.cedula = i.cedula
+             ORDER BY r2.fecha_creacion DESC, r2.ID DESC
+             LIMIT 1)
+        )";
     }
 
     public function create(string $pc, string $responsable, string $tipo, string $descripcion, string $cedula, ?int $registroId = null): int
