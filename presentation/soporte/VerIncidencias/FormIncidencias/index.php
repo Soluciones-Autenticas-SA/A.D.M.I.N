@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars(__t('resolution_form'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../../assets/custom-fonts.css?v=6">
+    <link rel="stylesheet" href="../../../assets/custom-fonts.css?v=7">
     <link rel="icon" href="../../../assets/favicon_ADMIN/favicon.ico" type="image/ico">
 </head>
 <body>

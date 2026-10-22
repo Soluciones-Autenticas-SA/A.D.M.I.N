@@ -76,42 +76,18 @@ function inicializarFormularioRegistro() {
     return `${anio}-${mes}-${dia}`;
   }
 
-  function convertirFormatoFecha(fechaString) {
-    const partes = /^([0-9]{2})\/([0-9]{2})\/([0-9]{4})$/.exec(fechaString);
-    if (!partes) return null;
-
-    const [, dia, mes, anio] = partes;
-    const fecha = new Date(Number(anio), Number(mes) - 1, Number(dia));
-    if (
-      fecha.getFullYear() !== Number(anio) ||
-      fecha.getMonth() !== Number(mes) - 1 ||
-      fecha.getDate() !== Number(dia)
-    ) {
-      return null;
-    }
-
-    return `${anio}/${mes}/${dia}`;
-  }
-
   const inputFecha = document.getElementById("fecha");
-  const inputFechaDB = document.getElementById("fechaDB");
   if (inputFecha) {
-    const [anio, mes, dia] = fechaHoyISO().split("-");
-    inputFecha.value = `${dia}/${mes}/${anio}`;
+    inputFecha.value = fechaHoyISO();
     inputFecha.addEventListener("input", () =>
       inputFecha.setCustomValidity(""),
     );
-  }
-  if (inputFechaDB) {
-    inputFechaDB.value = fechaHoyISO().replace(/-/g, "/");
   }
 
   const formRegistro = document.getElementById("formRegistro");
 
   formRegistro.addEventListener("submit", (event) => {
-    const fechaDB = convertirFormatoFecha(inputFecha.value);
-    const fechaComparacion = fechaDB?.replace(/\//g, "-");
-    if (!fechaDB || fechaComparacion < fechaHoyISO()) {
+    if (!inputFecha.value || inputFecha.value < fechaHoyISO()) {
       inputFecha.setCustomValidity(
         TRADUCCIONES_REGISTRO.fechaInvalida,
       );
@@ -120,7 +96,6 @@ function inicializarFormularioRegistro() {
       return;
     }
 
-    inputFechaDB.value = fechaDB;
     document.getElementById("Registrar").disabled = true;
   });
 }

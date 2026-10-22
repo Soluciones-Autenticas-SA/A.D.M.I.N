@@ -7,43 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${anio}-${mes}-${dia}`;
   }
 
-  function convertirFormatoFecha(fechaString) {
-    const partes = /^([0-9]{2})\/([0-9]{2})\/([0-9]{4})$/.exec(fechaString);
-    if (!partes) return null;
-
-    const [, dia, mes, anio] = partes;
-    const fecha = new Date(Number(anio), Number(mes) - 1, Number(dia));
-    if (
-      fecha.getFullYear() !== Number(anio) ||
-      fecha.getMonth() !== Number(mes) - 1 ||
-      fecha.getDate() !== Number(dia)
-    ) {
-      return null;
-    }
-
-    return `${anio}/${mes}/${dia}`;
-  }
-
   const inputFecha = document.getElementById("fecha");
-  const inputFechaDB = document.getElementById("fechaDB");
 
   if (inputFecha) {
     inputFecha.addEventListener("input", () =>
       inputFecha.setCustomValidity(""),
     );
     document.querySelector("form").addEventListener("submit", (event) => {
-      const fechaDB = convertirFormatoFecha(inputFecha.value);
-      const fechaComparacion = fechaDB?.replace(/\//g, "-");
-      if (!fechaDB || fechaComparacion < fechaHoyISO()) {
+      if (!inputFecha.value || inputFecha.value < fechaHoyISO()) {
         inputFecha.setCustomValidity(
-          "Ingresa una fecha válida de hoy o posterior en formato dd/mm/yyyy.",
+          inputFecha.dataset.invalidDateMessage,
         );
         inputFecha.reportValidity();
         event.preventDefault();
-        return;
       }
-
-      inputFechaDB.value = fechaDB;
     });
   }
 });

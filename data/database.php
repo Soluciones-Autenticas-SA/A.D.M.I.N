@@ -8,7 +8,7 @@ class DatabaseConnection
 
     public function __construct()
     {
-        $this->connection = new mysqli("localhost", "root", "");
+        $this->connection = new mysqli("localhost", "root", "shirone");
         $this->connection->set_charset('utf8mb4');
         $this->connection->query(
             'CREATE DATABASE IF NOT EXISTS ADMIN CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'

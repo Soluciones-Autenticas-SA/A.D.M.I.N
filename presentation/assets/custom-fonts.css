@@ -227,6 +227,9 @@ h1.display-6, h1, h2 {
   border-radius: 0 !important;
   box-shadow: 3px 3px 0 #d0ddd5 !important;
 }
+.form-control[type="date"] {
+  border-color: var(--px-teal) !important;
+}
 .form-control:focus, .form-select:focus {
   border-color: var(--px-green) !important;
   box-shadow: 3px 3px 0 var(--px-shadow) !important;
