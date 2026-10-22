@@ -19,11 +19,8 @@ $configuraciones = $database->connection->query(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('incident_queue'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=5">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=6">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
-    <style>
-      .panel-tabla .descripcion-contenido { overflow-wrap: anywhere; word-break: break-all; }
-    </style>
   </head>
   <body>
     <?php require __DIR__ . '/../../selector_idioma.php'; ?>
@@ -37,33 +34,40 @@ $configuraciones = $database->connection->query(
     </section>
     <section class="panel-tabla container">
       <section class="card p-3 shadow-sm">
-        <table class="table table-striped table-hover mb-0" id="tabla-incidencias">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th><?= htmlspecialchars(__t('description'), ENT_QUOTES, 'UTF-8') ?></th>
-              <th><?= htmlspecialchars(__t('location'), ENT_QUOTES, 'UTF-8') ?></th>
-              <th><?= htmlspecialchars(__t('status'), ENT_QUOTES, 'UTF-8') ?></th>
-              <th class="text-end"><?= htmlspecialchars(__t('actions'), ENT_QUOTES, 'UTF-8') ?></th>
-            </tr>
-          </thead>
-          <tbody id="cuerpo-tabla">
-            <?php foreach ($incidencias as $incidencia): ?>
-            <tr class="fila-clickable" data-id="<?= (int) $incidencia['ID_INCIDENCIA'] ?>" style="cursor: pointer">
-              <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
-              <td class="descripcion-contenido"><?= htmlspecialchars($incidencia['descripcion']) ?></td>
-              <td><?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></td>
-              <td><span class="badge bg-warning text-dark"><?= htmlspecialchars(__t('pending'), ENT_QUOTES, 'UTF-8') ?></span></td>
-              <td class="text-end">
-                <button class="btn btn-outline-info btn-sm"><?= htmlspecialchars(__t('details'), ENT_QUOTES, 'UTF-8') ?></button>
-              </td>
-              
-
-            </tr>
-            <?php endforeach; ?>
-            <?php if (!$incidencias): ?><tr><td colspan="5" class="text-center text-muted"><?= htmlspecialchars(__t('no_pending_incidents'), ENT_QUOTES, 'UTF-8') ?></td></tr><?php endif; ?>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0 tabla-incidencias" id="tabla-incidencias">
+            <colgroup>
+              <col style="width: 8%">
+              <col style="width: 38%">
+              <col style="width: 18%">
+              <col style="width: 14%">
+              <col style="width: 22%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th><?= htmlspecialchars(__t('description'), ENT_QUOTES, 'UTF-8') ?></th>
+                <th><?= htmlspecialchars(__t('location'), ENT_QUOTES, 'UTF-8') ?></th>
+                <th><?= htmlspecialchars(__t('status'), ENT_QUOTES, 'UTF-8') ?></th>
+                <th class="text-end"><?= htmlspecialchars(__t('actions'), ENT_QUOTES, 'UTF-8') ?></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <?php foreach ($incidencias as $incidencia): ?>
+              <tr class="fila-clickable" data-id="<?= (int) $incidencia['ID_INCIDENCIA'] ?>" style="cursor: pointer">
+                <td><?= (int) $incidencia['ID_INCIDENCIA'] ?></td>
+                <td class="descripcion-contenido"><?= htmlspecialchars($incidencia['descripcion']) ?></td>
+                <td><?= htmlspecialchars($incidencia['aula'] ?? 'No asociado a un salón') ?></td>
+                <td><span class="badge bg-warning text-dark"><?= htmlspecialchars(__t('pending'), ENT_QUOTES, 'UTF-8') ?></span></td>
+                <td class="text-end">
+                  <button class="btn btn-outline-info btn-sm"><?= htmlspecialchars(__t('details'), ENT_QUOTES, 'UTF-8') ?></button>
+                </td>
+              </tr>
+              <?php endforeach; ?>
+              <?php if (!$incidencias): ?><tr><td colspan="5" class="text-center text-muted"><?= htmlspecialchars(__t('no_pending_incidents'), ENT_QUOTES, 'UTF-8') ?></td></tr><?php endif; ?>
+            </tbody>
+          </table>
+        </div>
       </section>
     </section>
 

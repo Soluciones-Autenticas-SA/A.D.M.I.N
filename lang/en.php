@@ -255,5 +255,6 @@ return [
     'permission_denied'     => 'You do not have permission to access this section.',
     'edit_user'             => 'Edit User',
     'invalid_usage_date'    => 'Enter a valid date today or later in dd/mm/yyyy format.',
+    'invalid_resolution_form' => 'Complete the description and enter a valid date today or later and a valid time.',
     'unregistered_room'    => 'Not recorded',
 ];

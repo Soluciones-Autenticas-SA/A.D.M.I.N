@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'acept
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('incident_detail'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=6">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="bg-light">
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'acept
 
       <section class="card p-4 w-100 shadow-sm" id="detalle-incidencia">
         <h2 class="h3 border-bottom pb-2 mb-3"><?= htmlspecialchars(__t('incident'), ENT_QUOTES, 'UTF-8') ?> #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
-        <p><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+        <p><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion']) ?></span></p>
         <p><strong><?= htmlspecialchars(__t('type'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['tipo']) ?></p>
         <p><strong>PC:</strong> <?= htmlspecialchars($incidencia['PC']) ?></p>
         <p><strong><?= htmlspecialchars(__t('incident_location'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['aula'] ?? __t('no_room_associated'), ENT_QUOTES, 'UTF-8') ?></p>

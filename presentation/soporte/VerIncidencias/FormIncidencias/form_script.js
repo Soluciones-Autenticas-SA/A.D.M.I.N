@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .addEventListener("submit", (event) => {
         if (!inputFecha.value || inputFecha.value < fechaHoyISO()) {
           inputFecha.setCustomValidity(
-            "Ingresa una fecha válida de hoy o posterior.",
+            inputFecha.dataset.invalidDateMessage,
           );
           inputFecha.reportValidity();
           event.preventDefault();

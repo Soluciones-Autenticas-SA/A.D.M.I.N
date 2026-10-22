@@ -16,7 +16,7 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars(__t('incident_details'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=6">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico">
     <style>
         .technician-label {
@@ -35,7 +35,7 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
         <section class="card p-4 shadow-sm border border-secondary rounded-3 bg-white">
             <h1 class="h2 mb-4"><?= htmlspecialchars(__t('incident_details'), ENT_QUOTES, 'UTF-8') ?> #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h1>
             <div class="mb-3">
-                <p class="mb-2"><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+                <p class="mb-2"><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion']) ?></span></p>
                 <p class="mb-2"><strong><?= htmlspecialchars(__t('incident_location'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['aula'] ?? __t('no_room_associated'), ENT_QUOTES, 'UTF-8') ?></p>
                 <p class="mb-2"><strong><?= htmlspecialchars(__t('resolution_date'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['fecha_solucion'] ? date('d/m/Y', strtotime($incidencia['fecha_solucion'])) : '') ?></p>
                 <p class="mb-2"><strong><?= htmlspecialchars(__t('resolution_time'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['hora_solucion']) ?></p>
@@ -45,7 +45,7 @@ if (!$incidencia || $incidencia['estado'] !== 'resuelta') {
                 </p>
                 <p><strong class="technician-label mb-2"><?= htmlspecialchars(__t('technician'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['soporte_nombre'] ?? __t('unassigned'), ENT_QUOTES, 'UTF-8') ?></p>
                 <hr class="text-secondary my-3">
-                <p class="mb-0"><strong><?= htmlspecialchars(__t('implemented_solution'), ENT_QUOTES, 'UTF-8') ?>:</strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p>
+                <p class="mb-0"><strong><?= htmlspecialchars(__t('implemented_solution'), ENT_QUOTES, 'UTF-8') ?>:</strong> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion_solucion']) ?></span></p>
             </div>
         </section>
     </div>

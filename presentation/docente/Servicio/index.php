@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('request_service'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=7">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body class="d-flex justify-content-center align-items-start min-vh-100 bg-light py-4">
@@ -75,14 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <div class="mb-3">
             <label for="fecha" class="form-label"><?= htmlspecialchars(__t('date'), ENT_QUOTES, 'UTF-8') ?></label>
-            <div class="date-picker-control" data-date-picker="fechaDB">
-              <input type="text" id="fecha" name="fecha_visible" class="form-control date-picker-input" data-date-input inputmode="numeric" placeholder="dd/mm/yyyy" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" required />
-              <button type="button" class="date-picker-toggle" data-date-picker-toggle aria-label="<?= htmlspecialchars(__t('select_date'), ENT_QUOTES, 'UTF-8') ?>" aria-haspopup="dialog" aria-expanded="false" title="<?= htmlspecialchars(__t('select_date'), ENT_QUOTES, 'UTF-8') ?>">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
-              </button>
-              <div class="date-picker-popover" data-date-picker-popover role="dialog" aria-label="<?= htmlspecialchars(__t('select_date'), ENT_QUOTES, 'UTF-8') ?>" hidden></div>
-            </div>
-            <input type="hidden" id="fechaDB" name="fecha" />
+            <input type="date" id="fecha" name="fecha" class="form-control" min="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" data-invalid-date-message="<?= htmlspecialchars(__t('invalid_usage_date'), ENT_QUOTES, 'UTF-8') ?>" required />
           </div>
 
           <div class="mb-4">
@@ -100,7 +93,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
       </section>
     </div>
-    <script src="../../assets/date-picker.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

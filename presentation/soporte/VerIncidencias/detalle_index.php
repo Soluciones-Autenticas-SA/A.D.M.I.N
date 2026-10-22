@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars(__t('incident_details'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../../assets/custom-fonts.css">
+    <link rel="stylesheet" href="../../assets/custom-fonts.css?v=6">
     <link rel="icon" href="../../assets/favicon_ADMIN/favicon.ico" type="image/ico" />
   </head>
   <body>
@@ -51,12 +51,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <section class="container" style="max-width: 900px">
       <section class="card p-3 shadow-sm">
         <h2><?= htmlspecialchars(__t('incident'), ENT_QUOTES, 'UTF-8') ?> #<?= (int) $incidencia['ID_INCIDENCIA'] ?></h2>
-        <p><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion']) ?></p>
+        <p><strong><?= htmlspecialchars(__t('incident_description'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion']) ?></span></p>
         <p><strong><?= htmlspecialchars(__t('incident_location'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['aula'] ?? __t('no_room_associated'), ENT_QUOTES, 'UTF-8') ?></p>
         <p><strong><?= htmlspecialchars(__t('incident_status'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="badge <?= $incidencia['estado'] === 'resuelta' ? 'bg-success' : 'bg-primary' ?>"><?= htmlspecialchars(__t($incidencia['estado'] === 'resuelta' ? 'resolved' : 'assigned'), ENT_QUOTES, 'UTF-8') ?></span></p>
         <p><strong><?= htmlspecialchars(__t('incident_created_at'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars(date('d/m/Y H:i', strtotime($incidencia['fecha_creacion']))) ?></p>
         <p><strong><?= htmlspecialchars(__t('reported_by'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['reportada_por']) ?></p>
-        <?php if ($incidencia['descripcion_solucion']): ?><p><strong><?= htmlspecialchars(__t('solution'), ENT_QUOTES, 'UTF-8') ?></strong> <?= htmlspecialchars($incidencia['descripcion_solucion']) ?></p><?php endif; ?>
+        <?php if ($incidencia['descripcion_solucion']): ?><p><strong><?= htmlspecialchars(__t('solution'), ENT_QUOTES, 'UTF-8') ?></strong> <span class="descripcion-incidencia"><?= htmlspecialchars($incidencia['descripcion_solucion']) ?></span></p><?php endif; ?>
       </section>
       <section class="container mt-3 d-flex justify-content-end">
         <?php if ($incidencia['estado'] !== 'resuelta'): ?><a class="btn btn-outline-primary mt-3" href="FormIncidencias/index.php?id=<?= (int) $id ?>"><?= htmlspecialchars(__t('mark_as_resolved'), ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
